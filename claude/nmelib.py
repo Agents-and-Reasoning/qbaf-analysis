@@ -107,8 +107,9 @@ class QBAG:
 
     def __post_init__(self):
         self.args = list(self.tau)
-        self.att = [tuple(e) for e in self.att]
-        self.sup = [tuple(e) for e in self.sup]
+        # duplicates are dropped (order kept), as QBAF-Py stores relations as sets  [T1]
+        self.att = list(dict.fromkeys(tuple(e) for e in self.att))
+        self.sup = list(dict.fromkeys(tuple(e) for e in self.sup))
         assert not set(self.att) & set(self.sup), "Att and Supp must be disjoint"
         for s, t in self.att + self.sup:
             assert s in self.tau and t in self.tau, (s, t)
@@ -179,11 +180,13 @@ class QBAG:
         kind_i, p = INF[sem]
         tau = {**self.tau, **(tau or {})}
         grid = np.asarray(grid, dtype=float)
+        # common shape, so that batched (B,1) strengths and the (G,) grid mix in aggregations  [T1 fix]
+        zero = np.zeros(np.broadcast_shapes(grid.shape, *[np.shape(tau[n]) for n in self.args if n != x]))
         sig = {}
         for n in self.order:
             w = grid if n == x else np.asarray(tau[n], dtype=float)
             agg = _agg_np(kind_a, [sig[q] for q in self.parA[n]], [sig[q] for q in self.parS[n]], 0 * w)
-            sig[n] = _inf_np(kind_i, p, w + 0 * grid, agg)
+            sig[n] = _inf_np(kind_i, p, w + zero, agg) + zero
         return sig
 
     def fs_mp(self, sem, x=None, s=None, tau=None, dps=60):
@@ -208,6 +211,31 @@ def qbafpy_fs(G: QBAG, sem, x=None, s=None, tau=None):
     f = QBAFramework(G.args, [float(t[n]) for n in G.args], list(G.att), list(G.sup),
                      semantics=QBAFPY_NAME[sem])
     return {n: f.final_strengths[n] for n in G.args}
+
+
+# ----------------------------------------------------------------------------- gradient contribution  [T1]
+def ctrb_mp(G: QBAG, sem, x, t, s, h="1e-30", dps=60):
+    """Ctrb^d_t(x) at tau(x)=s (Def. 3.1 of the journal draft), as one-sided difference
+    quotients with step h in mpmath: returns (left, right); None where s-h<0 or s+h>1.
+    Away from kinks both agree with the derivative up to O(h)."""
+    with mp.workdps(dps):
+        s, h = mp.mpf(str(s)), mp.mpf(h)
+        f = lambda u: G.fs_mp(sem, x, u, dps=dps)[t]
+        f0 = f(s)
+        left = (f0 - f(s - h)) / h if s - h >= 0 else None
+        right = (f(s + h) - f0) / h if s + h <= 1 else None
+        return left, right
+
+
+def qbafpy_ctrb(G: QBAG, sem, x, t, s):
+    """Ctrb^d_t(x) at tau(x)=s as computed by QBAF-Py's own `determine_gradient_ctrb`
+    (forward difference, eps ~1.5e-8; backward at s=1)."""
+    from qbaf import QBAFramework
+    from qbaf_ctrbs.gradient import determine_gradient_ctrb
+    t_ = {**G.tau, x: s}
+    f = QBAFramework(G.args, [float(t_[n]) for n in G.args], list(G.att), list(G.sup),
+                     semantics=QBAFPY_NAME[sem])
+    return determine_gradient_ctrb(t, x, f)
 
 
 # ----------------------------------------------------------------------------- detectors
@@ -331,6 +359,9 @@ if __name__ == "__main__":
     print(G.topology())
     w = find_nm(G, "DFQuAD", "x", "t")
     print("NM witness", w, certify_nm(G, "DFQuAD", "x", "t", w))
+    for s in (0.2, 0.8):   # Def. 3.1: Ctrb changes sign
+        print(f"Ctrb at {s}: mp {[mp.nstr(v, 8) for v in ctrb_mp(G, 'DFQuAD', 'x', 't', s)]}"
+              f"  qbafpy {qbafpy_ctrb(G, 'DFQuAD', 'x', 't', s):.8f}")
     for sem in SEMANTICS:
         a = G.sweep(sem, "x", np.array([0.3]))["t"][0]
         b = qbafpy_fs(G, sem, "x", 0.3)["t"]
