@@ -1,0 +1,439 @@
+{
+ "EB_AOMT_b33": {
+  "id": "T3B2b-EB-AOMT-strong-n7-branch33-nice",
+  "source": "eb_aomt_shapes_n7:branch33",
+  "kind": "nice",
+  "notes": "branch lengths (3,3): longer equal-parity chains also work (n=7, no co-attackers). Margin < 1e-4."
+ },
+ "EB_AOMT_b24": {
+  "id": "T3B2b-EB-AOMT-strong-n7-branch24-raw",
+  "source": "eb_aomt_shapes_n7:branch24",
+  "kind": "raw",
+  "notes": "branch lengths (2,4), n=7, no co-attackers. Margin 3.6e-6 < 1e-4 (tiny but certified)."
+ },
+ "EB_SOMT_n5": {
+  "id": "T3B2b-EB-SOMT-strong-n5-nice",
+  "source": "exh_EB_ss_ss:top0",
+  "kind": "nice",
+  "notes": "EB support-only multitree, 5 arguments (two support chains of length 2); best 2-decimal IS (exhaustive: 3,577 of 52,025,100 pairs positive); no 1-decimal version"
+ },
+ "SD_AOMT_n6": {
+  "id": "T3B2b-SD-AOMT-strong-n6-nice",
+  "source": "sd_aomt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "notes": "SD-DFQuAD attack-only multitree, 6 arguments: (2,2) core plus one co-attacker of a first-level argument (breaks the symmetry of Lemma S2); n=6 is minimal (Theorem b2b-min(b))."
+ },
+ "SD_AOMT_n6_1dec": {
+  "id": "T3B2b-SD-AOMT-strong-n6-1dec",
+  "sem": "SquaredDFQuAD",
+  "tau": {
+   "x": 0.5,
+   "c1": 0.8,
+   "c2": 0.2,
+   "t": 0.9,
+   "t'": 0.7,
+   "z1": 0.5
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.3,
+   1.0
+  ],
+  "notes": "1-decimal version of T3B2b-SD-AOMT-strong-n6-nice (best 1-decimal IS for this shape, exhaustive over 11^5); smaller margin"
+ },
+ "EBT_AOMT_n6": {
+  "id": "T3B2b-EBT-AOMT-strong-n6-nice",
+  "source": "ebt_aomt_shapes_n3-6:best_raw",
+  "kind": "nice",
+  "notes": "EBT attack-only multitree, 6 arguments: (2,2) core plus one argument attacking a first-level argument and t'; middle witness point at the Top kink tau(x)=tau(z1)."
+ },
+ "EBT_AOMT_n6_1dec": {
+  "id": "T3B2b-EBT-AOMT-strong-n6-1dec",
+  "sem": "EulerBasedTop",
+  "tau": {
+   "x": 0.5,
+   "c1": 0.2,
+   "c2": 0.9,
+   "t": 0.3,
+   "t'": 0.4,
+   "z1": 0.6
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.6,
+   1.0
+  ],
+  "notes": "1-decimal version for the shape of T3B2b-EBT-AOMT-strong-n6-nice (best 1-decimal IS, exhaustive over 11^5)"
+ },
+ "QE_SOMT_n4": {
+  "id": "T3B2b-QE-SOMT-strong-n4-nice",
+  "source": "qe_somt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "notes": "QE support-only multitree with 4 arguments: x supports t and t', z supports t; the minimal n found (n=3: none)."
+ },
+ "QE_SOMT_n5b": {
+  "id": "T3B2b-QE-SOMT-strong-n5-nice",
+  "source": "qe_somt_shapes_n3-6:n5best",
+  "kind": "nice",
+  "notes": "best 5-argument QE support-only multitree found (branches (1,2) plus one co-supporter)"
+ },
+ "QE_SOMT_n6": {
+  "id": "T3B2b-QE-SOMT-strong-n6-nice",
+  "source": "qe_somt_shapes_n3-6:best_raw",
+  "kind": "nice",
+  "notes": "largest margin found for QE support-only multitrees with n <= 6"
+ },
+ "EBT_AO_n4": {
+  "id": "T3B2b-EBT-AO-strong-n4-nice",
+  "source": "ebt_ao_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "EBT attack-only (not multitree), 4 arguments: x attacks c1 and t, c1 attacks t, t attacks t'; minimal n found (n=3: none of 3 shapes)."
+ },
+ "SD_SOMT_n5": {
+  "id": "T3B2b-SD-SOMT-strong-n5-nice",
+  "source": "sd_somt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "notes": "SD-DFQuAD support-only multitree, 5 arguments: x supports t and c1, c1 supports t', z1 supports t; n=5 is minimal (Theorem b2b-min(c))."
+ },
+ "SD_SOMT_n5_1dec": {
+  "id": "T3B2b-SD-SOMT-strong-n5-1dec",
+  "sem": "SquaredDFQuAD",
+  "tau": {
+   "x": 0.5,
+   "c1": 0.1,
+   "t": 0.0,
+   "t'": 0.2,
+   "z1": 0.4
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.2,
+   1.0
+  ],
+  "notes": "1-decimal version for the shape of T3B2b-SD-SOMT-strong-n5-nice (best 1-decimal IS, exhaustive over 11^4)"
+ },
+ "EB_SOMT_n6": {
+  "id": "T3B2b-EB-SOMT-strong-n6-nice",
+  "source": "eb_somt_shapes_n3-6:best_nice",
+  "kind": "nice",
+  "notes": "largest 2-decimal margin found for EB support-only multitrees with n <= 6 ((2,2) core plus one co-supporter)"
+ },
+ "EB_AO_n4": {
+  "id": "T3B2b-EB-AO-strong-n4-nice",
+  "source": "eb_ao_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "EB attack-only (not multitree), 4 arguments: x attacks t and t', t attacks t', z1 attacks t; the minimal n found (n=3: none of 3 shapes). Margin < 1e-3."
+ },
+ "EB_AO_n5": {
+  "id": "T3B2b-EB-AO-strong-n5-nice",
+  "source": "eb_ao_shapes_n3-5:best_nice",
+  "kind": "nice",
+  "notes": "largest 2-decimal margin found for EB attack-only QBAGs with n <= 5 (not multitree)"
+ },
+ "QE_SO_n3": {
+  "id": "T3B2b-QE-SO-strong-n3-nice",
+  "source": "qe_so_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "QE support-only with only 3 arguments (x supports t and t', t supports t'; not multitree): the absolute minimum. Margin < 1e-3; no 1-decimal version."
+ },
+ "QE_SO_n4": {
+  "id": "T3B2b-QE-SO-strong-n4-nice",
+  "source": "qe_so_shapes_n3-5:n4best",
+  "kind": "nice",
+  "notes": "best 4-argument QE support-only witness found (not multitree)"
+ },
+ "QE_SO_n4_1dec": {
+  "id": "T3B2b-QE-SO-strong-n4-1dec",
+  "sem": "QuadraticEnergy",
+  "tau": {
+   "x": 0.5,
+   "t": 0.6,
+   "c2": 0.1,
+   "t'": 0.2
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "t",
+    "c2"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "notes": "1-decimal version for the shape of T3B2b-QE-SO-strong-n4-nice (best 1-decimal IS, exhaustive over 11^3)"
+ },
+ "QE_SO_n5": {
+  "id": "T3B2b-QE-SO-strong-n5-nice",
+  "source": "qe_so_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "notes": "largest 2-decimal margin found for QE support-only QBAGs with n <= 5 (not multitree)"
+ },
+ "SD_AO_n4_1dec": {
+  "id": "T3B2b-SD-AO-strong-n4-1dec",
+  "sem": "SquaredDFQuAD",
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0,
+   "t": 1.0,
+   "t'": 0.8
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "notes": "SD-DFQuAD attack-only (not multitree), 4 arguments, 1-decimal IS and points: x attacks c1 and t, c1 attacks t, t attacks t'; best 1-decimal IS (exhaustive over 11^3); minimal n found (n=3: none of 3 shapes)"
+ },
+ "SD_AO_n4": {
+  "id": "T3B2b-SD-AO-strong-n4-nice",
+  "source": "sd_ao_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "2-decimal optimum for the shape of T3B2b-SD-AO-strong-n4-1dec"
+ },
+ "SD_SO_n3": {
+  "id": "T3B2b-SD-SO-strong-n3-nice",
+  "source": "sd_so_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "SD-DFQuAD support-only with only 3 arguments (x supports t and t', t supports t'; not multitree): the absolute minimum"
+ },
+ "SD_SO_n3_1dec": {
+  "id": "T3B2b-SD-SO-strong-n3-1dec",
+  "sem": "SquaredDFQuAD",
+  "tau": {
+   "x": 0.5,
+   "t": 0.1,
+   "t'": 0.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.1,
+   1.0
+  ],
+  "notes": "1-decimal version of T3B2b-SD-SO-strong-n3-nice (best 1-decimal IS, exhaustive over 11^2)"
+ },
+ "SD_SO_n4": {
+  "id": "T3B2b-SD-SO-strong-n4-nice",
+  "source": "sd_so_shapes_n3-5:n4best",
+  "kind": "nice",
+  "notes": "best 4-argument SD-DFQuAD support-only witness found (not multitree)"
+ },
+ "SD_SO_n5": {
+  "id": "T3B2b-SD-SO-strong-n5-nice",
+  "source": "sd_so_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "notes": "largest 2-decimal margin found for SD-DFQuAD support-only QBAGs with n <= 5 (not multitree)"
+ },
+ "DFQuAD_MT_n4_1dec": {
+  "id": "T3B2b-DFQuAD-MT-strong-n4-1dec",
+  "sem": "DFQuAD",
+  "tau": {
+   "x": 0.5,
+   "t": 0.9,
+   "t'": 0.4,
+   "z1": 0.7
+  },
+  "att": [
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.7,
+   1.0
+  ],
+  "notes": "DFQuAD multitree (bipolar), 4 arguments, 1-decimal: x supports t and t', z1 attacks t; n=4 is minimal (with 3 arguments every argument has parents of one polarity, so all FS are affine in tau(x) by T1's C1). Alternative to Fig 6 (5 arguments, margin 0.02)."
+ },
+ "DFQuAD_MT_n4": {
+  "id": "T3B2b-DFQuAD-MT-strong-n4-nice",
+  "source": "dfquad_mt_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "2-decimal optimum for the shape of T3B2b-DFQuAD-MT-strong-n4-1dec"
+ },
+ "DFQuAD_MT_n5_1dec": {
+  "id": "T3B2b-DFQuAD-MT-strong-n5-1dec",
+  "sem": "DFQuAD",
+  "tau": {
+   "x": 0.5,
+   "c1": 0.0,
+   "t": 0.4,
+   "t'": 0.1,
+   "z1": 0.5
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "notes": "DFQuAD multitree (bipolar), 5 arguments, 1-decimal; largest margin found with n <= 5 (2-decimal optimum 0.11)"
+ },
+ "EB_SO_n4": {
+  "id": "T3B2b-EB-SO-strong-n4-nice",
+  "source": "eb_so_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "EB support-only (not multitree), 4 arguments; minimal n found (n=3: none of 3 shapes). Margin < 1e-3."
+ },
+ "EB_SO_n5": {
+  "id": "T3B2b-EB-SO-strong-n5-nice",
+  "source": "eb_so_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "notes": "largest 2-decimal margin found for EB support-only QBAGs with n <= 5 (not multitree); same order as the 23-argument Fig 13 plot (3.5e-3)"
+ },
+ "EB_MT_n5": {
+  "id": "T3B2b-EB-MT-strong-n5-nice",
+  "source": "eb_mt_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "notes": "EB bipolar multitree, 5 arguments: x attacks c1, c1 supports t, x supports c2, c2 attacks t' (each branch has one attack: equal parity, Lemma parity); largest EB multitree margin found with n <= 5; n <= 4: none of 71 bipolar multitree shapes"
+ }
+}

@@ -1,0 +1,22 @@
+[    6.4s] 1/126 n=3 ratio=-0.372 margin=-0 nice=-0 att=x>t,x>t'
+[   13.6s] 2/126 n=4 ratio=-0.00314 margin=1.11e-16 nice=-0 att=x>t,x>t',z1>t
+[   86.0s] 11/126 n=6 ratio=-0.00307 margin=-1.72e-13 nice=2.22e-16 att=x>t,x>t',z1>t,z2>t,z2>t',z3>t'
+[   95.3s] 12/126 n=6 ratio=-0.00299 margin=1.11e-16 nice=-0 att=x>t,x>t',z1>t,z2>t,z2>t',z3>t,z3>t'
+[  155.6s] 21/126 n=6 ratio=-0.00303 margin=0 nice=-0 att=x>t,t>t',z1>t,z2>t,z3>t'
+[  241.5s] 31/126 n=6 ratio=-0.00304 margin=0 nice=-0 att=x>c1,x>t,c1>t',z1>c1,z2>t
+[  334.2s] 41/126 n=6 ratio=-0.00303 margin=0 nice=-0 att=x>c1,x>t,c1>t',z1>t,z1>t',z2>t'
+[  407.9s] 51/126 n=6 ratio=-0.876 margin=-0 nice=-0 att=x>c1,c1>t,c1>t',z1>c1,z2>t,z2>t'
+[  491.2s] 61/126 n=6 ratio=-0.00304 margin=0 nice=-0 att=x>t,t>c2,c2>t',z1>t,z2>c2
+[  584.1s] 71/126 n=6 ratio=-0.00307 margin=-4.16e-11 nice=-0 att=x>c1,c1>t,t>t',z1>c1,z2>t
+[  668.3s] 76/126 n=5 ratio=1 margin=0.000361 nice=0.00031 att=x>c1,x>c2,c1>t,c2>t'
+[  684.5s] 77/126 n=6 ratio=0.983 margin=0.000356 nice=0.00016 att=x>c1,x>c2,c1>t,c2>t',z1>c1
+[  705.8s] 78/126 n=6 ratio=0.947 margin=0.000358 nice=-0 att=x>c1,x>c2,c1>t,c2>t',z1>t
+[  723.7s] 79/126 n=6 ratio=0.996 margin=0.000363 nice=-0 att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>c2
+[  740.9s] 80/126 n=6 ratio=0.997 margin=0.000331 nice=0.000151 att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t'
+[  755.0s] 81/126 n=6 ratio=1 margin=0.000363 nice=0.000195 att=x>c1,x>c2,c1>t,c2>t',z1>t,z1>t'
+[  853.4s] 91/126 n=6 ratio=-0.0032 margin=-1.4e-11 nice=-0 att=x>c1,c1>c2,c1>t,c2>t',z1>c1
+[  963.7s] 101/126 n=6 ratio=-0.981 margin=-0 nice=-0 att=x>c1,c1>c2,c2>t,c2>t',z1>t,z1>t'
+[ 1082.1s] 111/126 n=6 ratio=-0.00312 margin=-6.72e-10 nice=-0 att=x>c1,c1>t,t>c3,c3>t',z1>t'
+[ 1188.7s] 119/126 n=6 ratio=-0.00336 margin=2.26e-06 nice=-0 att=x>c1,c1>c2,c1>c3,c2>t,c3>t'
+[ 1214.9s] 121/126 n=6 ratio=-0.00305 margin=-4.54e-10 nice=-0 att=x>c1,c1>c2,c2>c3,c2>t,c3>t'
+done eb_aomt_shapes_n3-6 126 shapes 19812420 evals 1271s

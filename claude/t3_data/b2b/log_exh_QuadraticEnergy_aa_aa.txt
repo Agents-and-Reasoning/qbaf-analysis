@@ -1,0 +1,7 @@
+[     0s] i=0/10201 best=-0 pos=0
+[   175s] i=2000/10201 best=-0 pos=0
+[   330s] i=4000/10201 best=-0 pos=0
+[   438s] i=6000/10201 best=-0 pos=0
+[   506s] i=8000/10201 best=-0 pos=0
+[   533s] i=10000/10201 best=-0 pos=0
+done QuadraticEnergy aa aa 52025100 pairs 0 positive; best {'margin_grid': -0.0, 'tauA': [0.0, 0.0], 'tauB': [0.98, 0.0], 'points': [0.0, 0.01, 0.02]} 533s
