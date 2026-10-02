@@ -1,0 +1,22 @@
+{
+ "grid": {
+  "n": 14641,
+  "crit_weak": 2048,
+  "crit_strong": 0,
+  "num_weak": 2048,
+  "num_strong": 0,
+  "max_num_wdepth": 0.011112552532064113,
+  "max_num_sdepth": 0.0,
+  "disagreements": []
+ },
+ "random": {
+  "n": 3000,
+  "crit_weak": 482,
+  "crit_strong": 0,
+  "num_weak": 482,
+  "num_strong": 0,
+  "max_num_wdepth": 0.010804510516028598,
+  "max_num_sdepth": 0.0,
+  "disagreements": []
+ }
+}
