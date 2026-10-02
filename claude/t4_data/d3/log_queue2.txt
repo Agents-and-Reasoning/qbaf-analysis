@@ -1,0 +1,15 @@
+[nm n=5 bipolar rows=['gen', 'AO']] 18436 shapes, sems=5, mode=screen
+  screen done: 92180 records, 1079s
+  DE on 600 (shape, sem) pairs
+  DE done: 663s
+   gen   QE        shapes  18436 pos(screen)   6154  best 0.26515737429334807
+   AO    QE        shapes    142 pos(screen)     27  best 0.044050051876467156
+   gen   DFQuAD    shapes  18436 pos(screen)  14097  best 1.0
+   AO    DFQuAD    shapes    142 pos(screen)    124  best 0.4374999997321867
+   gen   SD-DFQuAD shapes  18436 pos(screen)  13059  best 0.305425620321608
+   AO    SD-DFQuAD shapes    142 pos(screen)    121  best 0.046914394321399544
+   gen   EB        shapes  18436 pos(screen)   2942  best 0.006944043678599021
+   AO    EB        shapes    142 pos(screen)      8  best 0.0001820332604894892
+   gen   EBT       shapes  18436 pos(screen)  13174  best 0.045236702822773034
+   AO    EBT       shapes    142 pos(screen)    142  best 0.009437601144227648
+  saved t4_data/d3/nm_n5_gen.json (1744s)

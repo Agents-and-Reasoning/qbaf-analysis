@@ -1,0 +1,35 @@
+[nm n=4 bipolar rows=['gen', 'AO']] 202 shapes, sems=5, mode=full
+  screen done: 1010 records, 5s
+  DE on 1010 (shape, sem) pairs
+  DE done: 290s
+   gen   QE        shapes    202 pos(screen)     42  best 0.14360966630444796
+   AO    QE        shapes     10 pos(screen)      1  best 0.020067426631018348
+   gen   DFQuAD    shapes    202 pos(screen)    128  best 0.5
+   AO    DFQuAD    shapes     10 pos(screen)      9  best 0.25
+   gen   SD-DFQuAD shapes    202 pos(screen)    122  best 0.2432635203860074
+   AO    SD-DFQuAD shapes     10 pos(screen)      9  best 0.04691439432139943
+   gen   EB        shapes    202 pos(screen)     20  best 0.0045022723998483505
+   AO    EB        shapes     10 pos(screen)      0  best -5.662137425588298e-15
+   gen   EBT       shapes    202 pos(screen)    122  best 0.03992125625819465
+   AO    EBT       shapes     10 pos(screen)     10  best 0.009437601144227648
+  saved t4_data/d3/nm_n4_gen.json (295s)
+[nm n=5 attack rows=['AO']] 142 shapes, sems=5, mode=full
+  screen done: 710 records, 6s
+  DE on 710 (shape, sem) pairs
+  DE done: 466s
+   AO    QE        shapes    142 pos(screen)     27  best 0.04405005189158562
+   AO    DFQuAD    shapes    142 pos(screen)    124  best 0.43749999981850507
+   AO    SD-DFQuAD shapes    142 pos(screen)    121  best 0.046914394321399544
+   AO    EB        shapes    142 pos(screen)      7  best 0.00018203326049026636
+   AO    EBT       shapes    142 pos(screen)    142  best 0.009437601144227648
+  saved t4_data/d3/nm_n5_AO.json (472s)
+[nm n=6 attack rows=['AO']] 3388 shapes, sems=5, mode=screen
+  screen done: 16940 records, 163s
+  DE on 300 (shape, sem) pairs
+  DE done: 135s
+   AO    QE        shapes   3388 pos(screen)    988  best 0.06417178049965067
+   AO    DFQuAD    shapes   3388 pos(screen)   3047  best 0.5781249998127205
+   AO    SD-DFQuAD shapes   3388 pos(screen)   2918  best 0.046914394321399544
+   AO    EB        shapes   3388 pos(screen)    380  best 0.000330377548462657
+   AO    EBT       shapes   3388 pos(screen)   3380  best 0.009437601144227648
+  saved t4_data/d3/nm_n6_AO.json (298s)
