@@ -180,7 +180,7 @@ for e, cl in H.signed_shapes(3):
         d = {'shape': H.shape_str(3, e), 'rows': ','.join(x for x in H.ROWS if x in cl), 'sem': H.SHORT[sem]}
         if best[0] > 1e-12:
             G = S.qbag(best[1]); w_ = L.find_nm(G, sem, 'x', best[2]); c = L.certify_nm(G, sem, 'x', best[2], w_)
-            d.update({'NM on': best[2], 'tau(t), tau(t')': tuple(best[1]), 'points': w_, 'margin_mp': c['margin_mp'],
+            d.update({'NM on': best[2], "tau(t), tau(t')": tuple(best[1]), 'points': w_, 'margin_mp': c['margin_mp'],
                       'margin_qbafpy': c['margin_qbafpy'], 'certified': c['certified']})
         else:
             d.update({'NM on': 'none (0.01 grid)'})
