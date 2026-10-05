@@ -6,12 +6,14 @@ Checked here:
 1. marking: every difference between the Overleaf snapshot and preview/main.tex is inside an orange span, a
    \\KC span, a red TO CHECK note or a figure whose caption starts with \\claude{Claude}, or is a comment; and
    every piece of the snapshot that the preview drops is kept in an "% OLD" comment (or, for KC's move, in a
-   \\KC span);
+   \\KC span); the snapshot here is the authors' draft of 2026-10-01, the base of all blocks; the authors' own
+   edits in Overleaf (block P51, kind "overleaf", Overleaf sync of 2026-10-05) are counted apart and not checked;
 2. the effect sizes now quoted in the captions of the draft's Figures 9 and 10 (EB, EBT, attack-only);
 3. the example of Proposition `incoming-R`(ii) (P48: CE1 of findings/T2_C2.md sec. 6.3), with its own
    mpmath code, and its record T2C2-CE1 with nmelib/QBAF-Py;
 4. every witness cited in proposals.tex exists and certifies (t6_worker_checks.check_cited: the T6 critic's
-   exact/interval code and nmelib, mpmath + QBAF-Py).
+   exact/interval code and nmelib, mpmath + QBAF-Py);
+5. (Overleaf sync) preview/main.tex equals the newest Overleaf download, overleaf-snapshot/<date>/main.tex.
 
 Run:  python r2_checks.py   (writes nme-supp/findings/R2_checks.json)
 """
@@ -86,6 +88,16 @@ def marked_mask(s):
 STRUCTURAL = set("{}$\\.,;")          # lone braces etc.: artefacts of the character alignment around marked spans
 
 
+def authors_edits():
+    """Blocks of kind "overleaf" in proposals.tex (Overleaf sync, 2026-10-05): edits the authors made in Overleaf,
+    mirrored verbatim. Returns their new texts and the draft's texts they replace."""
+    import sys
+    sys.path.insert(0, str(SUPP / "proposals"))
+    from apply_proposals import parse
+    parts = [p for b in parse(SUPP / "proposals" / "proposals.tex") if b.kind.startswith("overleaf") for p in b.parts]
+    return [strip_comments(p.body).strip() for p in parts], [p.a for p in parts]
+
+
 def check_marking():
     old_raw, new_raw = SNAP.read_text(encoding="utf-8"), PREV.read_text(encoding="utf-8")
     old_comments = " ".join(ln.split(":", 1)[1] for ln in new_raw.split("\n") if ln.startswith("% OLD (P"))
@@ -94,25 +106,57 @@ def check_marking():
     old, new = strip_comments(old_raw), strip_comments(new_raw)
     mask = marked_mask(new)
     kc_text = norm(" ".join(new[m.start():close(new, m.end() - 1)] for m in re.finditer(r"\\KC\{", new)))
-    unmarked, lost, n_ins, n_del = [], [], 0, 0
+    # the authors' own edits in Overleaf (block P51) need no marking: where they sit in the preview and in the draft
+    bodies, anchors = authors_edits()
+    by_authors_new, by_authors_old = np.zeros(len(new), dtype=bool), np.zeros(len(old), dtype=bool)
+    for b in bodies:
+        assert new.count(b) == 1, b
+        by_authors_new[new.index(b):new.index(b) + len(b)] = True
+    for a in anchors:
+        assert old.count(a) == 1, a
+        by_authors_old[old.index(a):old.index(a) + len(a)] = True
+    def authors_chunk(s, span, lo, hi):
+        """The chunk overlaps an edit of the authors, and outside it holds only whitespace and alignment artefacts."""
+        rest = "".join(s[k] for k in range(lo, hi) if not span[k] and not s[k].isspace())
+        return span[lo:hi].any() and set(rest) <= STRUCTURAL
+
+    unmarked, lost, n_ins, n_del, n_authors = [], [], 0, 0, 0
     sm = difflib.SequenceMatcher(None, old, new, autojunk=False)
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
             continue
         ins, dele = new[j1:j2], old[i1:i2]
         if ins.strip():
+            if authors_chunk(new, by_authors_new, j1, j2):
+                n_authors += 1
+                continue
             n_ins += 1
             bad = "".join(new[k] for k in range(j1, j2) if not mask[k] and not new[k].isspace())
             if bad and not set(bad) <= STRUCTURAL:
                 unmarked.append({"at": j1, "unmarked chars": bad, "text": new[max(0, j1 - 40):j2 + 40]})
         if dele.strip():
+            if authors_chunk(old, by_authors_old, i1, i2):
+                n_authors += 1
+                continue
             n_del += 1
             d = norm(dele)
             if d not in old_comments and d not in kc_text:
                 lost.append({"at": i1, "deleted": dele, "context": old[max(0, i1 - 40):i2 + 40]})
     return {"inserted chunks": n_ins, "deleted chunks": n_del, "unmarked insertions": len(unmarked),
             "deletions not kept in an OLD comment": len(lost), "OLD comment lines":
-            sum(ln.startswith("% OLD (P") for ln in new_raw.split("\n")), "unmarked": unmarked[:20], "lost": lost[:20]}
+            sum(ln.startswith("% OLD (P") for ln in new_raw.split("\n")),
+            "chunks inside the authors' own Overleaf edits (P51, not checked)": n_authors,
+            "unmarked": unmarked[:20], "lost": lost[:20]}
+
+
+def check_overleaf():
+    """preview/main.tex equals the newest Overleaf download, overleaf-snapshot/<date>/main.tex (Overleaf sync)."""
+    downloads = sorted((SUPP / "overleaf-snapshot").glob("20??-??-??*/main.tex"))
+    if not downloads:
+        return {"download": None}
+    now = downloads[-1].read_text(encoding="utf-8").replace("\r\n", "\n")
+    return {"download": downloads[-1].relative_to(SUPP).as_posix(),
+            "identical to preview/main.tex": now == PREV.read_text(encoding="utf-8").replace("\r\n", "\n")}
 
 
 # ------------------------------------------------------------------ 2. Figures 9 and 10 of the draft
@@ -194,7 +238,7 @@ def check_cited():
 
 
 CHECKS = [("marking", check_marking), ("figs_9_10", check_figs_9_10), ("incoming_R", check_incoming_R),
-          ("cited_witnesses", check_cited)]
+          ("cited_witnesses", check_cited), ("overleaf", check_overleaf)]
 
 if __name__ == "__main__":
     out = {}
