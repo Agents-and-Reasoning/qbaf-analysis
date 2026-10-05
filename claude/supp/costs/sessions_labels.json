@@ -17,5 +17,5 @@
   "8490f5d3-9b5f-4c26-8e26-f56042457dcf": {"task": "T6", "label": "T6 critic: REVIEW.md, verdicts on the 44 proposal blocks, independent checks (T6_critic.ipynb)"},
   "c605c1cf-a404-4d19-9784-77f110b4ca60": {"task": "T6", "label": "T6 worker: revise items addressed, P19/P20/P29 dropped, CHANGELOG.md, re-certification (T6_worker.ipynb), preview rebuilt"},
   "4b550fe4-9621-4141-9419-4a6de2691777": {"task": "R2", "label": "Revision R2 after KC's decisions on T6: clean version (in place, old text as comments), R outgoing with footnotes and appendix part, TO CHECKs merged, small fixes (R2_checks.ipynb)"},
-  "45dd4703-7068-4368-8cd6-949e4ea6e23a": {"task": "Sync", "label": "Overleaf sync: what to upload; KC uploaded the R2 preview and edited it in Overleaf; KC's edits mirrored as P51 (preview = Overleaf); R2 checks re-run; PRs updated and marked ready"}
+  "45dd4703-7068-4368-8cd6-949e4ea6e23a": {"task": "Sync", "label": "Overleaf sync: what to upload; KC uploaded the R2 preview and edited it in Overleaf; KC's edits mirrored as P51 (preview = Overleaf); R2 checks re-run; PRs updated and marked ready; nme-supp copied into the co-authors repo as claude/supp, notebooks repointed and re-run standalone"}
 }

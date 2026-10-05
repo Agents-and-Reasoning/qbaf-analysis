@@ -50,4 +50,4 @@ c605c1cf-a404-4d19-9784-77f110b4ca60,T6,main,orchestrator,claude-opus-5-5,xhigh,
 c605c1cf-a404-4d19-9784-77f110b4ca60,T6,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.1117
 4b550fe4-9621-4141-9419-4a6de2691777,R2,main,orchestrator,claude-opus-5-5,xhigh,94,188,412956,30315277,154183,0,12.4511
 4b550fe4-9621-4141-9419-4a6de2691777,R2,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.1034
-45dd4703-7068-4368-8cd6-949e4ea6e23a,Sync,main,orchestrator,claude-opus-5-5,xhigh,69,140,145485,8700050,63732,0,4.1791
+45dd4703-7068-4368-8cd6-949e4ea6e23a,Sync,main,orchestrator,claude-opus-5-5,xhigh,151,334,289830,30082504,151382,0,11.3641

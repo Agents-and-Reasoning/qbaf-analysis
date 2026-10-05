@@ -493,3 +493,18 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
     USD~380 in 18 sessions" is now $381 in 19 sessions.
   - **Next:** the PRs left draft (both descriptions rewritten for T6, R2 and the sync); merge them. Any later change
     to the paper: fresh Overleaf download into `overleaf-snapshot/<date>/` first.
+- 2026-10-05 (copy into the co-authors' repo; same orchestrator session as the Overleaf sync). Both PR #1s were merged
+  (merge commits). KC's repo is private, so the co-authors could not open the findings, proposals or review, and 40
+  notebooks and scripts in `nme-nb/claude/` read `../../nme-supp`. At KC's request, nme-supp (commit `17861fa`, 139
+  files) was copied to `nme-nb/claude/supp/`, the master copy from now on.
+  - **Paths.** Code in `claude/` now uses `claude/supp/` (18 files). T1_audit, T2_C1 and T3_B1 no longer look for
+    local folders named nme-nb/nme-supp or an absolute path. Prose still says `nme-supp/...` (= `claude/supp/...`).
+  - **T6 pinned.** T6_critic reviewed the R1 version of `proposals.tex` and T6_worker compared R1 with T6 (reading R1
+    via `git show` in KC's repo), so neither ran against today's version. `proposals/history/proposals_R1.tex` and
+    `_T6.tex` now hold those versions; the critic's scripts read R1, and T6_worker.ipynb sets `PROP` to the T6 version.
+  - **Re-run.** All 15 notebooks re-executed in a fresh clone in the scratchpad (no nme-supp nearby): 0 errors, 29 min.
+    Every computed value reproduces. The differences are timings, record order, one print, and two notebooks that read
+    files later steps extended (T3_B3, T5). Details: `findings/standalone_rerun.json`. The committed notebooks keep
+    their original outputs. The first attempt was stopped by Claude Code when memory ran low; it resumed after T2_C2.
+  - **Next:** PR `claude/research` → `main` in Agents-and-Reasoning/qbaf-nonmonotonic-effects (#2). nme-supp is
+    history from now on: edit `claude/supp/`, not nme-supp.

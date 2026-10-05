@@ -21,7 +21,11 @@ and write, so that this repository is self-contained:
 **Paths.** These documents were written with two sibling folders. When they mention `nme-supp/...`, read `claude/supp/...`
 in this repository. When they mention `nme-nb/...`, read the repository root. The code in `claude/` uses `claude/supp/`
 and runs from a clone of this repository alone. Run the notebooks from `claude/` (kernel `nme`: Python with QBAF-Py,
-numpy, mpmath, sympy, pandas, matplotlib). All of them were re-executed that way after the copy.
+numpy, mpmath, sympy, pandas, matplotlib). After the copy, all 15 notebooks were re-executed that way in a fresh clone,
+with 0 errors (`findings/standalone_rerun.json`). Every computed value reproduces. Two notebooks read files that later
+steps extended, so a re-run today shows the later state: T3_B3 (`T3_witnesses.json`) and T5 (today's `proposals.tex`).
+The T6 notebooks read the versions they checked from `proposals/history/`. The committed notebooks keep their original
+outputs.
 
 ---
 
