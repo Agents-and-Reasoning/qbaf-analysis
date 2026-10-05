@@ -24,7 +24,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | R2 | clean version after KC's decisions on T6 (in place, R outgoing, TO CHECKs merged, small fixes) | done 2026-10-05 (47 blocks, 38-page preview; `proposals/CHANGELOG.md`, R2; see session log) |
 | Sync | R2 preview uploaded to Overleaf by KC; KC's Overleaf edits mirrored (P51) | done 2026-10-05 (48 blocks; preview = Overleaf download; `proposals/CHANGELOG.md`, Overleaf sync) |
 | Copy | nme-supp copied into the co-authors' repo as `claude/supp/`; notebooks self-contained | done 2026-10-05 (from `17861fa`; all notebooks re-executed in a standalone clone; see session log) |
-| L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | planned 2026-10-05 (overnight run by KC) |
+| L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | steps 1-4 and 6 done 2026-10-05, step 5 (Mathlib bump trial) not run: worktree creation denied by the permission classifier (`findings/L0_tooling.md`; see session log) |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -511,3 +511,11 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
     their original outputs. The first attempt was stopped by Claude Code when memory ran low; it resumed after T2_C2.
   - **Next:** PR `claude/research` → `main` in Agents-and-Reasoning/qbaf-nonmonotonic-effects (#2). nme-supp is
     history from now on: edit `claude/supp/`, not nme-supp.
+
+- **2026-10-05, L0 (Lean tooling, overnight, orchestrator only).** elan 4.2.4, uv 0.12.23, lean-lsp-mcp 0.31.0 installed at
+  user level; MCP `lean-lsp` registered at local scope for the Research root (Connected). Pinned Lean-QBAFs (Lean
+  4.13.0-rc3): Mathlib cache served (5167 files, 313 s), `lake build` 61 s, `.lake` 5.0 GB, `~/.elan` 1.2 GB, peak lean RSS ~1 GB,
+  smoke check ~5 s. Tim's 6 `.lean` tests pass; his pytest errors on Windows (bash not on PATH in PowerShell, backslash path
+  stripped by bash): an adapted copy passes 75/75. **Step 5 (version trial) not done**: the command creating the worktree
+  `Lean-QBAFs-bump` was denied by the session's permission classifier, so there is no Mathlib-bump data. Lean-QBAFs untouched.
+  Report: `findings/L0_tooling.md`.
