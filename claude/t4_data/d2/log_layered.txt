@@ -1,0 +1,1 @@
+{'equal': {'n': 4000, 'crit_NM': 257, 'num_NM': 257, 'disagreements': 0}} 19s

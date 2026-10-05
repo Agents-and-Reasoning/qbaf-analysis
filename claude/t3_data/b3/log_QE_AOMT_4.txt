@@ -1,0 +1,7 @@
+QE_AOMT_4 1030301 32.7
+{'margin_endpoints': 0.004999999999999949, 'margin_any': 0.004999999999999949, 'rel_margin': 0.017241379310344654, 'ranked_by': 'abs', 'tau': {'k': 1.0, 't': 0.95, "t'": 0.37}}
+{'margin_endpoints': 0.004999999999999949, 'margin_any': 0.004999999999999949, 'rel_margin': 0.016393442622950654, 'ranked_by': 'abs', 'tau': {'k': 1.0, 't': 1.0, "t'": 0.39}}
+{'margin_endpoints': 0.004917664628332263, 'margin_any': 0.004917664628332263, 'rel_margin': 0.01508956914408556, 'ranked_by': 'abs', 'tau': {'k': 0.94, 't': 1.0, "t'": 0.41}}
+{'margin_endpoints': 0.004999999999999949, 'margin_any': 0.004999999999999949, 'rel_margin': 0.017241379310344654, 'ranked_by': 'rel', 'tau': {'k': 1.0, 't': 0.95, "t'": 0.37}}
+{'margin_endpoints': 0.00399999999999992, 'margin_any': 0.00399999999999992, 'rel_margin': 0.01702127659574434, 'ranked_by': 'rel', 'tau': {'k': 1.0, 't': 0.77, "t'": 0.3}}
+{'margin_endpoints': 0.0029009495776295274, 'margin_any': 0.0029009495776295274, 'rel_margin': 0.01678654269618318, 'ranked_by': 'rel', 'tau': {'k': 0.99, 't': 0.56, "t'": 0.22}}

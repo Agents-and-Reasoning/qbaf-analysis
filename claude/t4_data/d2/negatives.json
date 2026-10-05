@@ -1,0 +1,366 @@
+[
+ {
+  "id": "neg-QE-P12-boundary",
+  "what": "Prop 12 topology, theta = m = 1/2 (tau_a=.5, tau_b=0, tau_c=tau_d=tau_t=1)",
+  "exact_turn_depth": 0.0
+ },
+ {
+  "id": "neg-QE-P12-theta0.4",
+  "tau": [
+   0.1,
+   0.1,
+   1.0,
+   0.5,
+   0.5
+  ],
+  "exact_turn_depth": 0.0,
+  "margin_mp_at_(0,.47,1)": -0.005087099088880272
+ },
+ {
+  "id": "neg-QE-P12-theta1.2",
+  "tau": [
+   0.3,
+   0.3,
+   1.0,
+   0.5,
+   0.5
+  ],
+  "exact_turn_depth": 0.0,
+  "margin_mp_at_(0,.47,1)": -0.01929097851702484
+ },
+ {
+  "id": "neg-QE-L-xattacked",
+  "spec": {
+   "tt": 1.0,
+   "Y": {
+    "a": 0.6,
+    "d": 1.0
+   },
+   "At": [
+    "a"
+   ],
+   "C": {
+    "c": [
+     1.0,
+     [
+      "d"
+     ]
+    ]
+   },
+   "alpha": 0.0,
+   "P": 1.0
+  },
+  "criterion_margin": -0.005116002379536022,
+  "sweep_depth_200001": 0.0
+ },
+ {
+  "id": "neg-EB-G6-journalFig6",
+  "semantics": "EulerBased",
+  "tau(t,t',a,b)": [
+   0.1,
+   0.2,
+   0.8,
+   1.0
+  ],
+  "criterion": [
+   false,
+   false
+  ],
+  "exact_depths": [
+   0.0,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.0,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   -0.01666958228763292,
+   -0.06557305825931209
+  ],
+  "pts": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-EBT-G6-journalFig6",
+  "semantics": "EulerBasedTop",
+  "tau(t,t',a,b)": [
+   0.1,
+   0.2,
+   0.8,
+   1.0
+  ],
+  "criterion": [
+   false,
+   false
+  ],
+  "exact_depths": [
+   0.0,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.0,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   -0.01666958228763292,
+   -0.06557305825931209
+  ],
+  "pts": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-DFQuAD-G6-equal-w",
+  "semantics": "DFQuAD",
+  "tau(t,t',a,b)": [
+   0.3,
+   0.3,
+   0.2,
+   0.7
+  ],
+  "criterion": [
+   false,
+   false
+  ],
+  "exact_depths": [
+   0.0,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   2.220446049250313e-16,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   -0.07999999999999996,
+   -0.27
+  ],
+  "pts": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-SD-G6-q1",
+  "semantics": "SquaredDFQuAD",
+  "tau(t,t',a,b)": [
+   0.1,
+   0.2,
+   0.3,
+   1.0
+  ],
+  "criterion": [
+   false,
+   false
+  ],
+  "exact_depths": [
+   0.0,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.0,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   -0.15392156862745096,
+   -0.27058823529411763
+  ],
+  "pts": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-QE-G6-w2zero",
+  "semantics": "QuadraticEnergy",
+  "tau(t,t',a,b)": [
+   0.2,
+   0.0,
+   0.1,
+   1.0
+  ],
+  "criterion": [
+   false,
+   false
+  ],
+  "exact_depths": [
+   0.0,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.0,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   -0.24766622213755002,
+   -0.3103448275862069
+  ],
+  "pts": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-QE-G6-twins-p1",
+  "semantics": "QuadraticEnergy",
+  "tau(t,t',a,b)": [
+   0.3,
+   0.6,
+   1.0,
+   1.0
+  ],
+  "criterion": [
+   false,
+   false
+  ],
+  "exact_depths": [
+   0.0,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.0,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   -0.06,
+   -0.24
+  ],
+  "pts": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-strong-SD-journalFig6",
+  "semantics": "SquaredDFQuAD",
+  "tau(t,t',a,b)": [
+   0.1,
+   0.2,
+   0.8,
+   1.0
+  ],
+  "criterion": [
+   true,
+   false
+  ],
+  "exact_depths": [
+   0.022222222222222223,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.022222222222222227,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   0.02222222222222222,
+   -0.06666666666666667
+  ],
+  "pts": [
+   0.0,
+   0.8,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-strong-QE-journalFig6",
+  "semantics": "QuadraticEnergy",
+  "tau(t,t',a,b)": [
+   0.1,
+   0.2,
+   0.8,
+   1.0
+  ],
+  "criterion": [
+   true,
+   false
+  ],
+  "exact_depths": [
+   0.02821356566860712,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.028213565566562987,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   0.028188463042487066,
+   -0.09357307842710245
+  ],
+  "pts": [
+   0.0,
+   0.83,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-strong-EB-G6best-weak",
+  "semantics": "EulerBased",
+  "tau(t,t',a,b)": [
+   0.15,
+   0.7,
+   0.35,
+   0.0
+  ],
+  "criterion": [
+   true,
+   false
+  ],
+  "exact_depths": [
+   0.011674718265723416,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.011674718261887818,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   0.011673962569850205,
+   -0.5957267428300397
+  ],
+  "pts": [
+   0.0,
+   0.53,
+   1.0
+  ]
+ },
+ {
+  "id": "neg-strong-DFQuAD-G6",
+  "semantics": "DFQuAD",
+  "tau(t,t',a,b)": [
+   0.1,
+   0.2,
+   0.8,
+   0.9
+  ],
+  "criterion": [
+   true,
+   false
+  ],
+  "exact_depths": [
+   0.08,
+   0.0
+  ],
+  "sweep_depths_20001": [
+   0.07999999999999996,
+   0.0
+  ],
+  "certify_margins_at_pts": [
+   0.08,
+   -0.08
+  ],
+  "pts": [
+   0.0,
+   0.8,
+   1.0
+  ]
+ }
+]

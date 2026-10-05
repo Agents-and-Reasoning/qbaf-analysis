@@ -1,0 +1,7 @@
+  QE        bases 12 extensions 3450 DE 40 best 0.34704660226313955 [83s]
+  DFQuAD    bases 12 extensions 3916 DE 40 best 1.0 [139s]
+  SD-DFQuAD bases 12 extensions 3977 DE 40 best 0.3710691768824615 [203s]
+  EB        bases 12 extensions 3736 DE 40 best 0.013000112089795457 [245s]
+  EBT       bases 12 extensions 3932 DE 40 best 0.04713656454923687 [285s]
+saved t4_data/d3/nm_n6_gen_ext.json 285s
+exit 0

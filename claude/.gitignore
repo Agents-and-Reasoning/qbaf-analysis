@@ -1,0 +1,3 @@
+# Raw search logs (up to ~100 MB each); the summarised results are committed.
+t3_data/**/*.part.jsonl
+t4_data/**/*.part.jsonl

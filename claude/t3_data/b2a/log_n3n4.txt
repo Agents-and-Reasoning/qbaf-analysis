@@ -1,0 +1,32 @@
+n=3 rows=['gen'] shapes=15 sems=['QuadraticEnergy', 'DFQuAD', 'SquaredDFQuAD', 'EulerBased', 'EulerBasedTop'] (0.0s)
+  chunk 1/16 done, 5s
+  chunk 2/16 done, 6s
+  chunk 3/16 done, 10s
+  chunk 4/16 done, 11s
+  chunk 5/16 done, 16s
+  chunk 6/16 done, 18s
+  chunk 7/16 done, 23s
+  chunk 8/16 done, 24s
+  chunk 9/16 done, 31s
+  chunk 10/16 done, 32s
+  chunk 11/16 done, 37s
+  chunk 12/16 done, 38s
+  chunk 13/16 done, 43s
+  chunk 14/16 done, 43s
+  chunk 15/16 done, 43s
+  chunk 16/16 done, 48s
+wrote t3_data/b2a/n3_full.json: 75 records, 48s
+n=4 rows=['gen'] shapes=630 sems=['QuadraticEnergy', 'DFQuAD', 'SquaredDFQuAD', 'EulerBased', 'EulerBasedTop'] (0.0s)
+  chunk 1/16 done, 165s
+  chunk 2/16 done, 166s
+  chunk 3/16 done, 337s
+  chunk 4/16 done, 362s
+  chunk 5/16 done, 605s
+  chunk 6/16 done, 614s
+  chunk 7/16 done, 867s
+  chunk 8/16 done, 867s
+  chunk 9/16 done, 1185s
+  chunk 10/16 done, 1209s
+  chunk 11/16 done, 1480s
+  chunk 12/16 done, 1498s
+  chunk 13/16 done, 1741s

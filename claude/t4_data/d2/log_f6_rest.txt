@@ -1,0 +1,8 @@
+SquaredDFQuAD grid 14641 13226 13226 342 342 0 44s
+SquaredDFQuAD random 3000 2998 2998 72 72 0 53s
+DFQuAD grid 14641 10710 10710 392 392 0 20s
+DFQuAD random 3000 2995 2995 166 166 0 24s
+EulerBased grid 14641 2048 2048 0 0 0 23s
+EulerBased random 3000 482 482 0 0 0 30s
+EulerBasedTop grid 14641 2048 2048 0 0 0 32s
+EulerBasedTop random 3000 482 482 0 0 0 38s

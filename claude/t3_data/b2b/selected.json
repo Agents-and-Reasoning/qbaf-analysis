@@ -1,0 +1,5510 @@
+[
+ {
+  "source": "eb_aomt_shapes_n3-6:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.15840386526805572,
+   "c2": 0.6990388040085663,
+   "t": 0.4584211111307027,
+   "t'": 0.5316920673121208
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4315,
+   1.0
+  ],
+  "margin_grid": 0.00036154932042020693,
+  "margin_mp": 0.0003615493204200583,
+  "margin_qbafpy": 0.00036154932042020693,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t'"
+ },
+ {
+  "source": "eb_aomt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.73,
+   "c2": 0.14,
+   "t": 0.53,
+   "t'": 0.45
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_grid": 0.00030971897584830543,
+  "margin_mp": 0.0003097189758483156,
+  "margin_qbafpy": 0.00030971897584830543,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t'"
+ },
+ {
+  "source": "eb_aomt_shapes_n3-6:best_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.6998342375777197,
+   "c2": 0.15918013901731828,
+   "t": 0.49974157574400335,
+   "t'": 0.42496156338626395,
+   "z1": 0.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "c2"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4318,
+   1.0
+  ],
+  "margin_grid": 0.0003634662703806413,
+  "margin_mp": 0.0003634662703806617,
+  "margin_qbafpy": 0.0003634662703806413,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>c2"
+ },
+ {
+  "source": "eb_aomt_shapes_n3-6:best_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.72,
+   "c2": 0.14,
+   "t": 0.5,
+   "t'": 0.42,
+   "z1": 0.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "c2"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.09,
+   1.0
+  ],
+  "margin_grid": 0.0001159056548376558,
+  "margin_mp": 0.00011590565483766522,
+  "margin_qbafpy": 0.0001159056548376558,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>c2"
+ },
+ {
+  "source": "exh_EB_aa_aa:top0",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.15,
+   "t": 0.37,
+   "b1": 0.72,
+   "t'": 0.45
+  },
+  "att": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_grid": 0.0003351838198741852,
+  "margin_mp": 0.0003351838198741142,
+  "margin_qbafpy": 0.0003351838198741852,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 704
+ },
+ {
+  "source": "exh_EB_aa_aa:top1",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.15,
+   "t": 0.34,
+   "b1": 0.72,
+   "t'": 0.42
+  },
+  "att": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_grid": 0.00032502416317614635,
+  "margin_mp": 0.0003250241631761626,
+  "margin_qbafpy": 0.00032502416317614635,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 704
+ },
+ {
+  "source": "exh_EB_aa_aa:top2",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.14,
+   "t": 0.45,
+   "b1": 0.73,
+   "t'": 0.53
+  },
+  "att": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_grid": 0.00030971897584830543,
+  "margin_mp": 0.0003097189758483156,
+  "margin_qbafpy": 0.00030971897584830543,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 704
+ },
+ {
+  "source": "exh_QE_ss_ss:top0",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.0,
+   "t": 0.23,
+   "b1": 0.52,
+   "t'": 0.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.53,
+   1.0
+  ],
+  "margin_grid": 0.015737501232923112,
+  "margin_mp": 0.015737501232923105,
+  "margin_qbafpy": 0.015737501232923112,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 76923
+ },
+ {
+  "source": "exh_QE_ss_ss:top1",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.0,
+   "t": 0.26,
+   "b1": 0.52,
+   "t'": 0.04
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.51,
+   1.0
+  ],
+  "margin_grid": 0.01566750629722921,
+  "margin_mp": 0.015667506297229218,
+  "margin_qbafpy": 0.01566750629722921,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 76923
+ },
+ {
+  "source": "exh_QE_ss_ss:top2",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.0,
+   "t": 0.24,
+   "b1": 0.51,
+   "t'": 0.02
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.54,
+   1.0
+  ],
+  "margin_grid": 0.01564986340550134,
+  "margin_mp": 0.015649863405501313,
+  "margin_qbafpy": 0.01564986340550134,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 76923
+ },
+ {
+  "source": "exh_EB_ss_ss:top0",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.14,
+   "t": 0.46,
+   "b1": 0.69,
+   "t'": 0.35
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_grid": 0.0011456992753656747,
+  "margin_mp": 0.0011456992753657498,
+  "margin_qbafpy": 0.0011456992753656747,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 3577
+ },
+ {
+  "source": "exh_EB_ss_ss:top1",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.12,
+   "t": 0.43,
+   "b1": 0.73,
+   "t'": 0.31
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_grid": 0.0011060163921204902,
+  "margin_mp": 0.0011060163921205225,
+  "margin_qbafpy": 0.0011060163921204902,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 3577
+ },
+ {
+  "source": "exh_EB_ss_ss:top2",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "a1": 0.15,
+   "t": 0.32,
+   "b1": 0.66,
+   "t'": 0.23
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "a1"
+   ],
+   [
+    "a1",
+    "t"
+   ],
+   [
+    "x",
+    "b1"
+   ],
+   [
+    "b1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_grid": 0.0010943921454842354,
+  "margin_mp": 0.0010943921454841198,
+  "margin_qbafpy": 0.0010943921454842354,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "pairs_tested": 52025100,
+  "pairs_positive": 3577
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.6950738777962606,
+   "c2": 0.16339997643876708,
+   "t": 0.4750626864495292,
+   "t'": 0.40072558470817615,
+   "z1": 0.00022438461319136197,
+   "z2": 0.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z2",
+    "c1"
+   ],
+   [
+    "z2",
+    "c2"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.432,
+   1.0
+  ],
+  "margin_grid": 0.0003625515592727835,
+  "margin_mp": 0.00036255155927283564,
+  "margin_qbafpy": 0.0003625515592727835,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z2>c1,z2>c2"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.48,
+   "c2": 0.75,
+   "t": 0.44,
+   "t'": 0.49,
+   "z1": 0.82,
+   "z2": 0.12
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z2",
+    "c1"
+   ],
+   [
+    "z2",
+    "c2"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.29,
+   1.0
+  ],
+  "margin_grid": 0.00023212698533048304,
+  "margin_mp": 0.0002321269853305778,
+  "margin_qbafpy": 0.00023212698533048304,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z2>c1,z2>c2"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_nice",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.24544762926124222,
+   "c2": 0.6943827780642577,
+   "t": 0.6206850257394476,
+   "t'": 0.6731915149426497,
+   "z1": 0.5679747802054846,
+   "z2": 0.4336489172931932
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ],
+   [
+    "z2",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4305,
+   1.0
+  ],
+  "margin_grid": 0.0002423740536340313,
+  "margin_mp": 0.0002423740536339801,
+  "margin_qbafpy": 0.0002423740536340313,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t',z2>t"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_nice",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.28,
+   "c2": 0.7,
+   "t": 0.43,
+   "t'": 0.42,
+   "z1": 0.06,
+   "z2": 0.58
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ],
+   [
+    "z2",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_grid": 0.00021474252613551403,
+  "margin_mp": 0.00021474252613548376,
+  "margin_qbafpy": 0.00021474252613551403,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t',z2>t"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_top1",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.15532264616394048,
+   "c2": 0.7033784470810253,
+   "t": 0.4661269579757261,
+   "t'": 0.5399107473891003,
+   "z1": 2.45181755479259e-12,
+   "z2": 0.00017756032951746252
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "c2"
+   ],
+   [
+    "z2",
+    "c1"
+   ],
+   [
+    "z2",
+    "c2"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.431,
+   1.0
+  ],
+  "margin_grid": 0.00036043266060503676,
+  "margin_mp": 0.00036043266060503627,
+  "margin_qbafpy": 0.00036043266060503676,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>c2,z2>c1,z2>c2"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_top1",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.17,
+   "c2": 0.69,
+   "t": 0.47,
+   "t'": 0.54,
+   "z1": 0.06,
+   "z2": 0.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "c2"
+   ],
+   [
+    "z2",
+    "c1"
+   ],
+   [
+    "z2",
+    "c2"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.2,
+   1.0
+  ],
+  "margin_grid": 0.00023926637015436736,
+  "margin_mp": 0.0002392663701543526,
+  "margin_qbafpy": 0.00023926637015436736,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>c2,z2>c1,z2>c2"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_top2",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.6756315285345917,
+   "c2": 0.17496313018910992,
+   "t": 0.5007417371409688,
+   "t'": 0.43159341745777424,
+   "z1": 0.0,
+   "z2": 0.004382270924187366
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ],
+   [
+    "z1",
+    "t'"
+   ],
+   [
+    "z2",
+    "t"
+   ],
+   [
+    "z2",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.432,
+   1.0
+  ],
+  "margin_grid": 0.0003600475492498978,
+  "margin_mp": 0.0003600475492498677,
+  "margin_qbafpy": 0.0003600475492498978,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>t,z1>t',z2>t,z2>t'"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:minn_top2",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.68,
+   "c2": 0.17,
+   "t": 0.5,
+   "t'": 0.43,
+   "z1": 0.02,
+   "z2": 0.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ],
+   [
+    "z1",
+    "t'"
+   ],
+   [
+    "z2",
+    "t"
+   ],
+   [
+    "z2",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_grid": 0.00020993798300039668,
+  "margin_mp": 0.0002099379830003867,
+  "margin_qbafpy": 0.00020993798300039668,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>t,z1>t',z2>t,z2>t'"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:branch33",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.1314905337989501,
+   "c2": 0.6553036060408866,
+   "c3": 0.2735092214023361,
+   "c4": 0.6855136340235098,
+   "t": 0.34088354263837584,
+   "t'": 0.390573125519142
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c2",
+    "c4"
+   ],
+   [
+    "c3",
+    "t"
+   ],
+   [
+    "c4",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4278,
+   1.0
+  ],
+  "margin_grid": 3.980350329302329e-05,
+  "margin_mp": 3.980350329293566e-05,
+  "margin_qbafpy": 3.980350329302329e-05,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>c3,c2>c4,c3>t,c4>t'"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:branch33",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.14,
+   "c2": 0.63,
+   "c3": 0.27,
+   "c4": 0.68,
+   "t": 0.35,
+   "t'": 0.4
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c2",
+    "c4"
+   ],
+   [
+    "c3",
+    "t"
+   ],
+   [
+    "c4",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.38,
+   1.0
+  ],
+  "margin_grid": 2.9532749444061146e-05,
+  "margin_mp": 2.9532749443847863e-05,
+  "margin_qbafpy": 2.9532749444061146e-05,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>c3,c2>c4,c3>t,c4>t'"
+ },
+ {
+  "source": "eb_aomt_shapes_n7:branch24",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 7,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.5081250892770679,
+   "c2": 0.0009002607898487905,
+   "c3": 0.12674658229216973,
+   "t": 0.4465589629984854,
+   "c5": 0.7817798279162109,
+   "t'": 0.5525343531093192
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c2",
+    "t"
+   ],
+   [
+    "c3",
+    "c5"
+   ],
+   [
+    "c5",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4145,
+   1.0
+  ],
+  "margin_grid": 3.5622727452278014e-06,
+  "margin_mp": 3.56227274515987e-06,
+  "margin_qbafpy": 3.5622727452278014e-06,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>c3,c2>t,c3>c5,c5>t'"
+ },
+ {
+  "source": "sd_aomt_shapes_n3-6:minn_raw",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0,
+   "c2": 0.34097283545565016,
+   "t": 0.9999540839389464,
+   "t'": 0.7762059460995817,
+   "z1": 0.39436090230041376
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4035,
+   1.0
+  ],
+  "margin_grid": 0.003487343928486819,
+  "margin_mp": 0.0034873439284869557,
+  "margin_qbafpy": 0.003487343928486819,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1"
+ },
+ {
+  "source": "sd_aomt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.89,
+   "c2": 0.4,
+   "t": 0.98,
+   "t'": 0.81,
+   "z1": 0.3
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_grid": 0.0031174089068826127,
+  "margin_mp": 0.003117408906882591,
+  "margin_qbafpy": 0.0031174089068826127,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1"
+ },
+ {
+  "source": "sd_aomt_shapes_n3-6:minn_top1",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0,
+   "c2": 0.7924681382455536,
+   "t": 0.9304476688900416,
+   "t'": 0.9999899876694174,
+   "z1": 0.37153111332893946
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.403,
+   1.0
+  ],
+  "margin_grid": 0.0032308968138428096,
+  "margin_mp": 0.003230896813842643,
+  "margin_qbafpy": 0.0032308968138428096,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t'"
+ },
+ {
+  "source": "sd_aomt_shapes_n3-6:minn_top1",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.98,
+   "c2": 0.77,
+   "t": 0.9,
+   "t'": 0.98,
+   "z1": 0.4
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.38,
+   1.0
+  ],
+  "margin_grid": 0.003095975232198067,
+  "margin_mp": 0.0030959752321981426,
+  "margin_qbafpy": 0.003095975232198067,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t'"
+ },
+ {
+  "source": "sd_aomt_shapes_n3-6:minn_top2",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.853249613490769,
+   "t": 0.9998182684161723,
+   "c3": 0.9999999980113563,
+   "t'": 0.855132958944675,
+   "z1": 0.8092970631234155
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c3",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4218,
+   1.0
+  ],
+  "margin_grid": 0.0028276420434822924,
+  "margin_mp": 0.002827642043482367,
+  "margin_qbafpy": 0.0028276420434822924,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>t,c1>c3,c3>t',z1>t"
+ },
+ {
+  "source": "sd_aomt_shapes_n3-6:minn_top2",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.82,
+   "t": 1.0,
+   "c3": 1.0,
+   "t'": 0.86,
+   "z1": 0.81
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c3",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.31,
+   1.0
+  ],
+  "margin_grid": 0.002549273147604003,
+  "margin_mp": 0.002549273147603934,
+  "margin_qbafpy": 0.002549273147604003,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>t,c1>c3,c3>t',z1>t"
+ },
+ {
+  "source": "qe_somt_shapes_n3-6:minn_raw",
+  "kind": "raw",
+  "sem": "QuadraticEnergy",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 1.6107834564199643e-13,
+   "t'": 0.610700914299876,
+   "z1": 1.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.5998,
+   1.0
+  ],
+  "margin_grid": 0.005350457149905785,
+  "margin_mp": 0.005350457149905784,
+  "margin_qbafpy": 0.005350457149905785,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>t',z1>t"
+ },
+ {
+  "source": "qe_somt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.05,
+   "t'": 0.63,
+   "z1": 1.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.57,
+   1.0
+  ],
+  "margin_grid": 0.004999999999999893,
+  "margin_mp": 0.005,
+  "margin_qbafpy": 0.004999999999999893,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>t',z1>t"
+ },
+ {
+  "source": "qe_somt_shapes_n3-6:best_raw",
+  "kind": "raw",
+  "sem": "QuadraticEnergy",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.2580207584698776,
+   "c2": 1.2288117956959845e-05,
+   "t": 1.1480984367039389e-08,
+   "t'": 0.31562870217565403,
+   "z1": 1.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.451,
+   1.0
+  ],
+  "margin_grid": 0.03213863063171657,
+  "margin_mp": 0.0321386306317165,
+  "margin_qbafpy": 0.03213863063171657,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t',z1>c1"
+ },
+ {
+  "source": "qe_somt_shapes_n3-6:best_raw",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.24,
+   "c2": 0.01,
+   "t": 0.0,
+   "t'": 0.31,
+   "z1": 1.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_grid": 0.031908528282181714,
+  "margin_mp": 0.031908528282181804,
+  "margin_qbafpy": 0.031908528282181714,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t',z1>c1"
+ },
+ {
+  "source": "qe_somt_shapes_n3-6:n5best",
+  "kind": "raw",
+  "sem": "QuadraticEnergy",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 8.397924630606302e-10,
+   "t": 0.13035456140994922,
+   "t'": 8.935353801856097e-10,
+   "z1": 0.7436480731792732
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.2075,
+   1.0
+  ],
+  "margin_grid": 0.01782333884971779,
+  "margin_mp": 0.01782333884971775,
+  "margin_qbafpy": 0.01782333884971779,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,c1>t',z1>c1"
+ },
+ {
+  "source": "qe_somt_shapes_n3-6:n5best",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.04,
+   "t": 0.14,
+   "t'": 0.0,
+   "z1": 0.73
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.2,
+   1.0
+  ],
+  "margin_grid": 0.01744032870061442,
+  "margin_mp": 0.017440328700614363,
+  "margin_qbafpy": 0.01744032870061442,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,c1>t',z1>c1"
+ },
+ {
+  "source": "eb_somt_shapes_n3-6:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.6949741406820866,
+   "c2": 0.13963760380555001,
+   "t": 0.38387264506670216,
+   "t'": 0.49535644167688847
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.5363,
+   1.0
+  ],
+  "margin_grid": 0.0011733991977196379,
+  "margin_mp": 0.0011733991977196244,
+  "margin_qbafpy": 0.0011733991977196379,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t'"
+ },
+ {
+  "source": "eb_somt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.14,
+   "c2": 0.69,
+   "t": 0.46,
+   "t'": 0.35
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_grid": 0.0011456992753656747,
+  "margin_mp": 0.0011456992753657498,
+  "margin_qbafpy": 0.0011456992753656747,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t'"
+ },
+ {
+  "source": "eb_somt_shapes_n3-6:best_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.4868794778223546,
+   "c2": 0.13964865890436157,
+   "t": 0.36771789962023593,
+   "t'": 0.27177521116211384,
+   "z1": 0.9999832650553181
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.517,
+   1.0
+  ],
+  "margin_grid": 0.002084930575091626,
+  "margin_mp": 0.0020849305750915963,
+  "margin_qbafpy": 0.002084930575091626,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t'"
+ },
+ {
+  "source": "eb_somt_shapes_n3-6:best_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.47,
+   "c2": 0.16,
+   "t": 0.37,
+   "t'": 0.27,
+   "z1": 0.98
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.33,
+   1.0
+  ],
+  "margin_grid": 0.001545965977311714,
+  "margin_mp": 0.0015459659773118042,
+  "margin_qbafpy": 0.001545965977311714,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t'"
+ },
+ {
+  "source": "eb_somt_shapes_n3-6:best_nice",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.5413296997544931,
+   "c2": 0.1733158516892225,
+   "t": 0.30374926211002007,
+   "t'": 0.41091016338881237,
+   "z1": 1.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.513,
+   1.0
+  ],
+  "margin_grid": 0.0019191385827563856,
+  "margin_mp": 0.001919138582756277,
+  "margin_qbafpy": 0.0019191385827563856,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t',z1>c1"
+ },
+ {
+  "source": "eb_somt_shapes_n3-6:best_nice",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.56,
+   "c2": 0.17,
+   "t": 0.3,
+   "t'": 0.41,
+   "z1": 0.99
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_grid": 0.0015767834642043121,
+  "margin_mp": 0.001576783464204282,
+  "margin_qbafpy": 0.0015767834642043121,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t',z1>c1"
+ },
+ {
+  "source": "sd_somt_shapes_n3-6:minn_raw",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0227302480900933e-10,
+   "t": 4.8680931343333793e-11,
+   "t'": 0.21710891486803552,
+   "z1": 0.3141231396161982
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.3188,
+   1.0
+  ],
+  "margin_grid": 0.021927390094523713,
+  "margin_mp": 0.021927390094523755,
+  "margin_qbafpy": 0.021927390094523713,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,c1>t',z1>t"
+ },
+ {
+  "source": "sd_somt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.0,
+   "t": 0.02,
+   "t'": 0.23,
+   "z1": 0.31
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.31,
+   1.0
+  ],
+  "margin_grid": 0.020432495732602918,
+  "margin_mp": 0.020432495732602914,
+  "margin_qbafpy": 0.020432495732602918,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,c1>t',z1>t"
+ },
+ {
+  "source": "sd_somt_shapes_n3-6:best_raw",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 2.7164617614223713e-07,
+   "t": 1.4585743555784262e-06,
+   "c3": 0.0,
+   "t'": 0.30249542428676895,
+   "z1": 0.48285178165009784
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c3",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.301,
+   1.0
+  ],
+  "margin_grid": 0.02312913592704202,
+  "margin_mp": 0.023129135927041956,
+  "margin_qbafpy": 0.02312913592704202,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,c1>c3,c3>t',z1>t"
+ },
+ {
+  "source": "sd_somt_shapes_n3-6:best_raw",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.0,
+   "t": 0.0,
+   "c3": 0.01,
+   "t'": 0.3,
+   "z1": 0.49
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c3",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.24,
+   1.0
+  ],
+  "margin_grid": 0.021928367333377607,
+  "margin_mp": 0.021928367333377632,
+  "margin_qbafpy": 0.021928367333377607,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,c1>c3,c3>t',z1>t"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBasedTop",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.5820182894777238,
+   "t": 0.46486698751390154,
+   "t'": 0.44267648355144995
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.51,
+   1.0
+  ],
+  "margin_grid": 0.005393803135295361,
+  "margin_mp": 0.0053938031352953105,
+  "margin_qbafpy": 0.005393803135295361,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,c1>t,t>t'"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBasedTop",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.63,
+   "t": 0.46,
+   "t'": 0.43
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.55,
+   1.0
+  ],
+  "margin_grid": 0.005251695993499839,
+  "margin_mp": 0.005251695993499805,
+  "margin_qbafpy": 0.005251695993499839,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,c1>t,t>t'"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:best_raw",
+  "kind": "raw",
+  "sem": "EulerBasedTop",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.5820182894777457,
+   "t": 0.47239481545357054,
+   "c3": 0.4126893149655406,
+   "t'": 0.4427754242793296
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.51,
+   1.0
+  ],
+  "margin_grid": 0.0054036367363778925,
+  "margin_mp": 0.005403636736377867,
+  "margin_qbafpy": 0.0054036367363778925,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,c1>t,c1>c3,c3>t'"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "sem": "EulerBasedTop",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.6,
+   "t": 0.46,
+   "c3": 0.43,
+   "t'": 0.43
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_grid": 0.0053171120308384,
+  "margin_mp": 0.005317112030838478,
+  "margin_qbafpy": 0.0053171120308384,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,c1>t,c1>c3,c3>t'"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:minn_top1",
+  "kind": "raw",
+  "sem": "EulerBasedTop",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.49605288117215107,
+   "t": 0.566163670197745,
+   "t'": 0.5705819683723157
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_grid": 0.004906583593273672,
+  "margin_mp": 0.004906583593273871,
+  "margin_qbafpy": 0.004906583593273672,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,t>t'"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:minn_top1",
+  "kind": "nice",
+  "sem": "EulerBasedTop",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.44,
+   "t": 0.55,
+   "t'": 0.56
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.38,
+   1.0
+  ],
+  "margin_grid": 0.004600005541510077,
+  "margin_mp": 0.004600005541510206,
+  "margin_qbafpy": 0.004600005541510077,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,t>t'"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:minn_top2",
+  "kind": "raw",
+  "sem": "EulerBasedTop",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.49605288117294777,
+   "t": 0.5673952026080806,
+   "t'": 0.5719638654427763
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_grid": 0.004900537957940543,
+  "margin_mp": 0.004900537957940492,
+  "margin_qbafpy": 0.004900537957940543,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,c1>t',t>t'"
+ },
+ {
+  "source": "ebt_ao_shapes_n3-5:minn_top2",
+  "kind": "nice",
+  "sem": "EulerBasedTop",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.44,
+   "t": 0.55,
+   "t'": 0.56
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.38,
+   1.0
+  ],
+  "margin_grid": 0.004600005541510077,
+  "margin_mp": 0.004600005541510206,
+  "margin_qbafpy": 0.004600005541510077,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,c1>t',t>t'"
+ },
+ {
+  "source": "ebt_aomt_shapes_n3-6:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBasedTop",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.15840386526805572,
+   "c2": 0.6990388040085663,
+   "t": 0.4584211111307027,
+   "t'": 0.5316920673121208
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4315,
+   1.0
+  ],
+  "margin_grid": 0.00036154932042020693,
+  "margin_mp": 0.0003615493204200583,
+  "margin_qbafpy": 0.00036154932042020693,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t'"
+ },
+ {
+  "source": "ebt_aomt_shapes_n3-6:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBasedTop",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.73,
+   "c2": 0.14,
+   "t": 0.53,
+   "t'": 0.45
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_grid": 0.00030971897584830543,
+  "margin_mp": 0.0003097189758483156,
+  "margin_qbafpy": 0.00030971897584830543,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t'"
+ },
+ {
+  "source": "ebt_aomt_shapes_n3-6:best_raw",
+  "kind": "raw",
+  "sem": "EulerBasedTop",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.4265029579054601,
+   "c2": 0.5267092364558323,
+   "t": 0.4503921304089388,
+   "t'": 0.4692785151699096,
+   "z1": 0.4579999999997566
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.458,
+   1.0
+  ],
+  "margin_grid": 0.004640056418970806,
+  "margin_mp": 0.00464005641897084,
+  "margin_qbafpy": 0.004640056418970806,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t'"
+ },
+ {
+  "source": "ebt_aomt_shapes_n3-6:best_raw",
+  "kind": "nice",
+  "sem": "EulerBasedTop",
+  "n": 6,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.47,
+   "c2": 0.51,
+   "t": 0.49,
+   "t'": 0.5,
+   "z1": 0.44
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_grid": 0.004522779968447743,
+  "margin_mp": 0.004522779968447847,
+  "margin_qbafpy": 0.004522779968447743,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>c2,c1>t,c2>t',z1>c1,z1>t'"
+ },
+ {
+  "source": "eb_ao_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.41876361975467635,
+   "t'": 0.40024580106937846,
+   "z1": 0.4691505392877668
+  },
+  "att": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4358,
+   1.0
+  ],
+  "margin_grid": 0.001086366109469994,
+  "margin_mp": 0.001086366109469916,
+  "margin_qbafpy": 0.001086366109469994,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>t,x>t',t>t',z1>t"
+ },
+ {
+  "source": "eb_ao_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.42,
+   "t'": 0.4,
+   "z1": 0.48
+  },
+  "att": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_grid": 0.0007744348297763493,
+  "margin_mp": 0.0007744348297763265,
+  "margin_qbafpy": 0.0007744348297763493,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>t,x>t',t>t',z1>t"
+ },
+ {
+  "source": "eb_ao_shapes_n3-5:best_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.23171128595284687,
+   "t": 0.4111317752845163,
+   "t'": 0.44037436838720845,
+   "c4": 0.8041797815449839
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c4"
+   ],
+   [
+    "t'",
+    "t"
+   ],
+   [
+    "c4",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.431,
+   1.0
+  ],
+  "margin_grid": 0.001843755789866619,
+  "margin_mp": 0.001843755789866487,
+  "margin_qbafpy": 0.001843755789866619,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,c1>c4,t'>t,c4>t'"
+ },
+ {
+  "source": "eb_ao_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.23,
+   "t": 0.39,
+   "t'": 0.42,
+   "c4": 0.79
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c4"
+   ],
+   [
+    "t'",
+    "t"
+   ],
+   [
+    "c4",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.25,
+   1.0
+  ],
+  "margin_grid": 0.0015501076867765473,
+  "margin_mp": 0.0015501076867765384,
+  "margin_qbafpy": 0.0015501076867765473,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,c1>c4,t'>t,c4>t'"
+ },
+ {
+  "source": "eb_ao_shapes_n3-5:minn_top1",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.018421343413051475,
+   "t": 0.01890744945069646,
+   "t'": 0.018910446498983075
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.293,
+   1.0
+  ],
+  "margin_grid": 1.9729603739637724e-07,
+  "margin_mp": 1.9729603725950363e-07,
+  "margin_qbafpy": 1.9729603739637724e-07,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,t>t'"
+ },
+ {
+  "source": "eb_ao_shapes_n3-5:best_nice",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "t": 0.44861509757495477,
+   "t'": 0.4207435775274855,
+   "c3": 0.25022637494542277,
+   "z1": 0.8019876071158212
+  },
+  "att": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c3",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4325,
+   1.0
+  ],
+  "margin_grid": 0.0017645482599327744,
+  "margin_mp": 0.0017645482599327228,
+  "margin_qbafpy": 0.0017645482599327744,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>t,x>t',x>c3,t>t',c3>t',z1>t"
+ },
+ {
+  "source": "eb_ao_shapes_n3-5:best_nice",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "t": 0.4,
+   "t'": 0.37,
+   "c3": 0.35,
+   "z1": 0.87
+  },
+  "att": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c3",
+    "t'"
+   ],
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_grid": 0.0016389222466640652,
+  "margin_mp": 0.0016389222466641478,
+  "margin_qbafpy": 0.0016389222466640652,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>t,x>t',x>c3,t>t',c3>t',z1>t"
+ },
+ {
+  "source": "qe_so_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "QuadraticEnergy",
+  "n": 3,
+  "tau": {
+   "x": 0.5,
+   "t": 0.8828793973483602,
+   "t'": 0.7173144039985883
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.7145,
+   1.0
+  ],
+  "margin_grid": 0.0007130151929254369,
+  "margin_mp": 0.0007130151929253184,
+  "margin_qbafpy": 0.0007130151929254369,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>t',t>t'"
+ },
+ {
+  "source": "qe_so_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 3,
+  "tau": {
+   "x": 0.5,
+   "t": 0.88,
+   "t'": 0.71
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.72,
+   1.0
+  ],
+  "margin_grid": 0.0004989523755332126,
+  "margin_mp": 0.0004989523755331996,
+  "margin_qbafpy": 0.0004989523755332126,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>t',t>t'"
+ },
+ {
+  "source": "qe_so_shapes_n3-5:best_raw",
+  "kind": "raw",
+  "sem": "QuadraticEnergy",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 2.4097426446644835e-06,
+   "t": 0.3360124250516355,
+   "c3": 0.2002030079068418,
+   "t'": 1.7856729578572803e-14
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "t",
+    "c3"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.4133,
+   1.0
+  ],
+  "margin_grid": 0.06005803230636508,
+  "margin_mp": 0.0600580323063651,
+  "margin_qbafpy": 0.06005803230636508,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>c3,c1>t,c1>c3,t>c3,t>t',c3>t'"
+ },
+ {
+  "source": "qe_so_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.02,
+   "t": 0.33,
+   "c3": 0.19,
+   "t'": 0.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "t",
+    "c3"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.41,
+   1.0
+  ],
+  "margin_grid": 0.05969218746321203,
+  "margin_mp": 0.05969218746321195,
+  "margin_qbafpy": 0.059692187463211976,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>c3,c1>t,c1>c3,t>c3,t>t',c3>t'"
+ },
+ {
+  "source": "qe_so_shapes_n3-5:n4best",
+  "kind": "raw",
+  "sem": "QuadraticEnergy",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.4804739740070225,
+   "c2": 0.2914250486624853,
+   "t'": 8.202011677056348e-10
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "t",
+    "c2"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.4275,
+   1.0
+  ],
+  "margin_grid": 0.030330053374270638,
+  "margin_mp": 0.030330053374270634,
+  "margin_qbafpy": 0.030330053374270638,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>c2,t>c2,t>t',c2>t'"
+ },
+ {
+  "source": "qe_so_shapes_n3-5:n4best",
+  "kind": "nice",
+  "sem": "QuadraticEnergy",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.48,
+   "c2": 0.29,
+   "t'": 0.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "t",
+    "c2"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_grid": 0.03022150517546862,
+  "margin_mp": 0.030221505175468778,
+  "margin_qbafpy": 0.03022150517546862,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>c2,t>c2,t>t',c2>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0,
+   "t": 1.0,
+   "t'": 0.7972793870045325
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.414,
+   1.0
+  ],
+  "margin_grid": 0.03151959133635507,
+  "margin_mp": 0.031519591336355,
+  "margin_qbafpy": 0.03151959133635507,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,c1>t,t>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.99,
+   "t": 0.99,
+   "t'": 0.79
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.37,
+   1.0
+  ],
+  "margin_grid": 0.030062898384540182,
+  "margin_mp": 0.03006289838454015,
+  "margin_qbafpy": 0.030062898384540182,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,c1>t,t>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:minn_top1",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.5966669872898329,
+   "t": 0.9688134913244246,
+   "t'": 1.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.3058,
+   1.0
+  ],
+  "margin_grid": 0.015593254337787688,
+  "margin_mp": 0.015593251491047946,
+  "margin_qbafpy": 0.015593251491047955,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,t>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:minn_top1",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.6,
+   "t": 0.97,
+   "t'": 1.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.26,
+   1.0
+  ],
+  "margin_grid": 0.015000000000000013,
+  "margin_mp": 0.015,
+  "margin_qbafpy": 0.015000000000000013,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,t>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:minn_top2",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0,
+   "t": 0.975103044765842,
+   "t'": 1.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.414,
+   1.0
+  ],
+  "margin_grid": 0.012448477617079012,
+  "margin_mp": 0.012448477617079,
+  "margin_qbafpy": 0.012448477617079012,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,c1>t',t>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:minn_top2",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.97,
+   "t": 0.97,
+   "t'": 1.0
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.35,
+   1.0
+  ],
+  "margin_grid": 0.011450530333519504,
+  "margin_mp": 0.011450530333519416,
+  "margin_qbafpy": 0.011450530333519504,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>t',c1>t,c1>t',t>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:best_nice",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0,
+   "t": 1.0,
+   "c3": 5.81735115075235e-05,
+   "t'": 0.7972869734917425
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.4143,
+   1.0
+  ],
+  "margin_grid": 0.031519495601912695,
+  "margin_mp": 0.03151949560191269,
+  "margin_qbafpy": 0.031519495601912695,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>c3,c1>t,c1>c3,t>t',c3>t'"
+ },
+ {
+  "source": "sd_ao_shapes_n3-5:best_nice",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.0,
+   "t": 1.0,
+   "c3": 0.02,
+   "t'": 0.8
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c1",
+    "c3"
+   ],
+   [
+    "t",
+    "t'"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "sup": [],
+  "points": [
+   0.0,
+   0.41,
+   1.0
+  ],
+  "margin_grid": 0.03140742103989358,
+  "margin_mp": 0.03140742103989359,
+  "margin_qbafpy": 0.03140742103989358,
+  "certified": true,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "desc": "att=x>c1,x>t,x>c3,c1>t,c1>c3,t>t',c3>t'"
+ },
+ {
+  "source": "sd_so_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 3,
+  "tau": {
+   "x": 0.5,
+   "t": 0.13807114482914534,
+   "t'": 1.592803860287948e-16
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.1908,
+   1.0
+  ],
+  "margin_grid": 0.016750834182069158,
+  "margin_mp": 0.016750834182069196,
+  "margin_qbafpy": 0.016750834182069158,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>t',t>t'"
+ },
+ {
+  "source": "sd_so_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 3,
+  "tau": {
+   "x": 0.5,
+   "t": 0.14,
+   "t'": 0.0
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.19,
+   1.0
+  ],
+  "margin_grid": 0.01578637870735794,
+  "margin_mp": 0.015786378707357957,
+  "margin_qbafpy": 0.01578637870735794,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>t,x>t',t>t'"
+ },
+ {
+  "source": "sd_so_shapes_n3-5:best_raw",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 1.96286046043441e-10,
+   "c2": 0.073532173573752,
+   "t": 5.6607683418328895e-06,
+   "t'": 0.1369959801532989
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.2055,
+   1.0
+  ],
+  "margin_grid": 0.06849515969247844,
+  "margin_mp": 0.06849515969247853,
+  "margin_qbafpy": 0.06849515969247844,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,x>t,x>t',c1>c2,c1>t,c2>t"
+ },
+ {
+  "source": "sd_so_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.01,
+   "c2": 0.06,
+   "t": 0.0,
+   "t'": 0.14
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.21,
+   1.0
+  ],
+  "margin_grid": 0.06606016856403962,
+  "margin_mp": 0.06606016856403965,
+  "margin_qbafpy": 0.06606016856403962,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,x>t,x>t',c1>c2,c1>t,c2>t"
+ },
+ {
+  "source": "sd_so_shapes_n3-5:n4best",
+  "kind": "raw",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.0389877047875122,
+   "t": 9.036859335901917e-11,
+   "t'": 0.07504940559218069
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.265,
+   1.0
+  ],
+  "margin_grid": 0.037524702750906025,
+  "margin_mp": 0.037524702750906046,
+  "margin_qbafpy": 0.037524702750906025,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>t',c1>t"
+ },
+ {
+  "source": "sd_so_shapes_n3-5:n4best",
+  "kind": "nice",
+  "sem": "SquaredDFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.03,
+   "t": 0.01,
+   "t'": 0.08
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.2,
+   1.0
+  ],
+  "margin_grid": 0.03500000000000003,
+  "margin_mp": 0.035,
+  "margin_qbafpy": 0.03500000000000003,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>t',c1>t"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "DFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.8546099290780297,
+   "t'": 0.4361702127659353,
+   "z1": 0.5900000000000343
+  },
+  "att": [
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.59,
+   1.0
+  ],
+  "margin_grid": 0.08578014184396687,
+  "margin_mp": 0.08578014184396691,
+  "margin_qbafpy": 0.08578014184396687,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=z1>t sup=x>t,x>t'"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "DFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.86,
+   "t'": 0.42,
+   "z1": 0.61
+  },
+  "att": [
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.61,
+   1.0
+  ],
+  "margin_grid": 0.08459999999999995,
+  "margin_mp": 0.0846,
+  "margin_qbafpy": 0.08459999999999995,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=z1>t sup=x>t,x>t'"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:best_raw",
+  "kind": "raw",
+  "sem": "DFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 4.9184470155177716e-08,
+   "t": 0.4444444590176257,
+   "t'": 0.1111110819647575,
+   "z1": 0.5000000000000016
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_grid": 0.11111110382451966,
+  "margin_mp": 0.1111111038245197,
+  "margin_qbafpy": 0.11111110382451966,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>t sup=c1>t',z1>c1"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "sem": "DFQuAD",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.0,
+   "t": 0.47,
+   "t'": 0.11,
+   "z1": 0.53
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "c1",
+    "t'"
+   ],
+   [
+    "z1",
+    "c1"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.53,
+   1.0
+  ],
+  "margin_grid": 0.11,
+  "margin_mp": 0.11,
+  "margin_qbafpy": 0.11,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,x>t sup=c1>t',z1>c1"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:minn_nice",
+  "kind": "raw",
+  "sem": "DFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.14539007091973677,
+   "t'": 0.5638297872253191,
+   "z1": 0.5899999999999977
+  },
+  "att": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ]
+  ],
+  "sup": [
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.59,
+   1.0
+  ],
+  "margin_grid": 0.08578014184264438,
+  "margin_mp": 0.08578014184264436,
+  "margin_qbafpy": 0.08578014184264438,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>t,x>t' sup=z1>t"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:minn_nice",
+  "kind": "nice",
+  "sem": "DFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.14,
+   "t'": 0.58,
+   "z1": 0.61
+  },
+  "att": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ]
+  ],
+  "sup": [
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.61,
+   1.0
+  ],
+  "margin_grid": 0.08460000000000001,
+  "margin_mp": 0.0846,
+  "margin_qbafpy": 0.08460000000000001,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>t,x>t' sup=z1>t"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:minn_top2",
+  "kind": "raw",
+  "sem": "DFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.8333333333333348,
+   "t'": 0.0,
+   "z1": 0.5000000000000018
+  },
+  "att": [
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_grid": 0.08333333333333248,
+  "margin_mp": 0.0833333333333324,
+  "margin_qbafpy": 0.08333333333333248,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=z1>t sup=x>t,x>t',z1>t'"
+ },
+ {
+  "source": "dfquad_mt_shapes_n3-5:minn_top2",
+  "kind": "nice",
+  "sem": "DFQuAD",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "t": 0.83,
+   "t'": 0.03,
+   "z1": 0.49
+  },
+  "att": [
+   [
+    "z1",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "z1",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_grid": 0.08199999999999996,
+  "margin_mp": 0.082,
+  "margin_qbafpy": 0.08199999999999996,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=z1>t sup=x>t,x>t',z1>t'"
+ },
+ {
+  "source": "eb_so_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.426782151724588,
+   "t": 0.796371880330724,
+   "t'": 0.7422289061018907
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.4085,
+   1.0
+  ],
+  "margin_grid": 0.0009000208747459437,
+  "margin_mp": 0.0009000208747458896,
+  "margin_qbafpy": 0.0009000208747459437,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>t',c1>t,t>t'"
+ },
+ {
+  "source": "eb_so_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 4,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.48,
+   "t": 0.75,
+   "t'": 0.7
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_grid": 0.0007321406800134822,
+  "margin_mp": 0.0007321406800135268,
+  "margin_qbafpy": 0.0007321406800134822,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>t',c1>t,t>t'"
+ },
+ {
+  "source": "eb_so_shapes_n3-5:best_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.13275295230878859,
+   "c2": 0.10656841835504216,
+   "t": 0.5436182839667869,
+   "t'": 0.4747954217952225
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.4915,
+   1.0
+  ],
+  "margin_grid": 0.0034602339661229387,
+  "margin_mp": 0.003460233966122797,
+  "margin_qbafpy": 0.0034602339661229387,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,x>t,x>t',c1>c2,c1>t,c2>t,t>t'"
+ },
+ {
+  "source": "eb_so_shapes_n3-5:best_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.15,
+   "c2": 0.09,
+   "t": 0.55,
+   "t'": 0.48
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t"
+   ],
+   [
+    "t",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_grid": 0.003350935896434981,
+  "margin_mp": 0.0033509358964350353,
+  "margin_qbafpy": 0.003350935896434981,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,x>t,x>t',c1>c2,c1>t,c2>t,t>t'"
+ },
+ {
+  "source": "eb_so_shapes_n3-5:best_nice",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.9997123193949364,
+   "t": 0.30800198626354514,
+   "c3": 0.15892757200130203,
+   "t'": 0.4829575274389462
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.4652,
+   1.0
+  ],
+  "margin_grid": 0.003147533666446156,
+  "margin_mp": 0.0031475336664461852,
+  "margin_qbafpy": 0.003147533666446156,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>c3,x>t',c1>t,c3>t'"
+ },
+ {
+  "source": "eb_so_shapes_n3-5:best_nice",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.95,
+   "t": 0.31,
+   "c3": 0.18,
+   "t'": 0.47
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "t"
+   ],
+   [
+    "x",
+    "c3"
+   ],
+   [
+    "x",
+    "t'"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c3",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.41,
+   1.0
+  ],
+  "margin_grid": 0.0030102550494897073,
+  "margin_mp": 0.0030102550494896705,
+  "margin_qbafpy": 0.0030102550494897073,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>t,x>c3,x>t',c1>t,c3>t'"
+ },
+ {
+  "source": "eb_mt_shapes_n3-5:minn_raw",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.3191990554573925,
+   "c2": 0.13914197184961788,
+   "t": 0.3830943047253513,
+   "t'": 0.46249519062798494
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_grid": 0.0018160679373491195,
+  "margin_mp": 0.001816067937349072,
+  "margin_qbafpy": 0.0018160679373491195,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,c2>t' sup=x>c2,c1>t"
+ },
+ {
+  "source": "eb_mt_shapes_n3-5:minn_raw",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.29,
+   "c2": 0.12,
+   "t": 0.42,
+   "t'": 0.49
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.45,
+   1.0
+  ],
+  "margin_grid": 0.0016188230468754394,
+  "margin_mp": 0.0016188230468754375,
+  "margin_qbafpy": 0.0016188230468754394,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,c2>t' sup=x>c2,c1>t"
+ },
+ {
+  "source": "eb_mt_shapes_n3-5:minn_top1",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.31150722683769044,
+   "c2": 0.07741473825794469,
+   "t": 0.6376589055440615,
+   "t'": 0.5849351839239239
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "c1",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.5095,
+   1.0
+  ],
+  "margin_grid": 0.0014064180215667133,
+  "margin_mp": 0.0014064180215666267,
+  "margin_qbafpy": 0.0014064180215667133,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,c1>t sup=x>c2,c2>t'"
+ },
+ {
+  "source": "eb_mt_shapes_n3-5:minn_top1",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.38,
+   "c2": 0.08,
+   "t": 0.66,
+   "t'": 0.6
+  },
+  "att": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "c1",
+    "t"
+   ]
+  ],
+  "sup": [
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.23,
+   1.0
+  ],
+  "margin_grid": 0.0008506281514224501,
+  "margin_mp": 0.0008506281514225252,
+  "margin_qbafpy": 0.0008506281514224501,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att=x>c1,c1>t sup=x>c2,c2>t'"
+ },
+ {
+  "source": "eb_mt_shapes_n3-5:minn_top2",
+  "kind": "raw",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.14055723328891673,
+   "c2": 0.6976951950675994,
+   "t": 0.5628708502622192,
+   "t'": 0.45343532749484167
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.535,
+   1.0
+  ],
+  "margin_grid": 0.0010972185218359742,
+  "margin_mp": 0.0010972185218358762,
+  "margin_qbafpy": 0.0010972185218359742,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t'"
+ },
+ {
+  "source": "eb_mt_shapes_n3-5:minn_top2",
+  "kind": "nice",
+  "sem": "EulerBased",
+  "n": 5,
+  "tau": {
+   "x": 0.5,
+   "c1": 0.14,
+   "c2": 0.69,
+   "t": 0.46,
+   "t'": 0.35
+  },
+  "att": [],
+  "sup": [
+   [
+    "x",
+    "c1"
+   ],
+   [
+    "x",
+    "c2"
+   ],
+   [
+    "c1",
+    "t"
+   ],
+   [
+    "c2",
+    "t'"
+   ]
+  ],
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_grid": 0.0011456992753656747,
+  "margin_mp": 0.0011456992753657498,
+  "margin_qbafpy": 0.0011456992753656747,
+  "certified": true,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "desc": "att= sup=x>c1,x>c2,c1>t,c2>t'"
+ }
+]

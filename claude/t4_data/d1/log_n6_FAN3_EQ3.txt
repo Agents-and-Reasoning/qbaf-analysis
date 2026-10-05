@@ -1,0 +1,19 @@
+n=6 kinds=('bipolar',) classes=['FAN3', 'EQ3']: 178 shapes, sems=['QuadraticEnergy', 'DFQuAD', 'SquaredDFQuAD', 'EulerBased', 'EulerBasedTop']
+  1/17 jobs, 205s
+  2/17 jobs, 205s
+  3/17 jobs, 388s
+  4/17 jobs, 398s
+  5/17 jobs, 589s
+  6/17 jobs, 602s
+  7/17 jobs, 777s
+  8/17 jobs, 786s
+  9/17 jobs, 948s
+  10/17 jobs, 954s
+  11/17 jobs, 1101s
+  12/17 jobs, 1103s
+  13/17 jobs, 1238s
+  14/17 jobs, 1239s
+  15/17 jobs, 1357s
+  16/17 jobs, 1364s
+  17/17 jobs, 1382s
+done 1382.2 s; (searched, positive) per sem: {'QuadraticEnergy': [178, 148], 'DFQuAD': [178, 140], 'SquaredDFQuAD': [178, 162], 'EulerBased': [178, 178], 'EulerBasedTop': [178, 178]}

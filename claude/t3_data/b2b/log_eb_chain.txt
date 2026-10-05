@@ -1,0 +1,11 @@
+[   13.2s] offsets=True r=0 P=1 Q=1 ratio=-0.001521 margin=1.11e-16
+[   31.8s] offsets=True r=0 P=2 Q=1 ratio=-0.001493 margin=-0
+[   58.8s] offsets=True r=0 P=2 Q=2 ratio=0.1213 margin=0.0001557
+[   83.2s] offsets=True r=0 P=3 Q=1 ratio=-0.001468 margin=-0
+[  123.2s] offsets=True r=0 P=3 Q=2 ratio=-0.001704 margin=-3.736e-09
+[  178.9s] offsets=True r=0 P=3 Q=3 ratio=-0.001663 margin=1.492e-08
+[  219.9s] offsets=True r=0 P=4 Q=1 ratio=-0.001488 margin=-0
+[  272.3s] offsets=True r=0 P=4 Q=2 ratio=-0.001597 margin=-2.468e-08
+[  336.1s] offsets=True r=0 P=4 Q=3 ratio=-0.001763 margin=-1.159e-09
+[  415.7s] offsets=True r=0 P=4 Q=4 ratio=-0.001732 margin=-6.401e-10
+Traceback-marker: run stopped by the agent (poor DE convergence with offsets in [0,3]); superseded by t3_b2b_eb_chain2.py

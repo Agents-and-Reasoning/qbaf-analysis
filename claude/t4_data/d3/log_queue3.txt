@@ -1,0 +1,160 @@
+[pnm n=3 strongPNM rows=['gen', 'AO', 'SO', 'CP', 'MT', 'AOMT', 'SOMT']] 15 shapes, sems=5, mode=full
+  screen done: 75 records, 5s
+  DE on 75 (shape, sem) pairs
+  DE done: 37s
+   gen   QE        shapes     15 pos(screen)      4  best 0.04668577014621411
+   AO    QE        shapes      3 pos(screen)      1  best 0.03939959225995637
+   SO    QE        shapes      3 pos(screen)      1  best 0.0007128007291157257
+   CP    QE        shapes     11 pos(screen)      2  best 0.03084229978671077
+   MT    QE        shapes      7 pos(screen)      0  best -4.8973419585873756e-05
+   AOMT  QE        shapes      2 pos(screen)      0  best -4.912851174110333e-05
+   SOMT  QE        shapes      2 pos(screen)      0  best -2.733617189548676e-05
+   gen   DFQuAD    shapes     15 pos(screen)      0  best 5.551115123125783e-17
+   AO    DFQuAD    shapes      3 pos(screen)      0  best 0.0
+   SO    DFQuAD    shapes      3 pos(screen)      0  best 5.551115123125783e-17
+   CP    DFQuAD    shapes     11 pos(screen)      0  best 5.551115123125783e-17
+   MT    DFQuAD    shapes      7 pos(screen)      0  best 5.551115123125783e-17
+   AOMT  DFQuAD    shapes      2 pos(screen)      0  best -0.005241405046165604
+   SOMT  DFQuAD    shapes      2 pos(screen)      0  best 5.551115123125783e-17
+   gen   SD-DFQuAD shapes     15 pos(screen)      3  best 0.053511655998800145
+   AO    SD-DFQuAD shapes      3 pos(screen)      0  best -8.593950007011741e-07
+   SO    SD-DFQuAD shapes      3 pos(screen)      1  best 0.016750753197478957
+   CP    SD-DFQuAD shapes     11 pos(screen)      2  best 0.053511655998800145
+   MT    SD-DFQuAD shapes      7 pos(screen)      0  best -9.706853038245027e-05
+   AOMT  SD-DFQuAD shapes      2 pos(screen)      0  best -0.00020955314398020397
+   SOMT  SD-DFQuAD shapes      2 pos(screen)      0  best -9.706853038245027e-05
+   gen   EB        shapes     15 pos(screen)      0  best -2.878619630442003e-06
+   AO    EB        shapes      3 pos(screen)      0  best -4.609710320568894e-06
+   SO    EB        shapes      3 pos(screen)      0  best -1.5347332898207888e-05
+   CP    EB        shapes     11 pos(screen)      0  best -2.878619630442003e-06
+   MT    EB        shapes      7 pos(screen)      0  best -3.42871950963497e-05
+   AOMT  EB        shapes      2 pos(screen)      0  best -0.00014268230042291385
+   SOMT  EB        shapes      2 pos(screen)      0  best -5.334949599156147e-05
+   gen   EBT       shapes     15 pos(screen)      0  best -0.0
+   AO    EBT       shapes      3 pos(screen)      0  best -0.0
+   SO    EBT       shapes      3 pos(screen)      0  best -0.0
+   CP    EBT       shapes     11 pos(screen)      0  best -0.0
+   MT    EBT       shapes      7 pos(screen)      0  best -5.4953394487911034e-05
+   AOMT  EBT       shapes      2 pos(screen)      0  best -0.00018869869478088663
+   SOMT  EBT       shapes      2 pos(screen)      0  best -4.4961800210407965e-05
+  saved t4_data/d3/strong_n3.json (42s)
+[pnm n=4 strongPNM rows=['gen', 'AO', 'SO', 'CP', 'MT', 'AOMT', 'SOMT']] 630 shapes, sems=5, mode=screen
+  screen done: 3150 records, 165s
+  DE on 734 (shape, sem) pairs
+  DE done: 477s
+   gen   QE        shapes    630 pos(screen)    247  best 0.08629859550239036
+   AO    QE        shapes     28 pos(screen)     11  best 0.04383302330022831
+   SO    QE        shapes     28 pos(screen)     15  best 0.030329166214554726
+   CP    QE        shapes    224 pos(screen)     70  best 0.08547222532956161
+   MT    QE        shapes     50 pos(screen)      6  best 0.049350126524037585
+   AOMT  QE        shapes      6 pos(screen)      1  best 0.005350454754241563
+   SOMT  QE        shapes      6 pos(screen)      1  best 0.005350454693750395
+   gen   DFQuAD    shapes    630 pos(screen)    126  best 0.15801714711854192
+   AO    DFQuAD    shapes     28 pos(screen)      4  best 0.14285714285713108
+   SO    DFQuAD    shapes     28 pos(screen)      0  best 1.1102230246251565e-16
+   CP    DFQuAD    shapes    224 pos(screen)     31  best 0.1111111111111105
+   MT    DFQuAD    shapes     50 pos(screen)      4  best 0.08578014184397036
+   AOMT  DFQuAD    shapes      6 pos(screen)      0  best 5.551115123125783e-17
+   SOMT  DFQuAD    shapes      6 pos(screen)      0  best 5.551115123125783e-17
+   gen   SD-DFQuAD shapes    630 pos(screen)    212  best 0.11593924154769553
+   AO    SD-DFQuAD shapes     28 pos(screen)      5  best 0.03151704858934978
+   SO    SD-DFQuAD shapes     28 pos(screen)     11  best 0.03751954666195689
+   CP    SD-DFQuAD shapes    224 pos(screen)     58  best 0.09042926545596597
+   MT    SD-DFQuAD shapes     50 pos(screen)      4  best 0.058823529411610176
+   AOMT  SD-DFQuAD shapes      6 pos(screen)      0  best -2.530367582131987e-08
+   SOMT  SD-DFQuAD shapes      6 pos(screen)      0  best -4.87754346274168e-05
+   gen   EB        shapes    630 pos(screen)     17  best 0.004683321351924619
+   AO    EB        shapes     28 pos(screen)      0  best 0.001086372017738979
+   SO    EB        shapes     28 pos(screen)      0  best 0.0008999923155489364
+   CP    EB        shapes    224 pos(screen)      5  best 0.0032008009833142115
+   MT    EB        shapes     50 pos(screen)      0  best -1.7961813017275396e-05
+   AOMT  EB        shapes      6 pos(screen)      0  best -2.6988079436129908e-05
+   SOMT  EB        shapes      6 pos(screen)      0  best -1.7961813017275396e-05
+   gen   EBT       shapes    630 pos(screen)    100  best 0.024507116797377604
+   AO    EBT       shapes     28 pos(screen)      4  best 0.005393803138321385
+   SO    EBT       shapes     28 pos(screen)      3  best 0.008705857408888296
+   CP    EBT       shapes    224 pos(screen)     16  best 0.018933236035889256
+   MT    EBT       shapes     50 pos(screen)      1  best 0.007486178000302046
+   AOMT  EBT       shapes      6 pos(screen)      0  best -0.0
+   SOMT  EBT       shapes      6 pos(screen)      0  best -0.0
+  saved t4_data/d3/strong_n4.json (642s)
+[pnm n=3 weakPNM rows=['gen', 'AO', 'SO', 'CP', 'MT', 'AOMT', 'SOMT']] 15 shapes, sems=5, mode=full
+  screen done: 75 records, 5s
+  DE on 75 (shape, sem) pairs
+  DE done: 36s
+   gen   QE        shapes     15 pos(screen)      4  best 0.2231929113962392
+   AO    QE        shapes      3 pos(screen)      1  best 0.09160050105501083
+   SO    QE        shapes      3 pos(screen)      1  best 0.06939090178349988
+   CP    QE        shapes     11 pos(screen)      2  best 0.2231929113962392
+   MT    QE        shapes      7 pos(screen)      0  best 2.220446049250313e-16
+   AOMT  QE        shapes      2 pos(screen)      0  best 1.1102230246251565e-16
+   SOMT  QE        shapes      2 pos(screen)      0  best 2.220446049250313e-16
+   gen   DFQuAD    shapes     15 pos(screen)      3  best 0.5
+   AO    DFQuAD    shapes      3 pos(screen)      1  best 0.12500000000000003
+   SO    DFQuAD    shapes      3 pos(screen)      1  best 0.25
+   CP    DFQuAD    shapes     11 pos(screen)      2  best 0.5
+   MT    DFQuAD    shapes      7 pos(screen)      0  best 2.220446049250313e-16
+   AOMT  DFQuAD    shapes      2 pos(screen)      0  best 2.220446049250313e-16
+   SOMT  DFQuAD    shapes      2 pos(screen)      0  best 2.220446049250313e-16
+   gen   SD-DFQuAD shapes     15 pos(screen)      4  best 0.2558357828415741
+   AO    SD-DFQuAD shapes      3 pos(screen)      1  best 0.04567798490224717
+   SO    SD-DFQuAD shapes      3 pos(screen)      1  best 0.08578562511146784
+   CP    SD-DFQuAD shapes     11 pos(screen)      2  best 0.2558357828415741
+   MT    SD-DFQuAD shapes      7 pos(screen)      0  best 2.220446049250313e-16
+   AOMT  SD-DFQuAD shapes      2 pos(screen)      0  best 2.220446049250313e-16
+   SOMT  SD-DFQuAD shapes      2 pos(screen)      0  best 2.220446049250313e-16
+   gen   EB        shapes     15 pos(screen)      6  best 0.014985381138662768
+   AO    EB        shapes      3 pos(screen)      2  best 0.005125932381323417
+   SO    EB        shapes      3 pos(screen)      2  best 0.014985381138662768
+   CP    EB        shapes     11 pos(screen)      4  best 0.014985381138662768
+   MT    EB        shapes      7 pos(screen)      2  best 0.012049825829978378
+   AOMT  EB        shapes      2 pos(screen)      1  best 0.004808139570669723
+   SOMT  EB        shapes      2 pos(screen)      1  best 0.012049825829978378
+   gen   EBT       shapes     15 pos(screen)      6  best 0.028741660379118628
+   AO    EBT       shapes      3 pos(screen)      2  best 0.028741660379118628
+   SO    EBT       shapes      3 pos(screen)      2  best 0.022192682085294013
+   CP    EBT       shapes     11 pos(screen)      4  best 0.022192682085294013
+   MT    EBT       shapes      7 pos(screen)      2  best 0.012049825829978378
+   AOMT  EBT       shapes      2 pos(screen)      1  best 0.004808139570669723
+   SOMT  EBT       shapes      2 pos(screen)      1  best 0.012049825829978378
+  saved t4_data/d3/weak_n3.json (42s)
+[pnm n=4 weakPNM rows=['gen', 'AO', 'SO', 'CP', 'MT', 'AOMT', 'SOMT']] 630 shapes, sems=5, mode=screen
+  screen done: 3150 records, 137s
+  DE on 696 (shape, sem) pairs
+  DE done: 410s
+   gen   QE        shapes    630 pos(screen)    280  best 0.34164795664273817
+   AO    QE        shapes     28 pos(screen)     12  best 0.1162104966991575
+   SO    QE        shapes     28 pos(screen)     21  best 0.15122262064321357
+   CP    QE        shapes    224 pos(screen)     90  best 0.320778937676829
+   MT    QE        shapes     50 pos(screen)     12  best 0.19999999999999973
+   AOMT  QE        shapes      6 pos(screen)      1  best 0.11233113071013201
+   SOMT  QE        shapes      6 pos(screen)      2  best 0.11233113071013481
+   gen   DFQuAD    shapes    630 pos(screen)    312  best 1.0
+   AO    DFQuAD    shapes     28 pos(screen)     16  best 0.5
+   SO    DFQuAD    shapes     28 pos(screen)     19  best 0.4724703899999457
+   CP    DFQuAD    shapes    224 pos(screen)     84  best 1.0
+   MT    DFQuAD    shapes     50 pos(screen)      6  best 0.4999999999999991
+   AOMT  DFQuAD    shapes      6 pos(screen)      0  best 1.1102230246251565e-16
+   SOMT  DFQuAD    shapes      6 pos(screen)      0  best 2.220446049250313e-16
+   gen   SD-DFQuAD shapes    630 pos(screen)    331  best 0.39911068381204184
+   AO    SD-DFQuAD shapes     28 pos(screen)     17  best 0.06713287764261355
+   SO    SD-DFQuAD shapes     28 pos(screen)     21  best 0.16666666666666669
+   CP    SD-DFQuAD shapes    224 pos(screen)     89  best 0.39911068381204173
+   MT    SD-DFQuAD shapes     50 pos(screen)     12  best 0.3333333333333329
+   AOMT  SD-DFQuAD shapes      6 pos(screen)      1  best 0.018058602534335833
+   SOMT  SD-DFQuAD shapes      6 pos(screen)      2  best 0.03367350276358333
+   gen   EB        shapes    630 pos(screen)    282  best 0.025922426774773744
+   AO    EB        shapes     28 pos(screen)     14  best 0.00564217742857509
+   SO    EB        shapes     28 pos(screen)     22  best 0.025922426774773744
+   CP    EB        shapes    224 pos(screen)     90  best 0.025922426774773744
+   MT    EB        shapes     50 pos(screen)     14  best 0.01915610376795507
+   AOMT  EB        shapes      6 pos(screen)      2  best 0.004808139570668835
+   SOMT  EB        shapes      6 pos(screen)      3  best 0.01915610376795507
+   gen   EBT       shapes    630 pos(screen)    343  best 0.06764412065969305
+   AO    EBT       shapes     28 pos(screen)     18  best 0.040581061637114835
+   SO    EBT       shapes     28 pos(screen)     22  best 0.05529719745882167
+   CP    EBT       shapes    224 pos(screen)     90  best 0.05529719745882167
+   MT    EBT       shapes     50 pos(screen)     14  best 0.05529719745882167
+   AOMT  EBT       shapes      6 pos(screen)      2  best 0.03613516086212487
+   SOMT  EBT       shapes      6 pos(screen)      3  best 0.05529719745882167
+  saved t4_data/d3/weak_n4.json (547s)
