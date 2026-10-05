@@ -6,7 +6,7 @@ from t6_critic_lib import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIND = os.path.join(HERE, "supp", "findings")
-PROP = os.path.join(HERE, "supp", "proposals", "proposals.tex")
+PROP = os.path.join(HERE, "supp", "proposals", "history", "proposals_R1.tex")  # the version the critic reviewed
 
 def load_all():
     recs = {}

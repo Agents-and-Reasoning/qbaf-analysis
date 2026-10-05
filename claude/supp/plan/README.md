@@ -23,6 +23,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | T6 | fresh critic + worker sessions (prompts provided) | done 2026-10-05 (critic: `proposals/REVIEW.md`, 2026-10-04; worker: `proposals/CHANGELOG.md`, 41 blocks, 39-page preview; see session log) |
 | R2 | clean version after KC's decisions on T6 (in place, R outgoing, TO CHECKs merged, small fixes) | done 2026-10-05 (47 blocks, 38-page preview; `proposals/CHANGELOG.md`, R2; see session log) |
 | Sync | R2 preview uploaded to Overleaf by KC; KC's Overleaf edits mirrored (P51) | done 2026-10-05 (48 blocks; preview = Overleaf download; `proposals/CHANGELOG.md`, Overleaf sync) |
+| Copy | nme-supp copied into the co-authors' repo as `claude/supp/`; notebooks self-contained | done 2026-10-05 (from `17861fa`; all notebooks re-executed in a standalone clone; see session log) |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
