@@ -1,0 +1,21 @@
+{
+  "c08d568b-81dc-40da-b783-3ef5df631a5a": {"task": "S0", "label": "Earlier supplementary results: QBAG semantics beyond DFQuAD, nonmonotonic_semantics.tex and scripts"},
+  "4011015a-8bfc-49f6-83b7-96dcfe6f8899": {"task": "S0", "label": "GitHub repo for the supplementary results"},
+  "c709b1e4-31d2-47bf-ba0c-1b43f6eaa320": {"task": "T0", "label": "Environment, nmelib, agent definition, research plan"},
+  "98ba05ea-d121-4aab-a1cc-8238cb09eeb4": {"task": "T1", "label": "Notebook audit, journal figures reproduced (orchestrator + 1 agent)"},
+  "f2eadf49-4ab2-403c-8be2-183242cce5ff": {"task": "T2", "label": "Proofs: Def 3.1, Prop 3.2, Prop 4.1 / Lemma 4.2 (orchestrator + agents C1, C2)"},
+  "2df0b42d-8e39-4737-8e39-5af94fc1c92c": {"task": "T3", "label": "Delayed-launch script for T3"},
+  "daa31210-10e1-4031-ac76-482901b5e1e6": {"task": "T3", "label": "Missing results (orchestrator + agents B1, B2a, B2b); stopped at the spend limit"},
+  "0a9fe2aa-6631-445d-a182-af721c00092a": {"task": "T3", "label": "Status check after T1-T3, cost log"},
+  "663d7f1c-e95f-4d8d-814a-67b4e0335082": {"task": "T3", "label": "B2a wrap-up: findings md assembled, notebook rebuilt and executed, proofs and witnesses checked (orchestrator only)"},
+  "bedc9872-a6c0-46c8-8d9e-ad35065f1124": {"task": "T3", "label": "B3: Table 1 completed, appendix figures, TikZ and proof text (orchestrator + agent B3); witnesses checked independently"},
+  "e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d": {"task": "T4", "label": "Generalisations and magnitudes (orchestrator + agents D1, D2, D3); two spend-limit stops; all results checked independently"},
+  "03dfd703-78e1-4edd-8236-916ae5ef8368": {"task": "T5", "label": "T5 prep: cloud vs local, fresh Overleaf snapshot checked (unchanged), delayed launch"},
+  "6dd29eb7-917a-461a-8269-f7c8d04df5c6": {"task": "T5", "label": "T5: orange LaTeX proposals (39 blocks), preview build, re-certification of all 732 witnesses, re-runs of all T* notebooks (orchestrator only)"},
+  "7fb22f9d-7945-4bd1-a245-8fb99dbe5d0a": {"task": "R1", "label": "Revision R1 of the proposals after KC's feedback (12 items): disclaimer and costs, TO CHECK notes, P12/P16/P18 explanations, new appendix figures"},
+  "33ff4f34-99c0-47bc-b950-62ba6f7ae00f": {"task": "T6", "label": "After R1: Overleaf snapshot re-checked, T6 before Overleaf, draft PRs in both repos, launcher -Section, T6 prompts updated for R1 markings"},
+  "8490f5d3-9b5f-4c26-8e26-f56042457dcf": {"task": "T6", "label": "T6 critic: REVIEW.md, verdicts on the 44 proposal blocks, independent checks (T6_critic.ipynb)"},
+  "c605c1cf-a404-4d19-9784-77f110b4ca60": {"task": "T6", "label": "T6 worker: revise items addressed, P19/P20/P29 dropped, CHANGELOG.md, re-certification (T6_worker.ipynb), preview rebuilt"},
+  "4b550fe4-9621-4141-9419-4a6de2691777": {"task": "R2", "label": "Revision R2 after KC's decisions on T6: clean version (in place, old text as comments), R outgoing with footnotes and appendix part, TO CHECKs merged, small fixes (R2_checks.ipynb)"},
+  "45dd4703-7068-4368-8cd6-949e4ea6e23a": {"task": "Sync", "label": "Overleaf sync: what to upload; KC uploaded the R2 preview and edited it in Overleaf; KC's edits mirrored as P51 (preview = Overleaf); R2 checks re-run; PRs updated and marked ready"}
+}

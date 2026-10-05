@@ -5,7 +5,7 @@ from t6_critic_lib import *
 HERE = os.path.dirname(os.path.abspath(__file__))
 rows = {r["id"]: r for r in json.load(open(os.path.join(HERE, "t6_data_recertify.json")))["rows"]}
 recs = {}
-for f in glob.glob(os.path.join(HERE, "..", "..", "nme-supp", "findings", "*witnesses.json")):
+for f in glob.glob(os.path.join(HERE, "supp", "findings", "*witnesses.json")):
     for r in json.load(open(f, encoding="utf-8")):
         recs.setdefault(r["id"], r)
 CLASSES = ["gen", "AO", "SO", "CP", "MT", "AOMT", "SOMT"]

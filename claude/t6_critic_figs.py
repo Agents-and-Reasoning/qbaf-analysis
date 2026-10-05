@@ -9,8 +9,8 @@ import numpy as np
 from t6_critic_lib import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAIN = os.path.join(HERE, "..", "..", "nme-supp", "overleaf-snapshot", "main.tex")
-PROP = os.path.join(HERE, "..", "..", "nme-supp", "proposals", "proposals.tex")
+MAIN = os.path.join(HERE, "supp", "overleaf-snapshot", "main.tex")
+PROP = os.path.join(HERE, "supp", "proposals", "proposals.tex")
 
 ARG = {r"\argtt": "t'", r"\argt": "t", r"\argx": "x", r"\arga": "a", r"\argb": "b", r"\argc": "c",
        r"\argd": "d", r"\arge": "e", r"\argy": "y", r"\argz": "z", r"\argu": "u", r"\args": "s"}

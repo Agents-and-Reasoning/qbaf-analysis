@@ -20,8 +20,8 @@ from pathlib import Path
 import nmelib as nl
 
 HERE = Path(__file__).resolve().parent
-FINDINGS = HERE.parent.parent / "nme-supp" / "findings"
-PROPOSALS = HERE.parent.parent / "nme-supp" / "proposals"
+FINDINGS = HERE / "supp" / "findings"
+PROPOSALS = HERE / "supp" / "proposals"
 FILES = ["T1_witnesses.json", "T2_witnesses.json", "T3_witnesses.json",
          "T4_D1_witnesses.json", "T4_D2_witnesses.json", "T4_D3_witnesses.json"]
 CERT = {"NM": nl.certify_nm, "weakPNM": nl.certify_weak_pnm, "strongPNM": nl.certify_strong_pnm}

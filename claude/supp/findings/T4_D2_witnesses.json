@@ -1,0 +1,1150 @@
+[
+ {
+  "id": "T4D2-QE-AO-NM-p12-cor13",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.15,
+    "b": 0.15,
+    "c": 1.0,
+    "d": 0.5,
+    "t": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "d"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.47,
+   1.0
+  ],
+  "margin_mp": 0.00047051014290006585,
+  "margin_qbafpy": 0.0004705101429000602,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "Claude write-up Prop 12 / journal Fig 4 topology / App. Prop 5.1 (QE)",
+  "notes": "Prop 12' / Theorem L: theta=0.600 in int h'([0.25,0.5]). Exact optimal depth 0.0004706.",
+  "n_args": 6,
+  "x_reaches_both": null,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "NM/gen/QE",
+   "NM/AO/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-QE-AO-NM-p12-best",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.3,
+    "b": 0.3,
+    "c": 1.0,
+    "d": 1.0,
+    "t": 1.0
+   },
+   "att": [
+    [
+     "x",
+     "d"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.004654299284806647,
+  "margin_qbafpy": 0.004654299284806762,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "Claude write-up Prop 12 / journal Fig 4 topology / App. Prop 5.1 (QE)",
+  "notes": "Prop 12' / Theorem L: theta=0.600 in int h'([0.5,1.0]). Exact optimal depth 0.004654.",
+  "n_args": 6,
+  "x_reaches_both": null,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "NM/gen/QE",
+   "NM/AO/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-QE-AO-NM-L2-parallel",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 1.0,
+    "a1": 0.2,
+    "a2": 0.2,
+    "a3": 0.2,
+    "d1": 1.0,
+    "d2": 1.0,
+    "c1": 0.5,
+    "c2": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "x",
+     "a2"
+    ],
+    [
+     "x",
+     "a3"
+    ],
+    [
+     "x",
+     "d1"
+    ],
+    [
+     "x",
+     "d2"
+    ],
+    [
+     "a1",
+     "t"
+    ],
+    [
+     "a2",
+     "t"
+    ],
+    [
+     "a3",
+     "t"
+    ],
+    [
+     "d1",
+     "c1"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "d2",
+     "c2"
+    ],
+    [
+     "c2",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.004654299284806647,
+  "margin_qbafpy": 0.004654299284806651,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "Theorem L (T4_D2.md), generalising Claude write-up Prop 12; journal App. Prop 5.1 (QE, AO)",
+  "notes": "Cor L2: 3 parallel length-2 attackers, 2 length-3 chains, theta = 0.6/(1*1) in int h'([1/2,1]) = (1/2, 3sqrt3/8).",
+  "n_args": 9,
+  "x_reaches_both": null,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "NM/gen/QE",
+   "NM/AO/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-QE-AO-NM-L-shared",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 1.0,
+    "a": 0.05,
+    "d1": 0.5,
+    "d2": 0.5,
+    "c": 1.0
+   },
+   "att": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "d1"
+    ],
+    [
+     "x",
+     "d2"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "d1",
+     "t"
+    ],
+    [
+     "d1",
+     "c"
+    ],
+    [
+     "d2",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.34,
+   1.0
+  ],
+  "margin_mp": 0.0011952493723289136,
+  "margin_qbafpy": 0.0011952493723290658,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "Theorem L (T4_D2.md), generalising Claude write-up Prop 12; journal App. Prop 5.1 (QE, AO)",
+  "notes": "Theorem L: c attacked by d1,d2 (delta_c = 1); d1 attacks both t and c (A = 0.55, G(U) = h'([1/2,1]) = [1/2, 3sqrt3/8]).",
+  "n_args": 6,
+  "x_reaches_both": null,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "NM/gen/QE",
+   "NM/AO/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-QE-AO-NM-L-xattacked",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 1.0,
+    "a": 0.55,
+    "d": 1.0,
+    "c": 1.0,
+    "px": 1.0
+   },
+   "att": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "px",
+     "x"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.67,
+   1.0
+  ],
+  "margin_mp": 0.0010800446664440278,
+  "margin_qbafpy": 0.0010800446664439578,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "Theorem L (T4_D2.md), generalising Claude write-up Prop 12; journal App. Prop 5.1 (QE, AO)",
+  "notes": "Theorem L with an attacker of x (P = 1, sigma(x) in [0,1/2]): U = [0, 1/5], G(U) = h'([4/5, 1]) = [1/2, 0.5947].",
+  "n_args": 6,
+  "x_reaches_both": null,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "NM/gen/QE",
+   "NM/AO/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-QE-AO-NM-L-fail",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 1.0,
+    "a": 1.0,
+    "d": 1.0,
+    "c": 1.0,
+    "e_d": 1.0
+   },
+   "att": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "e_d",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.14,
+   1.0
+  ],
+  "margin_mp": 0.004301372497426351,
+  "margin_qbafpy": 0.004301372497426348,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "Prop L-fail (T4_D2.md): unequal offsets break Theorem L",
+  "notes": "Unequal offsets: only d has an extra attacker e (alpha_d = 1). theta = 1 > 27/32 forces NM (Prop L-fail); with equal offsets theta >= 3sqrt3/8 excludes NM.",
+  "n_args": 6,
+  "x_reaches_both": null,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "NM/gen/QE",
+   "NM/AO/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-QE-MT-weak-G6best",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.35,
+    "b": 0.65,
+    "t": 0.0,
+    "t'": 1.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.25300252233360976,
+  "margin_qbafpy": 0.25300252233360965,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (QE). Exact optimal weak depth 0.253 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": false,
+  "nice": true,
+  "cells": [
+   "weakPNM/gen/QE",
+   "weakPNM/CP/QE",
+   "weakPNM/MT/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-QE-MT-strong-G6best",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.85,
+    "b": 0.25,
+    "t": 0.55,
+    "t'": 0.4
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.53,
+   1.0
+  ],
+  "margin_mp": 0.05529128785105494,
+  "margin_qbafpy": 0.05529128785105497,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (QE). Exact optimal strong depth 0.05529 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/CP/QE",
+   "strongPNM/MT/QE"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-DFQuAD-MT-weak-G6best",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.5,
+    "b": 0.5,
+    "t": 1.0,
+    "t'": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.5,
+  "margin_qbafpy": 0.5,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (DFQuAD). Exact optimal weak depth 0.5 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": false,
+  "nice": true,
+  "cells": [
+   "weakPNM/gen/DFQuAD",
+   "weakPNM/CP/DFQuAD",
+   "weakPNM/MT/DFQuAD"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-DFQuAD-MT-strong-G6best",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.25,
+    "b": 1.0,
+    "t": 0.1,
+    "t'": 0.7
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.25,
+   1.0
+  ],
+  "margin_mp": 0.075,
+  "margin_qbafpy": 0.07500000000000001,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (DFQuAD). Exact optimal strong depth 0.075 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/DFQuAD",
+   "strongPNM/CP/DFQuAD",
+   "strongPNM/MT/DFQuAD"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-SD-DFQuAD-MT-weak-G6best",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.5,
+    "b": 0.5,
+    "t": 1.0,
+    "t'": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.33333333333333337,
+  "margin_qbafpy": 0.33333333333333326,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (SD-DFQuAD). Exact optimal weak depth 0.3333 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": false,
+  "nice": true,
+  "cells": [
+   "weakPNM/gen/SD-DFQuAD",
+   "weakPNM/CP/SD-DFQuAD",
+   "weakPNM/MT/SD-DFQuAD"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-SD-DFQuAD-MT-strong-G6best",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.95,
+    "b": 0.0,
+    "t": 0.7,
+    "t'": 0.3
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.47,
+   1.0
+  ],
+  "margin_mp": 0.05083655083655084,
+  "margin_qbafpy": 0.05083655083655081,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (SD-DFQuAD). Exact optimal strong depth 0.05085 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD",
+   "strongPNM/MT/SD-DFQuAD"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-EB-MT-weak-G6best",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.35,
+    "b": 0.0,
+    "t": 0.15,
+    "t'": 0.7
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.53,
+   1.0
+  ],
+  "margin_mp": 0.011673962569850205,
+  "margin_qbafpy": 0.011673962569850316,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (EB). Exact optimal weak depth 0.01167 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": false,
+  "nice": true,
+  "cells": [
+   "weakPNM/gen/EB",
+   "weakPNM/CP/EB",
+   "weakPNM/MT/EB"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-EBT-MT-weak-G6best",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.35,
+    "b": 0.0,
+    "t": 0.15,
+    "t'": 0.7
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.53,
+   1.0
+  ],
+  "margin_mp": 0.011673962569850205,
+  "margin_qbafpy": 0.011673962569850316,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Best 2-decimal example on the 0.05 grid, G6 topology (EBT). Exact optimal weak depth 0.01167 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": false,
+  "nice": true,
+  "cells": [
+   "weakPNM/gen/EBT",
+   "weakPNM/CP/EBT",
+   "weakPNM/MT/EBT"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-DFQuAD-MT-strong-journalFig6",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.8,
+    "b": 1.0,
+    "t": 0.1,
+    "t'": 0.2
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.8,
+   1.0
+  ],
+  "margin_mp": 0.02,
+  "margin_qbafpy": 0.01999999999999999,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Journal Fig 6 as printed. Prop DF6: Delta(0)=0.02, Delta(0.8)=-0.06, Delta(1)=0.08; margin 0.02 is optimal for these tau. Exact optimal strong depth 0.02 (Lemma M).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/DFQuAD",
+   "strongPNM/CP/DFQuAD",
+   "strongPNM/MT/DFQuAD"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-EB-MT-weak-cor15",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.8,
+    "b": 0.1,
+    "t": 0.6,
+    "t'": 0.6
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.96,
+   1.0
+  ],
+  "margin_mp": 4.123141135560504e-05,
+  "margin_qbafpy": 4.123141135559116e-05,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Claude write-up Cor 15 (w = w' = 0.6): c c' = 0.36 e^-0.9 in (e^-2, 1), s* = 0.9608. Tiny margin. Exact optimal weak depth 4.125e-05 (Lemma M). [margin < 1e-4]",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": false,
+  "nice": true,
+  "cells": [
+   "weakPNM/gen/EB",
+   "weakPNM/CP/EB",
+   "weakPNM/MT/EB"
+  ],
+  "agent": "D2"
+ },
+ {
+  "id": "T4D2-EB-MT-weak-xparents",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.35,
+    "b": 0.0,
+    "t": 0.15,
+    "t'": 0.7,
+    "u": 0.7,
+    "v": 0.4
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "u",
+     "x"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "v",
+     "x"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.58,
+   1.0
+  ],
+  "margin_mp": 0.011674533775230311,
+  "margin_qbafpy": 0.011674533775230533,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 topology (= Claude write-up Prop 14 topology) / Prop 4.6",
+  "notes": "Theorem EB6(v): x with an attacker u and a supporter v; sigma(x) still ranges over [0,1].",
+  "n_args": 7,
+  "x_reaches_both": true,
+  "also_strong": false,
+  "nice": true,
+  "cells": [
+   "weakPNM/gen/EB",
+   "weakPNM/MT/EB"
+  ],
+  "agent": "D2"
+ }
+]

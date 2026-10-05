@@ -1,0 +1,2375 @@
+[
+ {
+  "id": "T3B2b-EB-AOMT-strong-n5-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.15,
+    "t": 0.37,
+    "b": 0.72,
+    "t'": 0.45
+   },
+   "att": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 0.0003351838198741142,
+  "margin_qbafpy": 0.0003351838198741852,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, strong PNM, attack-only multitree, EB (open cell); proof of Prop 4.6 / App. Prop 5.3 (EB)",
+  "notes": "smallest EB attack-only multitree with strong PNM (n=5 is minimal, Theorem thm:b2b-min(a) in T3_B2b.md); best 2-decimal IS for this graph (exhaustive over 101^4). Margin < 1e-3: EB is flat.",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/AO/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/MT/EB",
+   "strongPNM/AOMT/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-AOMT-strong-n5-raw",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.6998341807047681,
+    "t": 0.49974157628262295,
+    "b": 0.15918017582380367,
+    "t'": 0.4249615766320898
+   },
+   "att": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4318,
+   1.0
+  ],
+  "margin_mp": 0.0003634662716567538,
+  "margin_qbafpy": 0.00036346627165684264,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "raw optimum (DE + Nelder-Mead) for the 5-argument graph",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": false,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/AO/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/MT/EB",
+   "strongPNM/AOMT/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EBT-AOMT-strong-n5-nice",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.15,
+    "t": 0.37,
+    "b": 0.72,
+    "t'": 0.45
+   },
+   "att": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 0.0003351838198741142,
+  "margin_qbafpy": 0.0003351838198741852,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "same graph as T3B2b-EB-AOMT-strong-n5-nice; every argument has at most one attacker, so EBT = EB here; n=5 is minimal for EBT attack-only multitrees (Theorem b2b-min(a)). Margin < 1e-3.",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EBT",
+   "strongPNM/AO/EBT",
+   "strongPNM/CP/EBT",
+   "strongPNM/MT/EBT",
+   "strongPNM/AOMT/EBT"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SOMT-strong-n5-1dec",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.5,
+    "t": 0.1,
+    "b": 0.0,
+    "t'": 0.3
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.011312217194570135,
+  "margin_qbafpy": 0.011312217194570151,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "1-decimal IS and points; all FS rational at these points (Delta = -1/50, 0.0113122, -2/125)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE",
+   "strongPNM/MT/QE",
+   "strongPNM/SOMT/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SOMT-strong-n5-best",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a": 0.0,
+    "t": 0.23,
+    "b": 0.52,
+    "t'": 0.0
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.53,
+   1.0
+  ],
+  "margin_mp": 0.015737501232923105,
+  "margin_qbafpy": 0.015737501232923112,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "best 2-decimal IS of the 5-argument support-only two-chain core (exhaustive, 76,923 of 52,025,100 pairs positive)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE",
+   "strongPNM/MT/QE",
+   "strongPNM/SOMT/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-AOMT-strong-n7-branch33-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.14,
+    "c2": 0.63,
+    "c3": 0.27,
+    "c4": 0.68,
+    "t": 0.35,
+    "t'": 0.4
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "c3"
+    ],
+    [
+     "c2",
+     "c4"
+    ],
+    [
+     "c3",
+     "t"
+    ],
+    [
+     "c4",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.38,
+   1.0
+  ],
+  "margin_mp": 2.9532749443847863e-05,
+  "margin_qbafpy": 2.9532749444061146e-05,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "branch lengths (3,3): longer equal-parity chains also work (n=7, no co-attackers). Margin < 1e-4.",
+  "n_args": 7,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/AO/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/MT/EB",
+   "strongPNM/AOMT/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-AOMT-strong-n7-branch24-raw",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.5081250892770679,
+    "c2": 0.0009002607898487905,
+    "c3": 0.12674658229216973,
+    "t": 0.4465589629984854,
+    "c5": 0.7817798279162109,
+    "t'": 0.5525343531093192
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "c3"
+    ],
+    [
+     "c2",
+     "t"
+    ],
+    [
+     "c3",
+     "c5"
+    ],
+    [
+     "c5",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4145,
+   1.0
+  ],
+  "margin_mp": 3.56227274515987e-06,
+  "margin_qbafpy": 3.5622727452278014e-06,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "branch lengths (2,4), n=7, no co-attackers. Margin 3.6e-6 < 1e-4 (tiny but certified).",
+  "n_args": 7,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": false,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/AO/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/MT/EB",
+   "strongPNM/AOMT/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-SOMT-strong-n5-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "a1": 0.14,
+    "t": 0.46,
+    "b1": 0.69,
+    "t'": 0.35
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "a1",
+     "t"
+    ],
+    [
+     "x",
+     "b1"
+    ],
+    [
+     "b1",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_mp": 0.0011456992753657498,
+  "margin_qbafpy": 0.0011456992753656747,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "EB support-only multitree, 5 arguments (two support chains of length 2); best 2-decimal IS (exhaustive: 3,577 of 52,025,100 pairs positive); no 1-decimal version",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/SO/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/MT/EB",
+   "strongPNM/SOMT/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-AOMT-strong-n6-nice",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.89,
+    "c2": 0.4,
+    "t": 0.98,
+    "t'": 0.81,
+    "z1": 0.3
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.003117408906882591,
+  "margin_qbafpy": 0.0031174089068826127,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "SD-DFQuAD attack-only multitree, 6 arguments: (2,2) core plus one co-attacker of a first-level argument (breaks the symmetry of Lemma S2); n=6 is minimal (Theorem b2b-min(b)).",
+  "n_args": 6,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/AO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD",
+   "strongPNM/MT/SD-DFQuAD",
+   "strongPNM/AOMT/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-AOMT-strong-n6-1dec",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.8,
+    "c2": 0.2,
+    "t": 0.9,
+    "t'": 0.7,
+    "z1": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.3,
+   1.0
+  ],
+  "margin_mp": 0.0005442176870748299,
+  "margin_qbafpy": 0.0005442176870747994,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "1-decimal version of T3B2b-SD-AOMT-strong-n6-nice (best 1-decimal IS for this shape, exhaustive over 11^5); smaller margin",
+  "n_args": 6,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/AO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD",
+   "strongPNM/MT/SD-DFQuAD",
+   "strongPNM/AOMT/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EBT-AOMT-strong-n6-nice",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.47,
+    "c2": 0.51,
+    "t": 0.49,
+    "t'": 0.5,
+    "z1": 0.44
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ],
+    [
+     "z1",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_mp": 0.004522779968447847,
+  "margin_qbafpy": 0.004522779968447743,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "EBT attack-only multitree, 6 arguments: (2,2) core plus one argument attacking a first-level argument and t'; middle witness point at the Top kink tau(x)=tau(z1).",
+  "n_args": 6,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EBT",
+   "strongPNM/AO/EBT",
+   "strongPNM/CP/EBT",
+   "strongPNM/MT/EBT",
+   "strongPNM/AOMT/EBT"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EBT-AOMT-strong-n6-1dec",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.2,
+    "c2": 0.9,
+    "t": 0.3,
+    "t'": 0.4,
+    "z1": 0.6
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ],
+    [
+     "z1",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.6,
+   1.0
+  ],
+  "margin_mp": 0.0012774131285574239,
+  "margin_qbafpy": 0.0012774131285574475,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "1-decimal version for the shape of T3B2b-EBT-AOMT-strong-n6-nice (best 1-decimal IS, exhaustive over 11^5)",
+  "n_args": 6,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EBT",
+   "strongPNM/AO/EBT",
+   "strongPNM/CP/EBT",
+   "strongPNM/MT/EBT",
+   "strongPNM/AOMT/EBT"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SOMT-strong-n4-nice",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.05,
+    "t'": 0.63,
+    "z1": 1.0
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "z1",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.57,
+   1.0
+  ],
+  "margin_mp": 0.005,
+  "margin_qbafpy": 0.004999999999999893,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "QE support-only multitree with 4 arguments: x supports t and t', z supports t; the minimal n found (n=3: none).",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE",
+   "strongPNM/MT/QE",
+   "strongPNM/SOMT/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SOMT-strong-n5-nice",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.04,
+    "t": 0.14,
+    "t'": 0.0,
+    "z1": 0.73
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c1",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.2,
+   1.0
+  ],
+  "margin_mp": 0.017440328700614363,
+  "margin_qbafpy": 0.01744032870061442,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "best 5-argument QE support-only multitree found (branches (1,2) plus one co-supporter)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE",
+   "strongPNM/MT/QE",
+   "strongPNM/SOMT/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SOMT-strong-n6-nice",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.24,
+    "c2": 0.01,
+    "t": 0.0,
+    "t'": 0.31,
+    "z1": 1.0
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_mp": 0.031908528282181804,
+  "margin_qbafpy": 0.031908528282181714,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "largest margin found for QE support-only multitrees with n <= 6",
+  "n_args": 6,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE",
+   "strongPNM/MT/QE",
+   "strongPNM/SOMT/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EBT-AO-strong-n4-nice",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.63,
+    "t": 0.46,
+    "t'": 0.43
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.55,
+   1.0
+  ],
+  "margin_mp": 0.005251695993499805,
+  "margin_qbafpy": 0.005251695993499839,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "",
+  "notes": "EBT attack-only (not multitree), 4 arguments: x attacks c1 and t, c1 attacks t, t attacks t'; minimal n found (n=3: none of 3 shapes).",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EBT",
+   "strongPNM/AO/EBT"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-SOMT-strong-n5-nice",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.0,
+    "t": 0.02,
+    "t'": 0.23,
+    "z1": 0.31
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c1",
+     "t'"
+    ],
+    [
+     "z1",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.31,
+   1.0
+  ],
+  "margin_mp": 0.020432495732602914,
+  "margin_qbafpy": 0.020432495732602918,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "SD-DFQuAD support-only multitree, 5 arguments: x supports t and c1, c1 supports t', z1 supports t; n=5 is minimal (Theorem b2b-min(c)).",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/SO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD",
+   "strongPNM/MT/SD-DFQuAD",
+   "strongPNM/SOMT/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-SOMT-strong-n5-1dec",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.1,
+    "t": 0.0,
+    "t'": 0.2,
+    "z1": 0.4
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c1",
+     "t'"
+    ],
+    [
+     "z1",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.2,
+   1.0
+  ],
+  "margin_mp": 0.012987012987012988,
+  "margin_qbafpy": 0.012987012987013047,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "1-decimal version for the shape of T3B2b-SD-SOMT-strong-n5-nice (best 1-decimal IS, exhaustive over 11^4)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/SO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD",
+   "strongPNM/MT/SD-DFQuAD",
+   "strongPNM/SOMT/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-SOMT-strong-n6-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.56,
+    "c2": 0.17,
+    "t": 0.3,
+    "t'": 0.41,
+    "z1": 0.99
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_mp": 0.001576783464204282,
+  "margin_qbafpy": 0.0015767834642043121,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "largest 2-decimal margin found for EB support-only multitrees with n <= 6 ((2,2) core plus one co-supporter)",
+  "n_args": 6,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/SO/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/MT/EB",
+   "strongPNM/SOMT/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-AO-strong-n4-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.42,
+    "t'": 0.4,
+    "z1": 0.48
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "t",
+     "t'"
+    ],
+    [
+     "z1",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.0007744348297763265,
+  "margin_qbafpy": 0.0007744348297763493,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "",
+  "notes": "EB attack-only (not multitree), 4 arguments: x attacks t and t', t attacks t', z1 attacks t; the minimal n found (n=3: none of 3 shapes). Margin < 1e-3.",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/AO/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-AO-strong-n5-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.4,
+    "t'": 0.37,
+    "c3": 0.35,
+    "z1": 0.87
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "x",
+     "c3"
+    ],
+    [
+     "t",
+     "t'"
+    ],
+    [
+     "c3",
+     "t'"
+    ],
+    [
+     "z1",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_mp": 0.0016389222466641478,
+  "margin_qbafpy": 0.0016389222466640652,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "",
+  "notes": "largest 2-decimal margin found for EB attack-only QBAGs with n <= 5 (not multitree)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/AO/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SO-strong-n3-nice",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.88,
+    "t'": 0.71
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.72,
+   1.0
+  ],
+  "margin_mp": 0.0004989523755331996,
+  "margin_qbafpy": 0.0004989523755332126,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "QE support-only with only 3 arguments (x supports t and t', t supports t'; not multitree): the absolute minimum. Margin < 1e-3; no 1-decimal version.",
+  "n_args": 3,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SO-strong-n4-nice",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.48,
+    "c2": 0.29,
+    "t'": 0.0
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "t",
+     "c2"
+    ],
+    [
+     "t",
+     "t'"
+    ],
+    [
+     "c2",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.43,
+   1.0
+  ],
+  "margin_mp": 0.030221505175468778,
+  "margin_qbafpy": 0.03022150517546862,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "best 4-argument QE support-only witness found (not multitree)",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SO-strong-n4-1dec",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.6,
+    "c2": 0.1,
+    "t'": 0.2
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "t",
+     "c2"
+    ],
+    [
+     "t",
+     "t'"
+    ],
+    [
+     "c2",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.02546731014303394,
+  "margin_qbafpy": 0.02546731014303394,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "1-decimal version for the shape of T3B2b-QE-SO-strong-n4-nice (best 1-decimal IS, exhaustive over 11^3)",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-QE-SO-strong-n5-nice",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.02,
+    "t": 0.33,
+    "c3": 0.19,
+    "t'": 0.0
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "c3"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c1",
+     "c3"
+    ],
+    [
+     "t",
+     "c3"
+    ],
+    [
+     "t",
+     "t'"
+    ],
+    [
+     "c3",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.41,
+   1.0
+  ],
+  "margin_mp": 0.05969218746321195,
+  "margin_qbafpy": 0.059692187463211976,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "largest 2-decimal margin found for QE support-only QBAGs with n <= 5 (not multitree)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/QE",
+   "strongPNM/SO/QE",
+   "strongPNM/CP/QE"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-AO-strong-n4-1dec",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 1.0,
+    "t": 1.0,
+    "t'": 0.8
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.02970328282828283,
+  "margin_qbafpy": 0.02970328282828283,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "",
+  "notes": "SD-DFQuAD attack-only (not multitree), 4 arguments, 1-decimal IS and points: x attacks c1 and t, c1 attacks t, t attacks t'; best 1-decimal IS (exhaustive over 11^3); minimal n found (n=3: none of 3 shapes)",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/AO/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-AO-strong-n4-nice",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.99,
+    "t": 0.99,
+    "t'": 0.79
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.37,
+   1.0
+  ],
+  "margin_mp": 0.03006289838454015,
+  "margin_qbafpy": 0.030062898384540182,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "",
+  "notes": "2-decimal optimum for the shape of T3B2b-SD-AO-strong-n4-1dec",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/AO/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-SO-strong-n3-nice",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.14,
+    "t'": 0.0
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.19,
+   1.0
+  ],
+  "margin_mp": 0.015786378707357957,
+  "margin_qbafpy": 0.01578637870735794,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "SD-DFQuAD support-only with only 3 arguments (x supports t and t', t supports t'; not multitree): the absolute minimum",
+  "n_args": 3,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/SO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-SO-strong-n3-1dec",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.1,
+    "t'": 0.0
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.1,
+   1.0
+  ],
+  "margin_mp": 0.00909090909090909,
+  "margin_qbafpy": 0.009090909090909122,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "1-decimal version of T3B2b-SD-SO-strong-n3-nice (best 1-decimal IS, exhaustive over 11^2)",
+  "n_args": 3,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/SO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-SO-strong-n4-nice",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.03,
+    "t": 0.01,
+    "t'": 0.08
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "c1",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.2,
+   1.0
+  ],
+  "margin_mp": 0.035,
+  "margin_qbafpy": 0.03500000000000003,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "best 4-argument SD-DFQuAD support-only witness found (not multitree)",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/SO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-SD-SO-strong-n5-nice",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.01,
+    "c2": 0.06,
+    "t": 0.0,
+    "t'": 0.14
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "c1",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.21,
+   1.0
+  ],
+  "margin_mp": 0.06606016856403965,
+  "margin_qbafpy": 0.06606016856403962,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "largest 2-decimal margin found for SD-DFQuAD support-only QBAGs with n <= 5 (not multitree)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/SD-DFQuAD",
+   "strongPNM/SO/SD-DFQuAD",
+   "strongPNM/CP/SD-DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-DFQuAD-MT-strong-n4-1dec",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.9,
+    "t'": 0.4,
+    "z1": 0.7
+   },
+   "att": [
+    [
+     "z1",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.7,
+   1.0
+  ],
+  "margin_mp": 0.07,
+  "margin_qbafpy": 0.06999999999999995,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "DFQuAD multitree (bipolar), 4 arguments, 1-decimal: x supports t and t', z1 attacks t; n=4 is minimal (with 3 arguments every argument has parents of one polarity, so all FS are affine in tau(x) by T1's C1). Alternative to Fig 6 (5 arguments, margin 0.02).",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/DFQuAD",
+   "strongPNM/CP/DFQuAD",
+   "strongPNM/MT/DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-DFQuAD-MT-strong-n4-nice",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.86,
+    "t'": 0.42,
+    "z1": 0.61
+   },
+   "att": [
+    [
+     "z1",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.61,
+   1.0
+  ],
+  "margin_mp": 0.0846,
+  "margin_qbafpy": 0.08459999999999995,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "2-decimal optimum for the shape of T3B2b-DFQuAD-MT-strong-n4-1dec",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/DFQuAD",
+   "strongPNM/CP/DFQuAD",
+   "strongPNM/MT/DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-DFQuAD-MT-strong-n5-1dec",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.0,
+    "t": 0.4,
+    "t'": 0.1,
+    "z1": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "c1",
+     "t'"
+    ],
+    [
+     "z1",
+     "c1"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.1,
+  "margin_qbafpy": 0.1,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "DFQuAD multitree (bipolar), 5 arguments, 1-decimal; largest margin found with n <= 5 (2-decimal optimum 0.11)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/DFQuAD",
+   "strongPNM/CP/DFQuAD",
+   "strongPNM/MT/DFQuAD"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-SO-strong-n4-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.48,
+    "t": 0.75,
+    "t'": 0.7
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_mp": 0.0007321406800135268,
+  "margin_qbafpy": 0.0007321406800134822,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "EB support-only (not multitree), 4 arguments; minimal n found (n=3: none of 3 shapes). Margin < 1e-3.",
+  "n_args": 4,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/SO/EB",
+   "strongPNM/CP/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-SO-strong-n5-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.15,
+    "c2": 0.09,
+    "t": 0.55,
+    "t'": 0.48
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "c1",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ],
+    [
+     "c2",
+     "t"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.0033509358964350353,
+  "margin_qbafpy": 0.003350935896434981,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "largest 2-decimal margin found for EB support-only QBAGs with n <= 5 (not multitree); same order as the 23-argument Fig 13 plot (3.5e-3)",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/SO/EB",
+   "strongPNM/CP/EB"
+  ],
+  "agent": "B2b"
+ },
+ {
+  "id": "T3B2b-EB-MT-strong-n5-nice",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "c1": 0.29,
+    "c2": 0.12,
+    "t": 0.42,
+    "t'": 0.49
+   },
+   "att": [
+    [
+     "x",
+     "c1"
+    ],
+    [
+     "c2",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "c2"
+    ],
+    [
+     "c1",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.45,
+   1.0
+  ],
+  "margin_mp": 0.0016188230468754375,
+  "margin_qbafpy": 0.0016188230468754394,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "",
+  "notes": "EB bipolar multitree, 5 arguments: x attacks c1, c1 supports t, x supports c2, c2 attacks t' (each branch has one attack: equal parity, Lemma parity); largest EB multitree margin found with n <= 5; n <= 4: none of 71 bipolar multitree shapes",
+  "n_args": 5,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/gen/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/MT/EB"
+  ],
+  "agent": "B2b"
+ }
+]

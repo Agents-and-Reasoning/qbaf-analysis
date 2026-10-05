@@ -500,7 +500,7 @@ md(r"""
 code(r"""
 for r_ in WIT:
     assert r_["margin_mp"] > 0 and r_["margin_qbafpy"] > 0
-json.dump(WIT, open("../../nme-supp/findings/T4_D2_witnesses.json", "w"), indent=1)
+json.dump(WIT, open("supp/findings/T4_D2_witnesses.json", "w"), indent=1)
 print(len(WIT), "witness records written; smallest margin %.3g (%s)" % min((r_["margin_mp"], r_["id"]) for r_ in WIT))
 for r_ in WIT:
     print(f"{r_['id']:36s} {r_['effect']:9s} n={r_['n_args']} nice={r_['nice']} margin_mp={r_['margin_mp']:.4g} qbafpy={r_['margin_qbafpy']:.4g} topology={r_['topology']}")

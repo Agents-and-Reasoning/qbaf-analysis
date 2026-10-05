@@ -1,0 +1,783 @@
+% ============================================================================
+%  (Pseudo-)Nonmonotonic Effects beyond DF-QuAD
+%  Supplementary analysis for "Some Observations about Nonmonotonic and
+%  Pseudo-Nonmonotonic Effects in Quantitative Bipolar Argumentation"
+%  (Kampik, Ganguly & Naudot)
+%
+%  Compile with: pdflatex nonmonotonic_semantics.tex
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}          % scalable fonts (required by microtype expansion)
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+% --- notation matching the source paper -------------------------------------
+\newcommand{\Args}{\mathit{Args}}
+\newcommand{\Att}{\mathit{Att}}
+\newcommand{\Supp}{\mathit{Supp}}
+\newcommand{\Ctrb}{\mathsf{Ctrb}}
+\newcommand{\Ctrbd}[2]{\Ctrb^{\partial}_{#1,#2}}
+\newcommand{\IS}{\tau}
+\newcommand{\FS}{\sigma}
+\newcommand{\agg}{\alpha}
+\newcommand{\infl}{\iota}
+\newcommand{\Gsub}[1]{G_{\leftarrow \IS(\mathsf{x})=#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!60!black},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  frame=single, rulecolor=\color{gray!40},
+  breaklines=true, showstringspaces=false, language=Python,
+  captionpos=b,
+}
+
+\title{(Pseudo-)Nonmonotonic Effects beyond DF-QuAD:\\
+       Results for Energy-Based and Euler-Based Semantics}
+\author{Supplementary analysis}
+\date{20 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the observations of Kampik, Ganguly and Naudot on nonmonotonic and
+pseudo-nonmonotonic effects in Quantitative Bipolar Argumentation Graphs
+(QBAGs) from DF-QuAD to the four further modular semantics implemented in
+\textsc{QBAF-Py}: \emph{SquaredDFQuAD}, the quadratic energy model
+(\emph{QuadraticEnergy}, ``QE''), \emph{EulerBased} and \emph{EulerBasedTop}.
+All of the source paper's existence results (Prop.~3.3, Prop.~3.5, Prop.~3.6)
+hold for every one of these semantics, energy-based semantics included. Beyond
+this, we contribute four results. First, a semantics-general proof that mixed
+path polarity is \emph{necessary} for nonmonotonic effects, covering the whole
+modular family at once (Prop.~\ref{prop:polarity}). Second, an impossibility
+result: under sum aggregation with a $p$-max influence function --- which
+includes QE --- nonmonotonic effects \emph{cannot} occur in depth-2 fan-out
+QBAGs, so the source paper's Fig.~1 witness has no QE analogue
+(Prop.~\ref{prop:cancellation}). Third, a closed-form necessary and sufficient
+criterion for nonmonotonic effects under QE in the attack-only topology of the
+source paper's Fig.~2, with an explicit witness
+(Prop.~\ref{prop:qe-attack}). Fourth, we resolve the open question in
+footnote~4 of the source paper negatively: pseudo-nonmonotonic effects
+\emph{do} occur for Euler-based semantics in multitree-like QBAGs, and we give
+the exact parameter region and crossing point in closed form
+(Prop.~\ref{prop:euler-multitree}). We close with a quantitative caveat: the
+magnitude of these reversals under sum-aggregation semantics is two to four
+orders of magnitude smaller than under DF-QuAD, which bears on the
+practical-challenge framing of the source paper's conclusion.
+\end{abstract}
+
+% ============================================================================
+\section{Preliminaries and semantics}
+% ============================================================================
+
+We adopt the notation of the source paper. A QBAG is a quadruple
+$G=(\Args,\IS,\Att,\Supp)$ with $\IS:\Args\to\mathbb{I}$, $\mathbb{I}=[0,1]$.
+A \emph{modular} gradual semantics $\FS$ is the composition of an
+\emph{aggregation function} $\agg$ and an \emph{influence function} $\infl$:
+\begin{equation}
+  \FS(\mathsf{v}) \;=\; \infl\bigl(\IS(\mathsf{v}),\;
+  \agg(\Att(\mathsf{v}),\Supp(\mathsf{v}))\bigr).
+\end{equation}
+We consider acyclic QBAGs throughout, so a single pass in topological order
+determines all final strengths. The gradient-based contribution function is,
+as in the source paper,
+$\Ctrbd{\mathsf{t}}{G}(\mathsf{x}) = \partial \FS(\mathsf{t}) / \partial
+\IS(\mathsf{x})$.
+
+Table~\ref{tab:semantics} lists the five semantics, transcribed from
+\texttt{src/qbaf\_functions.c} and \texttt{src/framework.c} of
+\textsc{QBAF-Py}.\footnote{\url{https://github.com/TimKam/Quantitative-Bipolar-Argumentation}}
+Write $A=\Att(\mathsf{v})$, $S=\Supp(\mathsf{v})$, $w=\IS(\mathsf{v})$ and let
+$s$ denote the aggregation result.
+
+\begin{table}[ht]
+\centering
+\caption{The five modular semantics, as implemented in \textsc{QBAF-Py}.
+A positive aggregation result denotes net support.}
+\label{tab:semantics}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Semantics & Aggregation & Influence \\
+\midrule
+\texttt{DFQuAD} & product & linear(1) \\
+\texttt{SquaredDFQuAD} & product & 1-Max(1) \\
+\texttt{QuadraticEnergy} (QE) & sum & 2-Max(1) \\
+\texttt{EulerBased} & sum & Euler-based \\
+\texttt{EulerBasedTop} & top & Euler-based \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The aggregation functions are
+\begin{align}
+  \agg_{\Sigma}(A,S) &= \textstyle\sum_{\mathsf{y}\in S}\FS(\mathsf{y})
+                        - \sum_{\mathsf{y}\in A}\FS(\mathsf{y}),
+  \label{eq:agg-sum}\\
+  \agg_{\Pi}(A,S)    &= \textstyle\prod_{\mathsf{y}\in A}(1-\FS(\mathsf{y}))
+                        - \prod_{\mathsf{y}\in S}(1-\FS(\mathsf{y})),
+  \label{eq:agg-prod}\\
+  \agg_{\top}(A,S)   &= \textstyle\max_{\mathsf{y}\in S}\FS(\mathsf{y})
+                        - \max_{\mathsf{y}\in A}\FS(\mathsf{y}),
+  \label{eq:agg-top}
+\end{align}
+(empty products are $1$, empty maxima $0$), and the influence functions are
+\begin{align}
+  \infl_{\mathrm{lin}}(w,s) &= w - w\max(0,-s) + (1-w)\max(0,s),
+  \label{eq:inf-lin}\\
+  \infl_{p}(w,s) &= w - w\,h_p(-s) + (1-w)\,h_p(s),
+  \qquad h_p(z)=\frac{\max(0,z)^p}{1+\max(0,z)^p},
+  \label{eq:inf-pmax}\\
+  \infl_{e}(w,s) &= 1 - \frac{1-w^2}{1+w\,e^{s}}.
+  \label{eq:inf-euler}
+\end{align}
+Note that $\agg_{\Pi}$ as written in \eqref{eq:agg-prod} is exactly the
+function $g(\Att(\mathsf{x}),\Supp(\mathsf{x}))$ of the source paper, so
+$\infl_{\mathrm{lin}}\circ\agg_{\Pi}$ reproduces its definition of DF-QuAD
+verbatim. All five semantics satisfy $\infl(w,0)=w$, so a source argument
+retains its initial strength as its final strength.
+
+\begin{remark}[$p$ for SquaredDFQuAD]
+\textsc{QBAF-Py} pairs \texttt{SquaredDFQuAD\_model} with \texttt{max\_1\_1},
+i.e.\ $\infl_1$, not $\infl_2$. The ``squared'' in the name refers to the
+squared denominator in $h_p$, not to $p=2$. We follow the implementation.
+\end{remark}
+
+% ============================================================================
+\section{Validation}
+% ============================================================================
+
+All results below were produced by an independent \texttt{numpy}
+reimplementation of \eqref{eq:agg-sum}--\eqref{eq:inf-euler}
+(Appendix~\ref{app:code}), which permits vectorised sweeps over
+$\IS(\mathsf{x})$. Two checks establish that it agrees with the reference
+implementation.
+
+\paragraph{Against the source paper.} The reimplementation reproduces every
+final strength reported in Figs.~1--4 of the source paper exactly under
+DF-QuAD: Fig.~1 $\FS(\mathsf{t}')=0.250$, $\FS(\mathsf{t})=0.150$; Fig.~2
+$\FS(\mathsf{d})=0.25$, $\FS(\mathsf{b})=\FS(\mathsf{a})=0.35$,
+$\FS(\mathsf{c})=0.75$, $\FS(\mathsf{t})=0.053$; Fig.~3
+$\FS(\mathsf{a})=0.625$, $\FS(\mathsf{t})=0.75$, $\FS(\mathsf{t}')=0.831$;
+Fig.~4 $\FS(\mathsf{t})=0.07$, $\FS(\mathsf{t}')=0.10$.\footnote{The edge
+polarities of Fig.~1 are not fully legible in the source PDF; we reconstructed
+them as $\mathsf{t}'\leftarrow\{+\mathsf{a},+\mathsf{b},-\mathsf{c}\}$ and
+$\mathsf{t}\leftarrow\{-\mathsf{a},-\mathsf{b},+\mathsf{c}\}$, which is the
+unique assignment up to renaming of $\mathsf{a},\mathsf{b},\mathsf{c}$
+consistent with the stated final strengths and with Fig.~1b.}
+
+\paragraph{Against \textsc{QBAF-Py}.} A differential test over $6{,}000$
+random initial-strength assignments ($300$ per topology--semantics cell, four
+topologies $\times$ five semantics) gives a maximum absolute discrepancy of
+$2.22\times10^{-16}$, i.e.\ one unit in the last place. The two
+implementations are numerically identical. All headline witnesses in
+Sections~\ref{sec:qe}--\ref{sec:euler} were additionally re-verified by
+calling \textsc{QBAF-Py} directly (Appendix~\ref{app:code},
+\texttt{witnesses\_lib.py}).
+
+% ============================================================================
+\section{The source paper's results hold for all five semantics}
+% ============================================================================
+
+Table~\ref{tab:main} summarises a randomised search over initial strengths on
+the topologies of the source paper's Figs.~1--4 ($4\times10^{4}$ samples per
+cell, $\IS(\mathsf{x})$ swept on an $801$-point grid). A cell is marked
+\textsf{Y} when a witness was found.
+
+\begin{table}[ht]
+\centering
+\caption{Existence of nonmonotonic (NM) and pseudo-nonmonotonic (PNM) effects
+by topology and semantics. Fig.~2 is attack-only and has a single topic, so
+PNM is not applicable there in the source paper's construction.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Fig.~1 (bipolar)}
+& \multicolumn{1}{c}{Fig.~2 (attack-only)}
+& \multicolumn{2}{c}{Fig.~3 (support-only)}
+& \multicolumn{2}{c}{Fig.~4 (multitree-like)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Semantics & NM & PNM & NM & NM & PNM & NM & PNM \\
+\midrule
+\texttt{DFQuAD}          & \textsf{Y} & \textsf{Y} & \textsf{Y} & -- & \textsf{Y} & -- & \textsf{Y} \\
+\texttt{SquaredDFQuAD}   & \textsf{Y} & \textsf{Y} & \textsf{Y} & -- & \textsf{Y} & -- & \textsf{Y} \\
+\texttt{QuadraticEnergy} & --         & --         & \textsf{Y} & -- & \textsf{Y} & -- & \textsf{Y} \\
+\texttt{EulerBased}      & \textsf{Y} & \textsf{Y} & \textsf{Y} & -- & \textsf{Y} & -- & \textsf{Y} \\
+\texttt{EulerBasedTop}   & \textsf{Y} & \textsf{Y} & \textsf{Y} & -- & \textsf{Y} & -- & \textsf{Y} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every existence claim of the source paper therefore generalises:
+
+\begin{corollary}
+\label{cor:main}
+Nonmonotonic effects occur in attack-only QBAGs (source paper Prop.~3.3) under
+all five semantics of Table~\ref{tab:semantics}. Pseudo-nonmonotonic effects
+occur in support-only QBAGs (Prop.~3.5) and in multitree-like QBAGs
+(Prop.~3.6) under all five semantics.
+\end{corollary}
+
+The absence of nonmonotonic effects in support-only and multitree-like QBAGs
+is likewise uniform, and both facts follow from Prop.~\ref{prop:polarity}
+below. The one negative cell --- \texttt{QuadraticEnergy} on the Fig.~1
+topology --- is not a search artefact but a theorem
+(Prop.~\ref{prop:cancellation}).
+
+% ============================================================================
+\section{Mixed polarity is necessary, for every modular semantics}
+% ============================================================================
+
+The source paper argues informally (\S3) that nonmonotonic effects are absent
+when all paths between two arguments have the same polarity, citing
+Prop.~7 of~[11] and Prop.~4 of~[9]. The chain rule gives this directly and
+uniformly for the whole modular family.
+
+\begin{definition}[Sign-consistency]
+An aggregation function $\agg$ is \emph{sign-consistent} if it is
+non-decreasing in each supporter's final strength and non-increasing in each
+attacker's final strength. An influence function $\infl$ is \emph{monotone} if
+$\partial\infl/\partial s \ge 0$ everywhere it exists.
+\end{definition}
+
+All of $\agg_\Sigma,\agg_\Pi,\agg_\top$ are sign-consistent: for
+$\agg_\Sigma$, $\partial\agg/\partial\FS(\mathsf{u})=\pm 1$; for $\agg_\Pi$,
+$\partial \agg/\partial\FS(\mathsf{u}) = -\prod_{\mathsf{y}\in A\setminus\{\mathsf{u}\}}(1-\FS(\mathsf{y}))\le 0$
+for an attacker $\mathsf{u}$ and
+$+\prod_{\mathsf{y}\in S\setminus\{\mathsf{u}\}}(1-\FS(\mathsf{y}))\ge 0$
+for a supporter; for $\agg_\top$ the derivative is $\pm 1$ at the unique
+maximiser and $0$ elsewhere. All of
+$\infl_{\mathrm{lin}},\infl_p,\infl_e$ are monotone.
+
+\begin{proposition}[Polarity necessity]
+\label{prop:polarity}
+Let $\FS$ be a modular semantics on an acyclic QBAG $G$ with sign-consistent
+aggregation and monotone influence, both differentiable at the point
+considered. Then for all $\mathsf{x},\mathsf{t}\in\Args$,
+\begin{equation}
+  \Ctrbd{\mathsf{t}}{G}(\mathsf{x})
+  \;=\;\sum_{\pi \,:\, \mathsf{x}\rightsquigarrow\mathsf{t}}\;
+  \prod_{(\mathsf{u}\to\mathsf{v})\in\pi}
+  \frac{\partial \infl}{\partial s}\bigl(\IS(\mathsf{v}),\agg(\mathsf{v})\bigr)\cdot
+  \frac{\partial \agg(\mathsf{v})}{\partial \FS(\mathsf{u})},
+  \label{eq:chain}
+\end{equation}
+where $\pi$ ranges over all directed paths from $\mathsf{x}$ to $\mathsf{t}$
+in $(\Args,\Att\cup\Supp)$, and each summand has sign $(-1)^{k(\pi)}$ with
+$k(\pi)$ the number of attack edges on $\pi$. Consequently, if all paths from
+$\mathsf{x}$ to $\mathsf{t}$ have the same polarity, then
+$\Ctrbd{\mathsf{t}}{\Gsub{s}}(\mathsf{x})$ has constant sign over
+$s\in\mathbb{I}$ and no nonmonotonic effect involving $\mathsf{x}$ and
+$\mathsf{t}$ occurs.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:chain} is the multivariate chain rule applied along the
+DAG; acyclicity guarantees the path sum is finite and well defined. In each
+factor, $\partial\infl/\partial s\ge 0$ by monotonicity, and
+$\partial\agg(\mathsf{v})/\partial\FS(\mathsf{u})$ is $\ge 0$ if
+$\mathsf{u}$ supports $\mathsf{v}$ and $\le 0$ if $\mathsf{u}$ attacks
+$\mathsf{v}$, by sign-consistency. Hence the product over $\pi$ has sign
+$(-1)^{k(\pi)}$, which is $+$ iff $\pi$ has even polarity. If all paths share
+a polarity, every summand shares a sign, so the sum cannot change sign as
+$\IS(\mathsf{x})$ varies. By Def.~3.1 of the source paper a nonmonotonic
+effect requires exactly such a sign change.
+\end{proof}
+
+\begin{corollary}
+\label{cor:multitree}
+No nonmonotonic effect occurs in a multitree-like QBAG, nor in a support-only
+QBAG, under any semantics of Table~\ref{tab:semantics}.
+\end{corollary}
+
+\begin{proof}
+In a multitree-like QBAG there is at most one path between any two arguments,
+so the polarity condition holds vacuously. In a support-only QBAG every path
+has $k(\pi)=0$. Apply Prop.~\ref{prop:polarity}.
+\end{proof}
+
+Corollary~\ref{cor:multitree} explains why the source paper can only establish
+\emph{pseudo}-nonmonotonic effects in Props.~3.5 and~3.6: in those graph
+classes genuine nonmonotonic effects are impossible, for every one of these
+semantics, and not merely for DF-QuAD. It also sharpens the source paper's
+informal claim into a proof that requires no appeal to~[9] or~[11].
+
+As an independent check, we searched random QBAGs for counterexamples
+(\texttt{test\_cor5.py}, \texttt{test\_cor5b.py}): $4{,}000$ random
+multitree-like bipolar QBAGs, $4{,}000$ random support-only QBAGs of arbitrary
+topology including multi-path ones, and $9{,}258$ (graph, target) pairs having
+at least two distinct $\mathsf{x}\rightsquigarrow\mathsf{t}$ paths all of the
+same polarity --- the general hypothesis of Prop.~\ref{prop:polarity}. Across
+all three families and all five semantics, no nonmonotonic effect was found.
+
+\begin{remark}[Cor.~\ref{cor:main} vs.\ Cor.~\ref{cor:multitree}]
+The two corollaries are not in tension. Cor.~\ref{cor:main} asserts that
+\emph{pseudo}-nonmonotonic effects occur in support-only and multitree-like
+QBAGs; Cor.~\ref{cor:multitree} asserts that \emph{genuine} nonmonotonic
+effects do not. Both agree with the source paper, which likewise claims only
+pseudo-nonmonotonic effects in Props.~3.5 and~3.6 and states outright that
+``nonmonotonic effects cannot occur in such graphs given DFQuAD''. The columns
+of Table~\ref{tab:main} record the two properties separately.
+\end{remark}
+
+\begin{remark}[Cor.~\ref{cor:multitree} constrains the reach of Prop.~3.2]
+\label{rem:prop32}
+Prop.~3.2 of the source paper turns a nonmonotonic effect in $G$ into a
+pseudo-nonmonotonic effect in $G'=(\Args\cup\{\mathsf{t}'\},
+\IS\cup(\mathsf{t}',s^\ast),\Att,\Supp)$, where $\mathsf{t}'$ is isolated.
+Adding an isolated argument preserves both multitree-likeness and
+support-only-ness. Hence Prop.~3.2 restricts to a map from
+\emph{multitree-like QBAGs exhibiting a nonmonotonic effect} to
+\emph{multitree-like QBAGs exhibiting a pseudo-nonmonotonic effect}, and by
+Cor.~\ref{cor:multitree} its domain is empty; the same holds for support-only
+QBAGs. Prop.~3.2 therefore cannot be used to derive Props.~3.5 or~3.6, under
+any semantics of Table~\ref{tab:semantics}: the explicit witnesses of Figs.~3
+and~4 are load-bearing. By contrast Cor.~3.4 is unaffected, since attack-only
+QBAGs do admit nonmonotonic effects (Prop.~\ref{prop:qe-attack} and
+Table~\ref{tab:main}) and adding an isolated argument preserves
+attack-only-ness.
+\end{remark}
+
+% ============================================================================
+\section{An impossibility result for sum-aggregation semantics}
+% ============================================================================
+
+Mixed polarity is necessary but not sufficient. The Fig.~1 topology of the
+source paper has mixed polarity, yet QE admits no nonmonotonic effect there.
+The reason is a factorisation property of the $p$-max family.
+
+\begin{definition}[Separable influence]
+A monotone influence function $\infl$ is \emph{separable} if there are
+functions $\psi$ and $\eta$ with
+\begin{equation}
+  \frac{\partial \infl}{\partial s}(w,s) \;=\; \psi\bigl(w,\sgn(s)\bigr)\cdot\eta(s)
+  \qquad\text{for all } w,s .
+  \label{eq:separable}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+\label{lem:sep}
+Every $\infl_p$ is separable, with
+$\psi(w,+)=1-w$, $\psi(w,-)=w$ and $\eta(s)=h_p'(|s|)$, where
+$h_p'(z)=p z^{p-1}/(1+z^p)^2 \ge 0$ for $z>0$. The influence function
+$\infl_{\mathrm{lin}}$ is separable with $\eta\equiv 1$. The Euler-based
+influence function $\infl_e$ is \emph{not} separable.
+\end{lemma}
+
+\begin{proof}
+For $s>0$, $\infl_p(w,s)=w+(1-w)h_p(s)$, so
+$\partial\infl_p/\partial s=(1-w)h_p'(s)$; for $s<0$,
+$\infl_p(w,s)=w-w\,h_p(-s)$, so $\partial\infl_p/\partial s = w\,h_p'(-s)$.
+This is \eqref{eq:separable}. For $\infl_e$,
+$\partial \infl_e/\partial s = (1-w^2)\,w e^{s}/(1+we^{s})^2$; the ratio of
+this quantity at $w_1$ and at $w_2$ depends on $s$ through the denominators,
+so no factorisation \eqref{eq:separable} exists. Numerically, the ratio at
+$w_1=0.3$, $w_2=0.8$ takes the values $1.985, 2.282, 2.764, 3.626, 5.052$ at
+$s=0.2,0.5,0.9,1.5,2.5$, whereas for every $\infl_p$ it is constantly $3.5$.
+\end{proof}
+
+\begin{proposition}[Depth-2 cancellation]
+\label{prop:cancellation}
+Let $G$ be an acyclic QBAG and $\mathsf{x},\mathsf{t}\in\Args$ such that
+\begin{enumerate}\itemsep0pt
+  \item[(i)] every directed path from $\mathsf{x}$ to $\mathsf{t}$ has length
+             exactly $2$, and
+  \item[(ii)] every intermediate argument $\mathsf{m}$ on such a path has
+             $\mathsf{x}$ as its only parent.
+\end{enumerate}
+Let $\FS$ be a modular semantics with sum aggregation $\agg_\Sigma$ and a
+separable influence function. Then $\Ctrbd{\mathsf{t}}{\Gsub{s}}(\mathsf{x})$
+has constant sign over $s\in\mathbb{I}$, and no nonmonotonic effect involving
+$\mathsf{x}$ and $\mathsf{t}$ occurs --- irrespective of the polarities of the
+edges.
+\end{proposition}
+
+\begin{proof}
+Assume first that $\mathsf{x}$ is a source, so $\FS(\mathsf{x})=\IS(\mathsf{x})$.
+Let $M$ be the set of intermediates, and for $\mathsf{m}\in M$ let
+$s_\mathsf{m}=+1$ if $\mathsf{x}$ supports $\mathsf{m}$ and $-1$ if
+$\mathsf{x}$ attacks $\mathsf{m}$, and let $e_\mathsf{m}=\pm1$ likewise for
+the edge $\mathsf{m}\to\mathsf{t}$. By (ii) and \eqref{eq:agg-sum},
+$\agg(\mathsf{m}) = s_\mathsf{m}\,\IS(\mathsf{x})$, so by separability
+\begin{equation}
+  \frac{\partial \FS(\mathsf{m})}{\partial \IS(\mathsf{x})}
+  = \psi\bigl(\IS(\mathsf{m}),s_\mathsf{m}\bigr)\,
+    \eta\bigl(s_\mathsf{m}\IS(\mathsf{x})\bigr)\cdot s_\mathsf{m}
+  = s_\mathsf{m}\,\psi\bigl(\IS(\mathsf{m}),s_\mathsf{m}\bigr)\,
+    \eta\bigl(\IS(\mathsf{x})\bigr),
+\end{equation}
+using $\eta(s)=h_p'(|s|)$, which depends on $|s|=\IS(\mathsf{x})$ only. By (i)
+the only parents of $\mathsf{t}$ that depend on $\IS(\mathsf{x})$ are those in
+$M$, and $\partial\agg_\Sigma(\mathsf{t})/\partial\FS(\mathsf{m})=e_\mathsf{m}$.
+Hence
+\begin{equation}
+  \Ctrbd{\mathsf{t}}{G}(\mathsf{x})
+  = \frac{\partial \infl}{\partial s}\bigl(\IS(\mathsf{t}),\agg(\mathsf{t})\bigr)
+    \cdot \eta\bigl(\IS(\mathsf{x})\bigr) \cdot
+    \underbrace{\sum_{\mathsf{m}\in M}
+      e_\mathsf{m}\, s_\mathsf{m}\,
+      \psi\bigl(\IS(\mathsf{m}),s_\mathsf{m}\bigr)}_{=:C}.
+  \label{eq:cancel}
+\end{equation}
+The first factor is $\ge 0$ by monotonicity, the second is $\ge 0$, and $C$ is
+a constant independent of $\IS(\mathsf{x})$. So the sign of
+$\Ctrbd{\mathsf{t}}{G}(\mathsf{x})$ is the sign of $C$ throughout. If
+$\mathsf{x}$ is not a source, replace $\eta(\IS(\mathsf{x}))$ by
+$\eta(\FS(\mathsf{x}))\cdot\partial\FS(\mathsf{x})/\partial\IS(\mathsf{x})$,
+which is again a non-negative common factor, and the argument is unchanged.
+\end{proof}
+
+The Fig.~1 topology of the source paper satisfies (i) and (ii), with
+$M=\{\mathsf{a},\mathsf{b},\mathsf{c}\}$. For QE, \eqref{eq:cancel} evaluates
+to
+\begin{equation}
+  \Ctrbd{\mathsf{t}}{G}(\mathsf{x})
+  = \frac{\partial \infl_2}{\partial s}\cdot h_2'(\IS(\mathsf{x}))\cdot
+    \bigl[(1-\IS(\mathsf{c})) - (1-\IS(\mathsf{a})) - (1-\IS(\mathsf{b}))\bigr],
+\end{equation}
+whose bracket is constant. This is confirmed empirically: over $3{,}000$
+random initial-strength assignments evaluated with \textsc{QBAF-Py} itself,
+\texttt{QuadraticEnergy} yields a nonmonotonic effect in $0$ cases while
+\texttt{DFQuAD} yields one in $1{,}333$ of the \emph{same} assignments.
+Extending to $4\times10^{5}$ samples and to $\infl_1$ and $\infl_3$ under sum
+aggregation likewise yields no witness, while \texttt{EulerBased} (not
+separable) and the product-aggregation semantics find witnesses immediately.
+
+\begin{remark}[Methodological consequence]
+Prop.~\ref{prop:cancellation} shows the two sources of nonmonotonicity are
+distinct. Under DF-QuAD the curvature comes from the \emph{aggregation}: by
+\eqref{eq:agg-prod}, $\partial\agg_\Pi/\partial\FS(\mathsf{u})$ depends on the
+\emph{other} parents, so an additional attacker's marginal effect shrinks as
+its co-attackers strengthen. Under sum aggregation that derivative is
+constantly $\pm1$ and all curvature must come from the influence function ---
+where, for the $p$-max family, it factors out. A witness for a
+sum-aggregation semantics therefore needs either depth $\ge 3$ or
+intermediates with additional parents, so that distinct intermediates see
+distinct aggregates.
+\end{remark}
+
+% ============================================================================
+\section{Nonmonotonic effects under QE in attack-only QBAGs}
+\label{sec:qe}
+% ============================================================================
+
+We now give a closed-form criterion for the attack-only topology of the source
+paper's Fig.~2, which has depth 3 and therefore escapes
+Prop.~\ref{prop:cancellation}. Write $h=h_2$, so
+$h(z)=z^2/(1+z^2)$ and $h'(z)=2z/(1+z^2)^2$ for $z\ge 0$, with
+$\max_{z\ge0}h'(z)=h'(1/\sqrt3)=3\sqrt3/8\approx 0.6495$.
+
+\begin{proposition}
+\label{prop:qe-attack}
+Let $G$ be the attack-only QBAG with
+$\Args=\{\mathsf{x},\mathsf{a},\mathsf{b},\mathsf{c},\mathsf{d},\mathsf{t}\}$
+and
+$\Att=\{(\mathsf{x},\mathsf{d}),(\mathsf{x},\mathsf{b}),(\mathsf{x},\mathsf{a}),
+(\mathsf{d},\mathsf{c}),(\mathsf{b},\mathsf{t}),(\mathsf{a},\mathsf{t}),
+(\mathsf{c},\mathsf{t})\}$, $\Supp=\emptyset$, under \texttt{QuadraticEnergy}
+semantics. Then
+\begin{equation}
+  \Ctrbd{\mathsf{t}}{\Gsub{s}}(\mathsf{x})
+  = \IS(\mathsf{t})\,h'(\Sigma)\,h'(s)\,
+    \bigl[\,\IS(\mathsf{a})+\IS(\mathsf{b})
+      - \IS(\mathsf{c})\IS(\mathsf{d})\,h'(\FS(\mathsf{d}))\,\bigr],
+  \label{eq:qe-ctrb}
+\end{equation}
+where $\FS(\mathsf{d}) = \IS(\mathsf{d})(1-h(s))$ and
+$\Sigma=\FS(\mathsf{a})+\FS(\mathsf{b})+\FS(\mathsf{c})$. Consequently a
+nonmonotonic effect occurs in $G$ if and only if
+\begin{equation}
+  \frac{\IS(\mathsf{a})+\IS(\mathsf{b})}{\IS(\mathsf{c})\,\IS(\mathsf{d})}
+  \;\in\; \operatorname{int} h'\!\left(\left[\tfrac{\IS(\mathsf{d})}{2},\,\IS(\mathsf{d})\right]\right).
+  \label{eq:qe-criterion}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With $\FS(\mathsf{x})=s$ and sum aggregation,
+$\FS(\mathsf{y})=\IS(\mathsf{y})(1-h(s))$ for
+$\mathsf{y}\in\{\mathsf{a},\mathsf{b},\mathsf{d}\}$, so
+$\partial\FS(\mathsf{y})/\partial s = -\IS(\mathsf{y})h'(s)$. Next
+$\FS(\mathsf{c})=\IS(\mathsf{c})(1-h(\FS(\mathsf{d})))$, so by the chain rule
+$\partial\FS(\mathsf{c})/\partial s
+= -\IS(\mathsf{c})h'(\FS(\mathsf{d}))\cdot(-\IS(\mathsf{d})h'(s))
+= \IS(\mathsf{c})\IS(\mathsf{d})h'(\FS(\mathsf{d}))h'(s)$. Finally
+$\FS(\mathsf{t})=\IS(\mathsf{t})(1-h(\Sigma))$, so
+$\partial\FS(\mathsf{t})/\partial s = -\IS(\mathsf{t})h'(\Sigma)\cdot
+\partial\Sigma/\partial s$, and substituting the three derivatives gives
+\eqref{eq:qe-ctrb}. Since $\IS(\mathsf{t})\ge0$, $h'(\Sigma)\ge 0$ and
+$h'(s)>0$ for $s>0$, the sign of $\Ctrbd{\mathsf{t}}{\Gsub{s}}(\mathsf{x})$ is
+that of the bracket. As $s$ ranges over $[0,1]$, $h(s)$ ranges over
+$[0,\tfrac12]$, so $\FS(\mathsf{d})$ ranges over
+$[\IS(\mathsf{d})/2,\IS(\mathsf{d})]$ continuously and monotonically. The
+bracket changes sign iff $h'(\FS(\mathsf{d}))$ crosses the threshold
+$(\IS(\mathsf{a})+\IS(\mathsf{b}))/(\IS(\mathsf{c})\IS(\mathsf{d}))$, i.e.\
+iff \eqref{eq:qe-criterion} holds; $h'$ is continuous, so its image on that
+interval is an interval.
+\end{proof}
+
+\begin{corollary}[Prop.~3.3 for energy-based semantics]
+Nonmonotonic effects occur in attack-only QBAGs given \texttt{QuadraticEnergy}
+semantics.
+\end{corollary}
+
+\begin{proof}
+Take $\IS(\mathsf{d})=0.5$, $\IS(\mathsf{a})=\IS(\mathsf{b})=0.15$,
+$\IS(\mathsf{c})=1.0$, $\IS(\mathsf{t})=0.5$. Then
+$h'([0.25,0.5])=[0.4429,0.6400]$ and the threshold is
+$0.30/0.5=0.60$, which lies inside. Concretely, computed with
+\textsc{QBAF-Py}: $\FS(\mathsf{t})=0.226244$ at $\IS(\mathsf{x})=0$, falling
+to a minimum $0.225774$ at $\IS(\mathsf{x})\approx0.474$, then rising to
+$0.228241$ at $\IS(\mathsf{x})=1$. So
+$\Ctrbd{\mathsf{t}}{\Gsub{0.2}}(\mathsf{x})<0$ and
+$\Ctrbd{\mathsf{t}}{\Gsub{0.8}}(\mathsf{x})>0$.
+\end{proof}
+
+Criterion~\eqref{eq:qe-criterion} was checked against numerical sweeps on five
+parameter sets and agreed in all five, including the two negative cases
+$\IS(\mathsf{a})=\IS(\mathsf{b})=0.10$ (threshold $0.40$, below the range) and
+$\IS(\mathsf{a})=\IS(\mathsf{b})=0.30$ (threshold $1.20$, above it).
+
+% ============================================================================
+\section{Euler-based pseudo-nonmonotonic effects in multitree-like QBAGs}
+\label{sec:euler}
+% ============================================================================
+
+Footnote~4 of the source paper reports that pseudo-nonmonotonic effects were
+not found for Euler-based semantics in multitree-like QBAGs, and leaves open
+``whether this may give rise to a more general result''. It does not: the
+effects exist, and the parameter region can be given exactly.
+
+\begin{proposition}
+\label{prop:euler-multitree}
+Let $G$ be the multitree-like QBAG with
+$\Args=\{\mathsf{a},\mathsf{b},\mathsf{x},\mathsf{t},\mathsf{t}'\}$,
+$\Att=\{(\mathsf{a},\mathsf{t}),(\mathsf{b},\mathsf{t}')\}$ and
+$\Supp=\{(\mathsf{x},\mathsf{t}),(\mathsf{x},\mathsf{t}')\}$, under
+\texttt{EulerBased} semantics. Put
+\begin{equation}
+  c_{\mathsf{t}}=\IS(\mathsf{t})e^{-\IS(\mathsf{a})},\qquad
+  c_{\mathsf{t}'}=\IS(\mathsf{t}')e^{-\IS(\mathsf{b})},\qquad
+  K_{\mathsf{t}}=1-\IS(\mathsf{t})^2,\qquad
+  K_{\mathsf{t}'}=1-\IS(\mathsf{t}')^2 .
+\end{equation}
+Then with $z=e^{\IS(\mathsf{x})}\in[1,e]$,
+\begin{equation}
+  \Ctrbd{\mathsf{t}}{\Gsub{s}}(\mathsf{x})
+  = \frac{K_\mathsf{t}\,c_\mathsf{t}\,z}{(1+c_\mathsf{t}z)^2},
+  \qquad
+  \Ctrbd{\mathsf{t}'}{\Gsub{s}}(\mathsf{x})
+  = \frac{K_{\mathsf{t}'}\,c_{\mathsf{t}'}\,z}{(1+c_{\mathsf{t}'}z)^2}.
+  \label{eq:euler-ctrb}
+\end{equation}
+If moreover $\IS(\mathsf{t})=\IS(\mathsf{t}')$ and $\IS(\mathsf{a})\ne\IS(\mathsf{b})$,
+the two contributions cross at the unique point
+\begin{equation}
+  z^\ast=\frac{1}{\sqrt{c_\mathsf{t}c_{\mathsf{t}'}}},
+  \qquad\text{i.e.}\qquad
+  \IS(\mathsf{x})^\ast=-\tfrac12\log\bigl(c_\mathsf{t}c_{\mathsf{t}'}\bigr),
+\end{equation}
+and a pseudo-nonmonotonic effect occurs if and only if
+\begin{equation}
+  e^{-2} \;<\; c_\mathsf{t}\,c_{\mathsf{t}'}
+  \;=\;\IS(\mathsf{t})^2 e^{-(\IS(\mathsf{a})+\IS(\mathsf{b}))} \;<\; 1 .
+  \label{eq:euler-criterion}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\mathsf{a},\mathsf{b},\mathsf{x}$ are sources,
+$\FS(\mathsf{a})=\IS(\mathsf{a})$ etc., and by \eqref{eq:agg-sum}
+$\agg(\mathsf{t})=\IS(\mathsf{x})-\IS(\mathsf{a})$. From
+\eqref{eq:inf-euler}, $\partial\infl_e/\partial s=(1-w^2)we^{s}/(1+we^{s})^2$;
+substituting $w=\IS(\mathsf{t})$, $s=\IS(\mathsf{x})-\IS(\mathsf{a})$ and
+$we^{s}=c_\mathsf{t}z$ gives \eqref{eq:euler-ctrb}, and
+$\partial\agg(\mathsf{t})/\partial\IS(\mathsf{x})=1$. With
+$K_\mathsf{t}=K_{\mathsf{t}'}=K$ the two expressions in
+\eqref{eq:euler-ctrb} are equal iff
+$c_\mathsf{t}(1+c_{\mathsf{t}'}z)^2=c_{\mathsf{t}'}(1+c_\mathsf{t}z)^2$.
+All quantities are positive, so taking square roots,
+$\sqrt{c_\mathsf{t}}(1+c_{\mathsf{t}'}z)=\sqrt{c_{\mathsf{t}'}}(1+c_\mathsf{t}z)$,
+i.e.\ $\sqrt{c_\mathsf{t}}-\sqrt{c_{\mathsf{t}'}}
+= z\sqrt{c_\mathsf{t}c_{\mathsf{t}'}}(\sqrt{c_\mathsf{t}}-\sqrt{c_{\mathsf{t}'}})$.
+As $\IS(\mathsf{a})\ne\IS(\mathsf{b})$ we may divide by
+$\sqrt{c_\mathsf{t}}-\sqrt{c_{\mathsf{t}'}}\ne0$, giving
+$z^\ast=1/\sqrt{c_\mathsf{t}c_{\mathsf{t}'}}$. The difference
+$\Ctrbd{\mathsf{t}}{\cdot}-\Ctrbd{\mathsf{t}'}{\cdot}$ is continuous and
+vanishes only at $z^\ast$, so it changes sign there; the effect is realisable
+iff $z^\ast$ lies in the interior of the attainable range $[1,e]$, which is
+\eqref{eq:euler-criterion}.
+\end{proof}
+
+\begin{corollary}[Footnote~4, resolved]
+Pseudo-nonmonotonic effects occur in multitree-like QBAGs given
+\texttt{EulerBased} semantics. Hence the absence observed in the source
+paper's notebook is an artefact of the parameter search, not a general
+property.
+\end{corollary}
+
+\begin{proof}
+Take $\IS(\mathsf{a})=0.8$, $\IS(\mathsf{b})=0.1$,
+$\IS(\mathsf{t})=\IS(\mathsf{t}')=0.6$. Then
+$c_\mathsf{t}c_{\mathsf{t}'}=0.36\,e^{-0.9}=0.14636\in(e^{-2},1)=(0.13534,1)$,
+so $\IS(\mathsf{x})^\ast=0.9608$. Verified with \textsc{QBAF-Py}: the observed
+crossing is at $\IS(\mathsf{x})=0.9605$ on a $2001$-point grid, with
+$\Ctrbd{\mathsf{t}}{\cdot}(\mathsf{x}) < \Ctrbd{\mathsf{t}'}{\cdot}(\mathsf{x})$
+at $\IS(\mathsf{x})=0.50$ and
+$\Ctrbd{\mathsf{t}}{\cdot}(\mathsf{x}) > \Ctrbd{\mathsf{t}'}{\cdot}(\mathsf{x})$
+at $\IS(\mathsf{x})=0.99$.
+\end{proof}
+
+Condition~\eqref{eq:euler-criterion} explains the negative finding. It
+effectively forces $\IS(\mathsf{t})\approx\IS(\mathsf{t}')$ --- otherwise the
+$K$-terms do not cancel and the admissible region shrinks further --- and then
+confines $\IS(\mathsf{x})^\ast$ to a narrow band near the top of $[0,1]$. A
+grid search that samples $\IS(\mathsf{t})$ and $\IS(\mathsf{t}')$
+independently will rarely land in it.
+
+% ============================================================================
+\section{A quantitative caveat}
+% ============================================================================
+
+Existence is not the whole story. Table~\ref{tab:amplitude} reports the
+largest \emph{reversal depth} found --- the size of the smaller of the two
+monotone excursions of $\FS(\mathsf{t})$, i.e.\ how far the final strength
+actually moves against the direction it eventually takes --- over
+$2.5\times10^{4}$ random initial-strength assignments on the Fig.~2
+attack-only topology. These are lower bounds on the true maxima.
+
+\begin{table}[ht]
+\centering
+\caption{Largest nonmonotonic reversal depth observed, attack-only topology,
+$2.5\times10^{4}$ samples per semantics. Lower bounds.}
+\label{tab:amplitude}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Semantics & Aggregation & Max.\ reversal depth \\
+\midrule
+\texttt{DFQuAD}          & product & $1.66\times10^{-1}$ \\
+\texttt{SquaredDFQuAD}   & product & $4.03\times10^{-3}$ \\
+\texttt{QuadraticEnergy} & sum     & $2.78\times10^{-3}$ \\
+\texttt{EulerBasedTop}   & top     & $2.17\times10^{-3}$ \\
+\texttt{EulerBased}      & sum     & $2.00\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under DF-QuAD the effect is large enough to matter: a reversal of $0.166$ on a
+$[0,1]$ strength scale is plainly visible to a user and can flip a
+threshold-based decision. Under the sum-aggregation semantics it is two to
+four orders of magnitude smaller. A reversal of $2\times10^{-5}$ under
+\texttt{EulerBased} is below the resolution of any plausible interface and
+close to the convergence threshold that \textsc{QBAF-Py} uses for cyclic
+graphs ($10^{-9}$) only by a few orders of magnitude.
+
+This qualifies the source paper's conclusion. The claim that these effects
+``highlight potential challenges with quantitative bipolar argumentation, in
+particular as a facilitator of interactive explainability'' is well supported
+for DF-QuAD and its product-aggregation relatives. For energy-based and
+Euler-based semantics the effects are real and provable but, on the topologies
+examined, numerically negligible --- which is arguably itself an argument in
+favour of those semantics for interactive settings.
+
+% ============================================================================
+\section{Summary}
+% ============================================================================
+
+\begin{enumerate}\itemsep2pt
+  \item All existence results of the source paper (Props.~3.3, 3.5, 3.6)
+        generalise to \texttt{SquaredDFQuAD}, \texttt{QuadraticEnergy},
+        \texttt{EulerBased} and \texttt{EulerBasedTop}.
+  \item Mixed path polarity is necessary for nonmonotonic effects under every
+        modular semantics with sign-consistent aggregation and monotone
+        influence (Prop.~\ref{prop:polarity}). This proves the source paper's
+        informal claim directly and explains why Props.~3.5 and~3.6 can only
+        be about \emph{pseudo}-nonmonotonic effects.
+  \item Mixed polarity is not sufficient. Under sum aggregation with a
+        separable influence function --- the $p$-max family, hence QE ---
+        depth-2 fan-out QBAGs admit no nonmonotonic effect at all
+        (Prop.~\ref{prop:cancellation}). The source paper's Fig.~1 has no QE
+        analogue; witnesses require depth $\ge3$ or intermediates with extra
+        parents.
+  \item For QE on the Fig.~2 attack-only topology, nonmonotonic effects occur
+        exactly when
+        $(\IS(\mathsf{a})+\IS(\mathsf{b}))/(\IS(\mathsf{c})\IS(\mathsf{d}))
+        \in \operatorname{int}h_2'([\IS(\mathsf{d})/2,\IS(\mathsf{d})])$
+        (Prop.~\ref{prop:qe-attack}).
+  \item The open question of footnote~4 resolves negatively: Euler-based
+        pseudo-nonmonotonic effects do occur in multitree-like QBAGs, exactly
+        when $e^{-2} < \IS(\mathsf{t})^2 e^{-(\IS(\mathsf{a})+\IS(\mathsf{b}))} < 1$
+        (Prop.~\ref{prop:euler-multitree}).
+  \item The magnitude of these reversals differs by up to four orders of
+        magnitude across semantics, which bears on how strongly the
+        practical-challenge framing can be stated.
+\end{enumerate}
+
+% ============================================================================
+\appendix
+\section{Code}
+\label{app:code}
+% ============================================================================
+
+The analysis uses an independent \texttt{numpy} reimplementation of the five
+semantics, validated against \textsc{QBAF-Py} to one unit in the last place
+(\texttt{validate.py}). Files:
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Purpose \\
+\midrule
+\texttt{qbag.py}            & reference (scalar) implementation, effect detectors \\
+\texttt{fast.py}            & vectorised implementation used for all sweeps \\
+\texttt{figures.py}         & the source paper's Figs.~1--4 encoded \\
+\texttt{run\_fig.py}        & Table~\ref{tab:main}, per-figure \\
+\texttt{sweep.py}           & randomised witness search (Table~\ref{tab:main}) \\
+\texttt{depth2b.py}         & Prop.~\ref{prop:cancellation}, empirical check \\
+\texttt{qe\_attack.py}      & Prop.~\ref{prop:qe-attack}, criterion vs.\ numerics \\
+\texttt{euler\_multitree.py}& Prop.~\ref{prop:euler-multitree}, criterion vs.\ numerics \\
+\texttt{amplitude.py}       & Table~\ref{tab:amplitude} \\
+\texttt{validate.py}        & differential test against \textsc{QBAF-Py} \\
+\texttt{witnesses\_lib.py}  & headline witnesses re-verified via \textsc{QBAF-Py} \\
+\texttt{test\_cor5.py}      & Cor.~\ref{cor:multitree}: random multitree-like / support-only search \\
+\texttt{test\_cor5b.py}     & Cor.~\ref{cor:multitree}, Prop.~\ref{prop:polarity}: same-polarity multi-path search \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lstinputlisting[caption={\texttt{fast.py} --- vectorised semantics and effect
+detectors.}]{fast.py}
+
+\lstinputlisting[caption={\texttt{validate.py} --- differential test against
+\textsc{QBAF-Py}.}]{validate.py}
+
+\lstinputlisting[caption={\texttt{witnesses\_lib.py} --- the three headline
+witnesses, computed with \textsc{QBAF-Py} directly.}]{witnesses_lib.py}
+
+\end{document}

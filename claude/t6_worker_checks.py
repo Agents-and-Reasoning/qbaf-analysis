@@ -34,7 +34,7 @@ from t6_critic_figs import parse_tikz
 import t5_recertify as t5
 
 HERE = Path(__file__).resolve().parent
-SUPP = HERE.parent.parent / "nme-supp"
+SUPP = HERE / "supp"
 PROP = SUPP / "proposals" / "proposals.tex"
 FIND = SUPP / "findings"
 BEFORE_T6 = "da7ea10"          # last commit before the T6 worker (proposals.tex as reviewed by the critic)

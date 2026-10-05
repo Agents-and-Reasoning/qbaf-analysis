@@ -1,0 +1,9754 @@
+[
+ {
+  "id": "T1-Fig1-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t'": 0.0,
+    "t": 0.2,
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.05,
+  "margin_qbafpy": 0.04999999999999999,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 1 (fig:intro)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.2,
+    -0.1999999973922968
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.2,
+    null,
+    0.1999999973922968
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig1-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t'": 0.0,
+    "t": 0.2,
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.30000000000000004,
+  "margin_qbafpy": 0.3,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 1 (fig:intro)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -1.2,
+    -1.1999999824911356
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    1.2,
+    null,
+    1.1999999824911356
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig1-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t'": 0.0,
+    "t": 0.2,
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.1,
+  "margin_qbafpy": 0.09999999999999998,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 1 (fig:intro)",
+  "notes": "graph as drawn",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-Fig3-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t'": 0.03,
+    "t": 0.2,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1.0,
+    "x": 0.5,
+    "d": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.012163008,
+  "margin_qbafpy": 0.012163007999999975,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 3 (fig:construction)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.1,
+    null,
+    -0.09999999776482582
+   ],
+   "s_pos": 0.05,
+   "ctrb_pos": [
+    0.0333325,
+    0.0333325,
+    0.033332500606775284
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig4-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "c": 1.0,
+    "d": 0.5,
+    "a": 0.7,
+    "b": 0.7,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.03040752,
+  "margin_qbafpy": 0.030407519999999966,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 4 (fig:attack-only-dfquad)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.25,
+    null,
+    -0.2499999962747097
+   ],
+   "s_pos": 0.05,
+   "ctrb_pos": [
+    0.08333125,
+    0.08333125,
+    0.08333125337958336
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig5-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.1,
+    "a": 0.25,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "x",
+     "a"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.63,
+   1.0
+  ],
+  "margin_mp": 0.0925925,
+  "margin_qbafpy": 0.09259250000000008,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 5 (fig:support-only-dfquad)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.85,
+    -0.8499999865889549
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.5,
+    null,
+    0.4999999850988388
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig6-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.1,
+    "t'": 0.2,
+    "a": 0.8,
+    "b": 1.0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.8,
+   1.0
+  ],
+  "margin_mp": 0.08,
+  "margin_qbafpy": 0.08000000000000002,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 (fig:tree-like-dfquad)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.43,
+   "ctrb_neg": [
+    -0.1,
+    -0.1,
+    -0.10000000055879354
+   ],
+   "s_pos": 0.81,
+   "ctrb_pos": [
+    0.7,
+    0.7,
+    0.7000000011175871
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig6-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.1,
+    "t'": 0.2,
+    "a": 0.8,
+    "b": 1.0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.02,
+  "margin_qbafpy": 0.01999999999999999,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6 (fig:tree-like-dfquad)",
+  "notes": "graph as drawn",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-Fig7-NM",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 1.0,
+    "c": 1.0,
+    "a": 0.9,
+    "b": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.32,
+   1.0
+  ],
+  "margin_mp": 0.022225132971848825,
+  "margin_qbafpy": 0.022225132971848915,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 7 (fig:attack-only-qe)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.15194166384913155,
+    -0.1519416719675064
+   ],
+   "s_pos": 0.72,
+   "ctrb_pos": [
+    0.05490981813100669,
+    0.05490981813100669,
+    0.05490981787443161
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig8-NM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "c": 1.0,
+    "d": 0.6,
+    "a": 0.35,
+    "b": 0.35,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.36,
+   1.0
+  ],
+  "margin_mp": 0.0015415096566865722,
+  "margin_qbafpy": 0.001541509656686535,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 8 (fig:attack-only-sd-dfquad)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.003988515489948898,
+    null,
+    -0.003988511860370636
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.010556490918754212,
+    0.01055648922920227
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig9-NM",
+  "semantics": "EulerBased",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "c": 0.5,
+    "d": 0.5,
+    "a": 0.015,
+    "b": 0.015,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 0.00016122056069248547,
+  "margin_qbafpy": 0.00016122056069245438,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 9 (fig:attack-only-eb)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.0004382429994055581,
+    null,
+    -0.00043824315071105957
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.0009319344394978943,
+    0.0009319335222244263
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig10-NM",
+  "semantics": "EulerBasedTop",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "c": 0.6,
+    "a": 0.5,
+    "b": 0.55,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_mp": 0.001040287709618936,
+  "margin_qbafpy": 0.0010402877096189478,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 10 (fig:attack-only-ebt)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.48,
+   "ctrb_neg": [
+    -0.002294698637812932,
+    -0.002294698637812932,
+    -0.002294696867465973
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.020809463271111994,
+    0.020809464156627655
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig11-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.39,
+   1.0
+  ],
+  "margin_mp": 0.003728561205754588,
+  "margin_qbafpy": 0.003728561205754599,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11 (fig:support-only-qe)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.87,
+   "ctrb_neg": [
+    -0.04183882872902549,
+    -0.04183882872902549,
+    -0.04183882474899292
+   ],
+   "s_pos": 0.2,
+   "ctrb_pos": [
+    0.014845060137689936,
+    0.014845060137689936,
+    0.014845043420791626
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig11-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.22,
+   1.0
+  ],
+  "margin_mp": 0.0010376321457187057,
+  "margin_qbafpy": 0.0010376321457186144,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11 (fig:support-only-qe)",
+  "notes": "graph as drawn",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-Fig12-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.42,
+    "t'": 0.524,
+    "a": 0.25,
+    "b": 0.6,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_mp": 0.007818100243460037,
+  "margin_qbafpy": 0.007818100243459969,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 12 (fig:support-only-sddfquad)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.137855,
+    -0.13785499334335327
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.024201183431952662,
+    null,
+    0.02420119196176529
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig12-strongPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.42,
+    "t'": 0.524,
+    "a": 0.25,
+    "b": 0.6,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.31,
+   1.0
+  ],
+  "margin_mp": 0.002923076923076923,
+  "margin_qbafpy": 0.002923076923076806,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 12 (fig:support-only-sddfquad)",
+  "notes": "graph as drawn",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-Fig13-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.1,
+    "a": 0.25,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "x",
+     "a"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.54,
+   1.0
+  ],
+  "margin_mp": 0.015534764251700972,
+  "margin_qbafpy": 0.015534764251700972,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 13 (fig:support-only-eb)",
+  "notes": "graph as drawn (printed FS are Fig. 5's DFQuAD values; plot is cell 81)",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.07031973402998334,
+    null,
+    -0.07031973451375961
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.05185697674391805,
+    0.05185697227716446
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig14-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.44,
+    "t'": 0.53,
+    "a": 0.25,
+    "b": 0.75,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.75,
+   1.0
+  ],
+  "margin_mp": 0.02400622622133718,
+  "margin_qbafpy": 0.02400622622133719,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 14 (fig:support-only-ebt)",
+  "notes": "graph as drawn",
+  "ctrb_check": {
+   "s_neg": 0.74,
+   "ctrb_neg": [
+    -0.03743580856873353,
+    -0.03743580856873353,
+    -0.037435807287693024
+   ],
+   "s_pos": 0.76,
+   "ctrb_pos": [
+    0.16372598462201898,
+    0.16372598462201898,
+    0.16372599452733994
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig14-strongPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.44,
+    "t'": 0.53,
+    "a": 0.25,
+    "b": 0.75,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.67,
+   1.0
+  ],
+  "margin_mp": 0.010396163685275,
+  "margin_qbafpy": 0.010396163685274962,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 14 (fig:support-only-ebt)",
+  "notes": "graph as drawn",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-Fig3fixed-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t'": 0.03,
+    "t": 0.5,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1.0,
+    "x": 0.5,
+    "d": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.03040752,
+  "margin_qbafpy": 0.030407519999999966,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 3 (fig:construction)",
+  "notes": "drawn graph with tau(t)=0.5 instead of 0.2: this is the graph of the plot and of notebook cell 53",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.25,
+    null,
+    -0.2499999962747097
+   ],
+   "s_pos": 0.05,
+   "ctrb_pos": [
+    0.08333125,
+    0.08333125,
+    0.08333125337958336
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig3fixed-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t'": 0.03,
+    "t": 0.5,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1.0,
+    "x": 0.5,
+    "d": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.03040752,
+  "margin_qbafpy": 0.030407519999999966,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 3 (fig:construction)",
+  "notes": "drawn graph with tau(t)=0.5 instead of 0.2: this is the graph of the plot and of notebook cell 53",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.25,
+    null,
+    -0.2499999962747097
+   ],
+   "s_pos": 0.05,
+   "ctrb_pos": [
+    0.08333125,
+    0.08333125,
+    0.08333125337958336
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig3fixed-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t'": 0.03,
+    "t": 0.5,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1.0,
+    "x": 0.5,
+    "d": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.19,
+   1.0
+  ],
+  "margin_mp": 0.0075,
+  "margin_qbafpy": 0.007499999999999979,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 3 (fig:construction)",
+  "notes": "drawn graph with tau(t)=0.5 instead of 0.2: this is the graph of the plot and of notebook cell 53",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-Fig13plot-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.054,
+    "t'": 0.052,
+    "b": 0.68,
+    "x": 0.0,
+    "a1": 0.04,
+    "a2": 0.04,
+    "a3": 0.04,
+    "a4": 0.04,
+    "a5": 0.04,
+    "a6": 0.04,
+    "a7": 0.04,
+    "a8": 0.04,
+    "a9": 0.04,
+    "a10": 0.04,
+    "a11": 0.04,
+    "a12": 0.04,
+    "a13": 0.04,
+    "a14": 0.04,
+    "a15": 0.04,
+    "a16": 0.04,
+    "a17": 0.04,
+    "a18": 0.04,
+    "a19": 0.04
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "a1",
+     "t'"
+    ],
+    [
+     "x",
+     "a2"
+    ],
+    [
+     "a2",
+     "t'"
+    ],
+    [
+     "x",
+     "a3"
+    ],
+    [
+     "a3",
+     "t'"
+    ],
+    [
+     "x",
+     "a4"
+    ],
+    [
+     "a4",
+     "t'"
+    ],
+    [
+     "x",
+     "a5"
+    ],
+    [
+     "a5",
+     "t'"
+    ],
+    [
+     "x",
+     "a6"
+    ],
+    [
+     "a6",
+     "t'"
+    ],
+    [
+     "x",
+     "a7"
+    ],
+    [
+     "a7",
+     "t'"
+    ],
+    [
+     "x",
+     "a8"
+    ],
+    [
+     "a8",
+     "t'"
+    ],
+    [
+     "x",
+     "a9"
+    ],
+    [
+     "a9",
+     "t'"
+    ],
+    [
+     "x",
+     "a10"
+    ],
+    [
+     "a10",
+     "t'"
+    ],
+    [
+     "x",
+     "a11"
+    ],
+    [
+     "a11",
+     "t'"
+    ],
+    [
+     "x",
+     "a12"
+    ],
+    [
+     "a12",
+     "t'"
+    ],
+    [
+     "x",
+     "a13"
+    ],
+    [
+     "a13",
+     "t'"
+    ],
+    [
+     "x",
+     "a14"
+    ],
+    [
+     "a14",
+     "t'"
+    ],
+    [
+     "x",
+     "a15"
+    ],
+    [
+     "a15",
+     "t'"
+    ],
+    [
+     "x",
+     "a16"
+    ],
+    [
+     "a16",
+     "t'"
+    ],
+    [
+     "x",
+     "a17"
+    ],
+    [
+     "a17",
+     "t'"
+    ],
+    [
+     "x",
+     "a18"
+    ],
+    [
+     "a18",
+     "t'"
+    ],
+    [
+     "x",
+     "a19"
+    ],
+    [
+     "a19",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.59,
+   1.0
+  ],
+  "margin_mp": 0.014683258210180494,
+  "margin_qbafpy": 0.014683258210180794,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 13 (fig:support-only-eb), plotted curves",
+  "notes": "graph of notebook cell 81; reproduces support_only_eb.pdf",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.10996054913167544,
+    null,
+    -0.10996054112911224
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.03502840126969935,
+    0.03502841293811798
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-Fig13plot-strongPNM",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.054,
+    "t'": 0.052,
+    "b": 0.68,
+    "x": 0.0,
+    "a1": 0.04,
+    "a2": 0.04,
+    "a3": 0.04,
+    "a4": 0.04,
+    "a5": 0.04,
+    "a6": 0.04,
+    "a7": 0.04,
+    "a8": 0.04,
+    "a9": 0.04,
+    "a10": 0.04,
+    "a11": 0.04,
+    "a12": 0.04,
+    "a13": 0.04,
+    "a14": 0.04,
+    "a15": 0.04,
+    "a16": 0.04,
+    "a17": 0.04,
+    "a18": 0.04,
+    "a19": 0.04
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "a1",
+     "t'"
+    ],
+    [
+     "x",
+     "a2"
+    ],
+    [
+     "a2",
+     "t'"
+    ],
+    [
+     "x",
+     "a3"
+    ],
+    [
+     "a3",
+     "t'"
+    ],
+    [
+     "x",
+     "a4"
+    ],
+    [
+     "a4",
+     "t'"
+    ],
+    [
+     "x",
+     "a5"
+    ],
+    [
+     "a5",
+     "t'"
+    ],
+    [
+     "x",
+     "a6"
+    ],
+    [
+     "a6",
+     "t'"
+    ],
+    [
+     "x",
+     "a7"
+    ],
+    [
+     "a7",
+     "t'"
+    ],
+    [
+     "x",
+     "a8"
+    ],
+    [
+     "a8",
+     "t'"
+    ],
+    [
+     "x",
+     "a9"
+    ],
+    [
+     "a9",
+     "t'"
+    ],
+    [
+     "x",
+     "a10"
+    ],
+    [
+     "a10",
+     "t'"
+    ],
+    [
+     "x",
+     "a11"
+    ],
+    [
+     "a11",
+     "t'"
+    ],
+    [
+     "x",
+     "a12"
+    ],
+    [
+     "a12",
+     "t'"
+    ],
+    [
+     "x",
+     "a13"
+    ],
+    [
+     "a13",
+     "t'"
+    ],
+    [
+     "x",
+     "a14"
+    ],
+    [
+     "a14",
+     "t'"
+    ],
+    [
+     "x",
+     "a15"
+    ],
+    [
+     "a15",
+     "t'"
+    ],
+    [
+     "x",
+     "a16"
+    ],
+    [
+     "a16",
+     "t'"
+    ],
+    [
+     "x",
+     "a17"
+    ],
+    [
+     "a17",
+     "t'"
+    ],
+    [
+     "x",
+     "a18"
+    ],
+    [
+     "a18",
+     "t'"
+    ],
+    [
+     "x",
+     "a19"
+    ],
+    [
+     "a19",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.21,
+   1.0
+  ],
+  "margin_mp": 0.0035400464655213526,
+  "margin_qbafpy": 0.003540046465521418,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 13 (fig:support-only-eb), plotted curves",
+  "notes": "graph of notebook cell 81; reproduces support_only_eb.pdf",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell6-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.125,
+  "margin_qbafpy": 0.125,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 6 (new index 7); heading: Nonmonotonic and Pseudo-Nonmonotonic Effects; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.5,
+    -0.4999999925494194
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.5,
+    null,
+    0.4999999925494194
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell8-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.4,
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.125,
+  "margin_qbafpy": 0.125,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 8 (new index 9); heading: Nonmonotonic and Pseudo-Nonmonotonic Effects; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.5,
+    -0.4999999925494194
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.5,
+    null,
+    0.4999999925494194
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell8-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.4,
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.125,
+  "margin_qbafpy": 0.125,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 8 (new index 9); heading: Nonmonotonic and Pseudo-Nonmonotonic Effects; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.5,
+    -0.4999999925494194
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.5,
+    null,
+    0.4999999925494194
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell8-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.4,
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.025,
+  "margin_qbafpy": 0.025000000000000022,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 8 (new index 9); heading: Nonmonotonic and Pseudo-Nonmonotonic Effects; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell10-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.1,
+    "t'": 0.2,
+    "a": 0.8,
+    "b": 1.0,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.8,
+   1.0
+  ],
+  "margin_mp": 0.08,
+  "margin_qbafpy": 0.08000000000000002,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6",
+  "notes": "original notebook cell 10 (new index 11); heading: Nonmonotonic and Pseudo-Nonmonotonic Effects; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.43,
+   "ctrb_neg": [
+    -0.1,
+    -0.1,
+    -0.10000000055879354
+   ],
+   "s_pos": 0.81,
+   "ctrb_pos": [
+    0.7,
+    0.7,
+    0.7000000011175871
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell10-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.1,
+    "t'": 0.2,
+    "a": 0.8,
+    "b": 1.0,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.02,
+  "margin_qbafpy": 0.01999999999999999,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6",
+  "notes": "original notebook cell 10 (new index 11); heading: Nonmonotonic and Pseudo-Nonmonotonic Effects; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell16-NM",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 1,
+    "a": 0.7,
+    "b": 0.6,
+    "x": 0.4
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.28,
+   1.0
+  ],
+  "margin_mp": 0.01323106653127286,
+  "margin_qbafpy": 0.013231066531272928,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 16 (new index 17); heading: Existence of Nonmonotonic Effects / Bipolar Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.02,
+   "ctrb_neg": [
+    -0.07724028353535471,
+    -0.07724028353535471,
+    -0.07724028080701828
+   ],
+   "s_pos": 0.53,
+   "ctrb_pos": [
+    0.039666015799141016,
+    0.039666015799141016,
+    0.03966601938009262
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell18-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "a": 0.1,
+    "b": 0.1,
+    "c": 0.05,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.41,
+   1.0
+  ],
+  "margin_mp": 0.0692695,
+  "margin_qbafpy": 0.0692695000000001,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 18 (new index 19); heading: Existence of Nonmonotonic Effects / Bipolar Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.335,
+    -0.3349999971687794
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.475,
+    null,
+    0.4749999940395355
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell20-NM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "a": 0.2,
+    "b": 0.2,
+    "c": 0.05,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.35,
+   1.0
+  ],
+  "margin_mp": 0.010552680492676944,
+  "margin_qbafpy": 0.010552680492676936,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 20 (new index 21); heading: Existence of Nonmonotonic Effects / Bipolar Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.0961482431093759,
+    -0.09614824503660202
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.022408882591912562,
+    null,
+    0.02240888401865959
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell22-NM",
+  "semantics": "EulerBased",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.3,
+    "a": 0.8,
+    "b": 0.1,
+    "d": 0.1,
+    "x": 0.65
+   },
+   "att": [
+    [
+     "d",
+     "t"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.001733185197666069,
+  "margin_qbafpy": 0.0017331851976660761,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 22 (new index 23); heading: Existence of Nonmonotonic Effects / Bipolar Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.008276334586890624,
+    null,
+    -0.00827634334564209
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.005969781111453587,
+    0.005969777703285217
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell24-NM",
+  "semantics": "EulerBasedTop",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.3,
+    "a": 0.8,
+    "b": 0.1,
+    "d": 0.1,
+    "x": 0.65
+   },
+   "att": [
+    [
+     "d",
+     "t"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.11,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.0004907303886691811,
+  "margin_qbafpy": 0.0004907303886692027,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 24 (new index 25); heading: Existence of Nonmonotonic Effects / Bipolar Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.1,
+   "ctrb_neg": [
+    -0.014154018232607765,
+    -0.014154018232607765,
+    -0.014154024422168732
+   ],
+   "s_pos": 0.11,
+   "ctrb_pos": [
+    0.0032499840989664267,
+    0.0032499840989664267,
+    0.0032499879598617554
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell28-NM",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 1,
+    "a": 0.9,
+    "b": 0.5,
+    "c": 1,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.32,
+   1.0
+  ],
+  "margin_mp": 0.022225132971848825,
+  "margin_qbafpy": 0.022225132971848915,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 7",
+  "notes": "original notebook cell 28 (new index 29); heading: Existence of Nonmonotonic Effects / Attack-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.15194166384913155,
+    -0.1519416719675064
+   ],
+   "s_pos": 0.72,
+   "ctrb_pos": [
+    0.05490981813100669,
+    0.05490981813100669,
+    0.05490981787443161
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell30-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "d",
+     "c"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.03040752,
+  "margin_qbafpy": 0.030407519999999966,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 4",
+  "notes": "original notebook cell 30 (new index 31); heading: Existence of Nonmonotonic Effects / Attack-Only Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.25,
+    null,
+    -0.2499999962747097
+   ],
+   "s_pos": 0.05,
+   "ctrb_pos": [
+    0.08333125,
+    0.08333125,
+    0.08333125337958336
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell32-NM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "a": 0.35,
+    "b": 0.35,
+    "c": 1,
+    "d": 0.6,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "d",
+     "c"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.36,
+   1.0
+  ],
+  "margin_mp": 0.0015415096566865722,
+  "margin_qbafpy": 0.001541509656686535,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 8",
+  "notes": "original notebook cell 32 (new index 33); heading: Existence of Nonmonotonic Effects / Attack-Only Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.003988515489948898,
+    null,
+    -0.003988511860370636
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.010556490918754212,
+    0.01055648922920227
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell34-NM",
+  "semantics": "EulerBased",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "a": 0.015,
+    "b": 0.015,
+    "c": 0.5,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 0.00016122056069248547,
+  "margin_qbafpy": 0.00016122056069245438,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 9",
+  "notes": "original notebook cell 34 (new index 35); heading: Existence of Nonmonotonic Effects / Attack-Only Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.0004382429994055581,
+    null,
+    -0.00043824315071105957
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.0009319344394978943,
+    0.0009319335222244263
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell36-NM",
+  "semantics": "EulerBasedTop",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "a": 0.5,
+    "b": 0.55,
+    "c": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_mp": 0.001040287709618936,
+  "margin_qbafpy": 0.0010402877096189478,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 10",
+  "notes": "original notebook cell 36 (new index 37); heading: Existence of Nonmonotonic Effects / Attack-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.48,
+   "ctrb_neg": [
+    -0.002294698637812932,
+    -0.002294698637812932,
+    -0.002294696867465973
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.020809463271111994,
+    0.020809464156627655
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell40-NM",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.51,
+    "t'": 0.5,
+    "a": 0.7,
+    "b": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.28,
+   1.0
+  ],
+  "margin_mp": 0.006747843930949159,
+  "margin_qbafpy": 0.006747843930949127,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 40 (new index 41); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.02,
+   "ctrb_neg": [
+    -0.039392544603030905,
+    -0.039392544603030905,
+    -0.03939254581928253
+   ],
+   "s_pos": 0.53,
+   "ctrb_pos": [
+    0.020229668057561916,
+    0.020229668057561916,
+    0.02022966742515564
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell40-NM2",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.51,
+    "t'": 0.5,
+    "a": 0.7,
+    "b": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t'",
+  "t2": null,
+  "points": [
+   0.0,
+   0.28,
+   1.0
+  ],
+  "margin_mp": 0.00661553326563643,
+  "margin_qbafpy": 0.006615533265636353,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 40 (new index 41); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.53,
+   "ctrb_neg": [
+    -0.019833007899570508,
+    -0.019833007899570508,
+    -0.019833005964756012
+   ],
+   "s_pos": 0.02,
+   "ctrb_pos": [
+    0.038620141767677356,
+    0.038620141767677356,
+    0.03862014412879944
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell40-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.51,
+    "t'": 0.5,
+    "a": 0.7,
+    "b": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.28,
+   1.0
+  ],
+  "margin_mp": 0.013363377196585589,
+  "margin_qbafpy": 0.01336337719658548,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 40 (new index 41); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.02,
+   "ctrb_neg": [
+    -0.07801268637070827,
+    -0.07801268637070827,
+    -0.07801268994808197
+   ],
+   "s_pos": 0.53,
+   "ctrb_pos": [
+    0.04006267595713243,
+    0.04006267595713243,
+    0.04006267338991165
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell40-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.51,
+    "t'": 0.5,
+    "a": 0.7,
+    "b": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.08,
+   1.0
+  ],
+  "margin_mp": 0.0027052326929517955,
+  "margin_qbafpy": 0.0027052326929517534,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 40 (new index 41); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell42-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.2,
+    "t'": 0.0,
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.05,
+  "margin_qbafpy": 0.04999999999999999,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 1",
+  "notes": "original notebook cell 42 (new index 43); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.2,
+    -0.1999999973922968
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.2,
+    null,
+    0.1999999973922968
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell42-NM2",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.2,
+    "t'": 0.0,
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t'",
+  "t2": null,
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.25,
+  "margin_qbafpy": 0.25,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 1",
+  "notes": "original notebook cell 42 (new index 43); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -1.0,
+    null,
+    -0.9999999850988388
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    1.0,
+    0.9999999850988388
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell42-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.2,
+    "t'": 0.0,
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.30000000000000004,
+  "margin_qbafpy": 0.3,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 1",
+  "notes": "original notebook cell 42 (new index 43); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -1.2,
+    -1.1999999824911356
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    1.2,
+    null,
+    1.1999999824911356
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell42-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.2,
+    "t'": 0.0,
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "margin_mp": 0.1,
+  "margin_qbafpy": 0.09999999999999998,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 1",
+  "notes": "original notebook cell 42 (new index 43); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell44-NM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.15,
+    "a": 0.2,
+    "b": 0.2,
+    "c": 0.05,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.35,
+   1.0
+  ],
+  "margin_mp": 0.010552680492676944,
+  "margin_qbafpy": 0.010552680492676936,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 44 (new index 45); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.0961482431093759,
+    -0.09614824503660202
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.022408882591912562,
+    null,
+    0.02240888401865959
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell44-NM2",
+  "semantics": "SquaredDFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.15,
+    "a": 0.2,
+    "b": 0.2,
+    "c": 0.05,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t'",
+  "t2": null,
+  "points": [
+   0.0,
+   0.35,
+   1.0
+  ],
+  "margin_mp": 0.017939556837550805,
+  "margin_qbafpy": 0.017939556837550774,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 44 (new index 45); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.03809510040625136,
+    null,
+    -0.038095101714134216
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.16345201328593906,
+    0.16345201060175896
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell44-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.15,
+    "a": 0.2,
+    "b": 0.2,
+    "c": 0.05,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.35,
+   1.0
+  ],
+  "margin_mp": 0.02849223733022775,
+  "margin_qbafpy": 0.02849223733022771,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 44 (new index 45); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.259600256395315,
+    -0.259600255638361
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.06050398299816392,
+    null,
+    0.06050398573279381
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell44-strongPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.15,
+    "a": 0.2,
+    "b": 0.2,
+    "c": 0.05,
+    "x": 0.45
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.35,
+   1.0
+  ],
+  "margin_mp": 0.0018762677484787018,
+  "margin_qbafpy": 0.0018762677484787105,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 44 (new index 45); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell46-NM",
+  "semantics": "EulerBased",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.149,
+    "t'": 0.352,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.001416848933985894,
+  "margin_qbafpy": 0.0014168489339858592,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 46 (new index 47); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.006756206055470782,
+    null,
+    -0.006756208837032318
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.0048744060092050035,
+    0.00487440824508667
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell46-NM2",
+  "semantics": "EulerBased",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.149,
+    "t'": 0.352,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t'",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.0008825779748740725,
+  "margin_qbafpy": 0.0008825779748740104,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 46 (new index 47); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.003051562290423163,
+    -0.00305156409740448
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.0042336901243414824,
+    null,
+    0.004233695566654205
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell46-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.149,
+    "t'": 0.352,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.0022994269088599663,
+  "margin_qbafpy": 0.0022994269088598696,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 46 (new index 47); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.010989896179812265,
+    null,
+    -0.010989904403686523
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.007925968299628166,
+    0.00792597234249115
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell46-strongPNM",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.149,
+    "t'": 0.352,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.0006949385018446469,
+  "margin_qbafpy": 0.0006949385018445442,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 46 (new index 47); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell48-NM",
+  "semantics": "EulerBasedTop",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.152,
+    "t'": 0.353,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.11,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.00040388284714357533,
+  "margin_qbafpy": 0.0004038828471436551,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 48 (new index 49); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.1,
+   "ctrb_neg": [
+    -0.0116473144478342,
+    -0.0116473144478342,
+    -0.011647306382656097
+   ],
+   "s_pos": 0.11,
+   "ctrb_pos": [
+    0.002673939448579557,
+    0.002673939448579557,
+    0.0026739463210105896
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell48-NM2",
+  "semantics": "EulerBasedTop",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.152,
+    "t'": 0.353,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t'",
+  "t2": null,
+  "points": [
+   0.0,
+   0.11,
+   0.4
+  ],
+  "margin_mp": 0.00025254190089705634,
+  "margin_qbafpy": 0.0002525419008970742,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 48 (new index 49); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.11,
+   "ctrb_neg": [
+    -0.0016743350495776101,
+    -0.0016743350495776101,
+    -0.0016743391752243042
+   ],
+   "s_pos": 0.1,
+   "ctrb_pos": [
+    0.007287692124823696,
+    0.007287692124823696,
+    0.0072876885533332825
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell48-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.152,
+    "t'": 0.353,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.11,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.0006564247480406317,
+  "margin_qbafpy": 0.0006564247480407293,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 48 (new index 49); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.1,
+   "ctrb_neg": [
+    -0.018935006572657894,
+    -0.018935006572657894,
+    -0.01893499493598938
+   ],
+   "s_pos": 0.11,
+   "ctrb_pos": [
+    0.0043482744981571675,
+    0.0043482744981571675,
+    0.004348285496234894
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell48-strongPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.152,
+    "t'": 0.353,
+    "a": 0.8,
+    "b": 0.1,
+    "c": 0.1,
+    "x": 0.8
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.11,
+   0.4
+  ],
+  "margin_mp": 0.0003259793406836453,
+  "margin_qbafpy": 0.0003259793406835687,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 48 (new index 49); heading: Existence of Pseudo-Nonmonotonic Effects / Bipolar Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell51-NM",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.79,
+    "t'": 0.485,
+    "a": 0.9,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.32,
+   1.0
+  ],
+  "margin_mp": 0.01755785504776057,
+  "margin_qbafpy": 0.01755785504776064,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 51 (new index 52); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.12003391444081392,
+    -0.12003392353653908
+   ],
+   "s_pos": 0.72,
+   "ctrb_pos": [
+    0.043378756323495284,
+    0.043378756323495284,
+    0.04337875545024872
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell51-NM2",
+  "semantics": "QuadraticEnergy",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.79,
+    "t'": 0.485,
+    "a": 0.9,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t'",
+  "t2": null,
+  "points": [
+   0.0,
+   0.32,
+   1.0
+  ],
+  "margin_mp": 0.0033862458053865348,
+  "margin_qbafpy": 0.003386245805386545,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 51 (new index 52); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.71,
+   "ctrb_neg": [
+    -0.008358029733585935,
+    -0.008358029733585935,
+    -0.008358031511306763
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.02308844244734673,
+    0.023088444024324417
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell51-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.79,
+    "t'": 0.485,
+    "a": 0.9,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.32,
+   1.0
+  ],
+  "margin_mp": 0.02094410085314711,
+  "margin_qbafpy": 0.020944100853147185,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 51 (new index 52); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.14312235688816066,
+    -0.1431223675608635
+   ],
+   "s_pos": 0.72,
+   "ctrb_pos": [
+    0.05173590563936472,
+    0.05173590563936472,
+    0.051735904067754745
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell51-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.79,
+    "t'": 0.485,
+    "a": 0.9,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.32,
+   1.0
+  ],
+  "margin_mp": 0.005071160803429621,
+  "margin_qbafpy": 0.00507116080342962,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 51 (new index 52); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell53-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.03,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "d",
+     "c"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.03040752,
+  "margin_qbafpy": 0.030407519999999966,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 3 (graph; tau differs at ['t']), journal Fig 4 (plot only)",
+  "notes": "original notebook cell 53 (new index 54); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.25,
+    null,
+    -0.2499999962747097
+   ],
+   "s_pos": 0.05,
+   "ctrb_pos": [
+    0.08333125,
+    0.08333125,
+    0.08333125337958336
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell53-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.03,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "d",
+     "c"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.52,
+   1.0
+  ],
+  "margin_mp": 0.03040752,
+  "margin_qbafpy": 0.030407519999999966,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 3 (graph; tau differs at ['t']), journal Fig 4 (plot only)",
+  "notes": "original notebook cell 53 (new index 54); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.25,
+    null,
+    -0.2499999962747097
+   ],
+   "s_pos": 0.05,
+   "ctrb_pos": [
+    0.08333125,
+    0.08333125,
+    0.08333125337958336
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell53-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.03,
+    "a": 0.7,
+    "b": 0.7,
+    "c": 1,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "d",
+     "c"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.19,
+   1.0
+  ],
+  "margin_mp": 0.0075,
+  "margin_qbafpy": 0.007499999999999979,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 3 (graph; tau differs at ['t']), journal Fig 4 (plot only)",
+  "notes": "original notebook cell 53 (new index 54); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell55-NM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.522,
+    "t'": 0.48,
+    "a": 0.8,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.68,
+   1.0
+  ],
+  "margin_mp": 0.0006413947696139476,
+  "margin_qbafpy": 0.0006413947696139455,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 55 (new index 56); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.0035496,
+    null,
+    -0.0035495981574058533
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.027224489795918367,
+    0.02722448855638504
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell55-NM2",
+  "semantics": "SquaredDFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.522,
+    "t'": 0.48,
+    "a": 0.8,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t'",
+  "t2": null,
+  "points": [
+   0.0,
+   0.68,
+   1.0
+  ],
+  "margin_mp": 5.481092391589486e-05,
+  "margin_qbafpy": 5.4810923915959986e-05,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 55 (new index 56); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.0023357355371900826,
+    -0.0023357346653938293
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.00030339083878643664,
+    null,
+    0.0003033876419067383
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell55-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.522,
+    "t'": 0.48,
+    "a": 0.8,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.68,
+   1.0
+  ],
+  "margin_mp": 0.0006962056935298426,
+  "margin_qbafpy": 0.0006962056935299055,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 55 (new index 56); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.0038529908387864367,
+    null,
+    -0.0038529857993125916
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.02956022533310845,
+    0.02956022322177887
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell55-strongPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.522,
+    "t'": 0.48,
+    "a": 0.8,
+    "b": 0.5,
+    "c": 1,
+    "d": 0.5,
+    "e": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "e",
+     "t'"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.68,
+   1.0
+  ],
+  "margin_mp": 0.00033327886426154986,
+  "margin_qbafpy": 0.00033327886426159914,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 55 (new index 56); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell57-NM",
+  "semantics": "EulerBased",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.4308,
+    "a": 0.5,
+    "b": 0.015,
+    "c": 0.015,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "d",
+     "t"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 0.00016122056069248547,
+  "margin_qbafpy": 0.00016122056069245438,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 9 (plot only)",
+  "notes": "original notebook cell 57 (new index 58); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.0004382429994055581,
+    null,
+    -0.00043824315071105957
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.0009319344394978943,
+    0.0009319335222244263
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell57-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.4308,
+    "a": 0.5,
+    "b": 0.015,
+    "c": 0.015,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "d",
+     "t"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 0.00016122056069248547,
+  "margin_qbafpy": 0.00016122056069245438,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 9 (plot only)",
+  "notes": "original notebook cell 57 (new index 58); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.0004382429994055581,
+    null,
+    -0.00043824315071105957
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.0009319344394978943,
+    0.0009319335222244263
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell57-strongPNM",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.4308,
+    "a": 0.5,
+    "b": 0.015,
+    "c": 0.015,
+    "d": 0.5,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "d",
+     "t"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 5.700592663291783e-05,
+  "margin_qbafpy": 5.700592663293591e-05,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 9 (plot only)",
+  "notes": "original notebook cell 57 (new index 58); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell59-NM",
+  "semantics": "EulerBasedTop",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.419,
+    "a": 0.5,
+    "b": 0.55,
+    "c": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_mp": 0.001040287709618936,
+  "margin_qbafpy": 0.0010402877096189478,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 10 (plot only)",
+  "notes": "original notebook cell 59 (new index 60); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.48,
+   "ctrb_neg": [
+    -0.002294698637812932,
+    -0.002294698637812932,
+    -0.002294696867465973
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.020809463271111994,
+    0.020809464156627655
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell59-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.419,
+    "a": 0.5,
+    "b": 0.55,
+    "c": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_mp": 0.001040287709618936,
+  "margin_qbafpy": 0.0010402877096189478,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 10 (plot only)",
+  "notes": "original notebook cell 59 (new index 60); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.48,
+   "ctrb_neg": [
+    -0.002294698637812932,
+    -0.002294698637812932,
+    -0.002294696867465973
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.020809463271111994,
+    0.020809464156627655
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell59-strongPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.419,
+    "a": 0.5,
+    "b": 0.55,
+    "c": 0.6,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "b",
+     "a"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.48,
+   1.0
+  ],
+  "margin_mp": 0.00021941892822081798,
+  "margin_qbafpy": 0.00021941892822074927,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "journal Fig 10 (plot only)",
+  "notes": "original notebook cell 59 (new index 60); heading: Existence of Pseudo-Nonmonotonic Effects / Attack-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell62-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.32,
+    "t'": 0.5,
+    "a": 0.8,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.27,
+   1.0
+  ],
+  "margin_mp": 0.03926873914542478,
+  "margin_qbafpy": 0.039268739145424836,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 62 (new index 63); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.297441998810232,
+    -0.2974419929087162
+   ],
+   "s_pos": 0.8,
+   "ctrb_pos": [
+    0.4045211183819155,
+    0.4045211183819155,
+    0.4045211002230644
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell62-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.32,
+    "t'": 0.5,
+    "a": 0.8,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.14,
+   1.0
+  ],
+  "margin_mp": 0.015121951219512195,
+  "margin_qbafpy": 0.015121951219512264,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 62 (new index 63); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell64-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.1,
+    "t'": 0.2,
+    "a": 0.8,
+    "b": 1.0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.8,
+   1.0
+  ],
+  "margin_mp": 0.08,
+  "margin_qbafpy": 0.08000000000000002,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6",
+  "notes": "original notebook cell 64 (new index 65); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.43,
+   "ctrb_neg": [
+    -0.1,
+    -0.1,
+    -0.10000000055879354
+   ],
+   "s_pos": 0.81,
+   "ctrb_pos": [
+    0.7,
+    0.7,
+    0.7000000011175871
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell64-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.1,
+    "t'": 0.2,
+    "a": 0.8,
+    "b": 1.0,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.02,
+  "margin_qbafpy": 0.01999999999999999,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 6",
+  "notes": "original notebook cell 64 (new index 65); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell66-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.06,
+    "t'": 0.3,
+    "a": 0.42,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.42,
+   1.0
+  ],
+  "margin_mp": 0.06499019433054021,
+  "margin_qbafpy": 0.0649901943305401,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 66 (new index 67); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.43,
+   "ctrb_neg": [
+    -0.22652705462494438,
+    -0.22652705462494438,
+    -0.22652705013751984
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.7912199960325332,
+    0.7912199790589511
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell66-strongPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.06,
+    "t'": 0.3,
+    "a": 0.42,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "a",
+     "t'"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.37,
+   1.0
+  ],
+  "margin_mp": 0.026962025316455696,
+  "margin_qbafpy": 0.02696202531645564,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 66 (new index 67); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / Squared DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell68-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.144,
+    "t'": 0.05,
+    "x": 0,
+    "b": 0.66,
+    "a1": 0.035,
+    "a2": 0.035,
+    "a3": 0.035,
+    "a4": 0.035,
+    "a5": 0.035,
+    "a6": 0.035,
+    "a7": 0.035,
+    "a8": 0.035,
+    "a9": 0.035,
+    "a10": 0.035,
+    "a11": 0.035,
+    "a12": 0.035,
+    "a13": 0.035,
+    "a14": 0.035,
+    "a15": 0.035,
+    "a16": 0.035,
+    "a17": 0.035,
+    "a18": 0.035,
+    "a19": 0.035
+   },
+   "att": [
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "a1",
+     "t'"
+    ],
+    [
+     "x",
+     "a2"
+    ],
+    [
+     "a2",
+     "t'"
+    ],
+    [
+     "x",
+     "a3"
+    ],
+    [
+     "a3",
+     "t'"
+    ],
+    [
+     "x",
+     "a4"
+    ],
+    [
+     "a4",
+     "t'"
+    ],
+    [
+     "x",
+     "a5"
+    ],
+    [
+     "a5",
+     "t'"
+    ],
+    [
+     "x",
+     "a6"
+    ],
+    [
+     "a6",
+     "t'"
+    ],
+    [
+     "x",
+     "a7"
+    ],
+    [
+     "a7",
+     "t'"
+    ],
+    [
+     "x",
+     "a8"
+    ],
+    [
+     "a8",
+     "t'"
+    ],
+    [
+     "x",
+     "a9"
+    ],
+    [
+     "a9",
+     "t'"
+    ],
+    [
+     "x",
+     "a10"
+    ],
+    [
+     "a10",
+     "t'"
+    ],
+    [
+     "x",
+     "a11"
+    ],
+    [
+     "a11",
+     "t'"
+    ],
+    [
+     "x",
+     "a12"
+    ],
+    [
+     "a12",
+     "t'"
+    ],
+    [
+     "x",
+     "a13"
+    ],
+    [
+     "a13",
+     "t'"
+    ],
+    [
+     "x",
+     "a14"
+    ],
+    [
+     "a14",
+     "t'"
+    ],
+    [
+     "x",
+     "a15"
+    ],
+    [
+     "a15",
+     "t'"
+    ],
+    [
+     "x",
+     "a16"
+    ],
+    [
+     "a16",
+     "t'"
+    ],
+    [
+     "x",
+     "a17"
+    ],
+    [
+     "a17",
+     "t'"
+    ],
+    [
+     "x",
+     "a18"
+    ],
+    [
+     "a18",
+     "t'"
+    ],
+    [
+     "x",
+     "a19"
+    ],
+    [
+     "a19",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.55,
+   1.0
+  ],
+  "margin_mp": 0.008194436051534606,
+  "margin_qbafpy": 0.008194436051534026,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 68 (new index 69); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.08862140481700097,
+    null,
+    -0.08862137794494629
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.021723688310001158,
+    0.021723665297031403
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell68-strongPNM",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.144,
+    "t'": 0.05,
+    "x": 0,
+    "b": 0.66,
+    "a1": 0.035,
+    "a2": 0.035,
+    "a3": 0.035,
+    "a4": 0.035,
+    "a5": 0.035,
+    "a6": 0.035,
+    "a7": 0.035,
+    "a8": 0.035,
+    "a9": 0.035,
+    "a10": 0.035,
+    "a11": 0.035,
+    "a12": 0.035,
+    "a13": 0.035,
+    "a14": 0.035,
+    "a15": 0.035,
+    "a16": 0.035,
+    "a17": 0.035,
+    "a18": 0.035,
+    "a19": 0.035
+   },
+   "att": [
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "a1",
+     "t'"
+    ],
+    [
+     "x",
+     "a2"
+    ],
+    [
+     "a2",
+     "t'"
+    ],
+    [
+     "x",
+     "a3"
+    ],
+    [
+     "a3",
+     "t'"
+    ],
+    [
+     "x",
+     "a4"
+    ],
+    [
+     "a4",
+     "t'"
+    ],
+    [
+     "x",
+     "a5"
+    ],
+    [
+     "a5",
+     "t'"
+    ],
+    [
+     "x",
+     "a6"
+    ],
+    [
+     "a6",
+     "t'"
+    ],
+    [
+     "x",
+     "a7"
+    ],
+    [
+     "a7",
+     "t'"
+    ],
+    [
+     "x",
+     "a8"
+    ],
+    [
+     "a8",
+     "t'"
+    ],
+    [
+     "x",
+     "a9"
+    ],
+    [
+     "a9",
+     "t'"
+    ],
+    [
+     "x",
+     "a10"
+    ],
+    [
+     "a10",
+     "t'"
+    ],
+    [
+     "x",
+     "a11"
+    ],
+    [
+     "a11",
+     "t'"
+    ],
+    [
+     "x",
+     "a12"
+    ],
+    [
+     "a12",
+     "t'"
+    ],
+    [
+     "x",
+     "a13"
+    ],
+    [
+     "a13",
+     "t'"
+    ],
+    [
+     "x",
+     "a14"
+    ],
+    [
+     "a14",
+     "t'"
+    ],
+    [
+     "x",
+     "a15"
+    ],
+    [
+     "a15",
+     "t'"
+    ],
+    [
+     "x",
+     "a16"
+    ],
+    [
+     "a16",
+     "t'"
+    ],
+    [
+     "x",
+     "a17"
+    ],
+    [
+     "a17",
+     "t'"
+    ],
+    [
+     "x",
+     "a18"
+    ],
+    [
+     "a18",
+     "t'"
+    ],
+    [
+     "x",
+     "a19"
+    ],
+    [
+     "a19",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.23,
+   1.0
+  ],
+  "margin_mp": 0.0023173994836004257,
+  "margin_qbafpy": 0.0023173994836003242,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 68 (new index 69); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell70-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.43,
+    "t'": 0.25,
+    "c": 1,
+    "d": 0.4,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4,
+   1.0
+  ],
+  "margin_mp": 0.035182841598523994,
+  "margin_qbafpy": 0.03518284159852414,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 70 (new index 71); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.55,
+   "ctrb_neg": [
+    -0.06008555503054838,
+    -0.06008555503054838,
+    -0.06008555740118027
+   ],
+   "s_pos": 0.39,
+   "ctrb_pos": [
+    0.12513598436296736,
+    0.12513598436296736,
+    0.12513598054647446
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell70-strongPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.43,
+    "t'": 0.25,
+    "c": 1,
+    "d": 0.4,
+    "x": 0.0
+   },
+   "att": [
+    [
+     "c",
+     "t"
+    ]
+   ],
+   "sup": [
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.31,
+   1.0
+  ],
+  "margin_mp": 0.01182157049220906,
+  "margin_qbafpy": 0.01182157049220911,
+  "topology": {
+   "attack_only": false,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 70 (new index 71); heading: Existence of Pseudo-Nonmonotonic Effects / Consistent-Polarity Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell73-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.39,
+   1.0
+  ],
+  "margin_mp": 0.003728561205754588,
+  "margin_qbafpy": 0.003728561205754599,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11",
+  "notes": "original notebook cell 73 (new index 74); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.87,
+   "ctrb_neg": [
+    -0.04183882872902549,
+    -0.04183882872902549,
+    -0.04183882474899292
+   ],
+   "s_pos": 0.2,
+   "ctrb_pos": [
+    0.014845060137689936,
+    0.014845060137689936,
+    0.014845043420791626
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell73-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.22,
+   1.0
+  ],
+  "margin_mp": 0.0010376321457187057,
+  "margin_qbafpy": 0.0010376321457186144,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11",
+  "notes": "original notebook cell 73 (new index 74); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell75-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.5,
+    "t'": 0.1,
+    "a": 0.25,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "x",
+     "a"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.63,
+   1.0
+  ],
+  "margin_mp": 0.0925925,
+  "margin_qbafpy": 0.09259250000000008,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 5",
+  "notes": "original notebook cell 75 (new index 76); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.85,
+    -0.8499999865889549
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.5,
+    null,
+    0.4999999850988388
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell79-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.42,
+    "t'": 0.524,
+    "a": 0.6,
+    "b": 0.25,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_mp": 0.007818100243460037,
+  "margin_qbafpy": 0.007818100243459969,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 12",
+  "notes": "original notebook cell 79 (new index 81); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.137855,
+    -0.13785499334335327
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.024201183431952662,
+    null,
+    0.02420119196176529
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell79-strongPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.42,
+    "t'": 0.524,
+    "a": 0.6,
+    "b": 0.25,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.31,
+   1.0
+  ],
+  "margin_mp": 0.002923076923076923,
+  "margin_qbafpy": 0.002923076923076806,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 12",
+  "notes": "original notebook cell 79 (new index 81); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell81-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.054,
+    "t'": 0.052,
+    "b": 0.68,
+    "x": 0,
+    "a1": 0.04,
+    "a2": 0.04,
+    "a3": 0.04,
+    "a4": 0.04,
+    "a5": 0.04,
+    "a6": 0.04,
+    "a7": 0.04,
+    "a8": 0.04,
+    "a9": 0.04,
+    "a10": 0.04,
+    "a11": 0.04,
+    "a12": 0.04,
+    "a13": 0.04,
+    "a14": 0.04,
+    "a15": 0.04,
+    "a16": 0.04,
+    "a17": 0.04,
+    "a18": 0.04,
+    "a19": 0.04
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "a1",
+     "t'"
+    ],
+    [
+     "x",
+     "a2"
+    ],
+    [
+     "a2",
+     "t'"
+    ],
+    [
+     "x",
+     "a3"
+    ],
+    [
+     "a3",
+     "t'"
+    ],
+    [
+     "x",
+     "a4"
+    ],
+    [
+     "a4",
+     "t'"
+    ],
+    [
+     "x",
+     "a5"
+    ],
+    [
+     "a5",
+     "t'"
+    ],
+    [
+     "x",
+     "a6"
+    ],
+    [
+     "a6",
+     "t'"
+    ],
+    [
+     "x",
+     "a7"
+    ],
+    [
+     "a7",
+     "t'"
+    ],
+    [
+     "x",
+     "a8"
+    ],
+    [
+     "a8",
+     "t'"
+    ],
+    [
+     "x",
+     "a9"
+    ],
+    [
+     "a9",
+     "t'"
+    ],
+    [
+     "x",
+     "a10"
+    ],
+    [
+     "a10",
+     "t'"
+    ],
+    [
+     "x",
+     "a11"
+    ],
+    [
+     "a11",
+     "t'"
+    ],
+    [
+     "x",
+     "a12"
+    ],
+    [
+     "a12",
+     "t'"
+    ],
+    [
+     "x",
+     "a13"
+    ],
+    [
+     "a13",
+     "t'"
+    ],
+    [
+     "x",
+     "a14"
+    ],
+    [
+     "a14",
+     "t'"
+    ],
+    [
+     "x",
+     "a15"
+    ],
+    [
+     "a15",
+     "t'"
+    ],
+    [
+     "x",
+     "a16"
+    ],
+    [
+     "a16",
+     "t'"
+    ],
+    [
+     "x",
+     "a17"
+    ],
+    [
+     "a17",
+     "t'"
+    ],
+    [
+     "x",
+     "a18"
+    ],
+    [
+     "a18",
+     "t'"
+    ],
+    [
+     "x",
+     "a19"
+    ],
+    [
+     "a19",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.59,
+   1.0
+  ],
+  "margin_mp": 0.014683258210180494,
+  "margin_qbafpy": 0.014683258210180794,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 13 (plot only)",
+  "notes": "original notebook cell 81 (new index 84); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.10996054913167544,
+    null,
+    -0.10996054112911224
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.03502840126969935,
+    0.03502841293811798
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell81-strongPNM",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.054,
+    "t'": 0.052,
+    "b": 0.68,
+    "x": 0,
+    "a1": 0.04,
+    "a2": 0.04,
+    "a3": 0.04,
+    "a4": 0.04,
+    "a5": 0.04,
+    "a6": 0.04,
+    "a7": 0.04,
+    "a8": 0.04,
+    "a9": 0.04,
+    "a10": 0.04,
+    "a11": 0.04,
+    "a12": 0.04,
+    "a13": 0.04,
+    "a14": 0.04,
+    "a15": 0.04,
+    "a16": 0.04,
+    "a17": 0.04,
+    "a18": 0.04,
+    "a19": 0.04
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "a1"
+    ],
+    [
+     "a1",
+     "t'"
+    ],
+    [
+     "x",
+     "a2"
+    ],
+    [
+     "a2",
+     "t'"
+    ],
+    [
+     "x",
+     "a3"
+    ],
+    [
+     "a3",
+     "t'"
+    ],
+    [
+     "x",
+     "a4"
+    ],
+    [
+     "a4",
+     "t'"
+    ],
+    [
+     "x",
+     "a5"
+    ],
+    [
+     "a5",
+     "t'"
+    ],
+    [
+     "x",
+     "a6"
+    ],
+    [
+     "a6",
+     "t'"
+    ],
+    [
+     "x",
+     "a7"
+    ],
+    [
+     "a7",
+     "t'"
+    ],
+    [
+     "x",
+     "a8"
+    ],
+    [
+     "a8",
+     "t'"
+    ],
+    [
+     "x",
+     "a9"
+    ],
+    [
+     "a9",
+     "t'"
+    ],
+    [
+     "x",
+     "a10"
+    ],
+    [
+     "a10",
+     "t'"
+    ],
+    [
+     "x",
+     "a11"
+    ],
+    [
+     "a11",
+     "t'"
+    ],
+    [
+     "x",
+     "a12"
+    ],
+    [
+     "a12",
+     "t'"
+    ],
+    [
+     "x",
+     "a13"
+    ],
+    [
+     "a13",
+     "t'"
+    ],
+    [
+     "x",
+     "a14"
+    ],
+    [
+     "a14",
+     "t'"
+    ],
+    [
+     "x",
+     "a15"
+    ],
+    [
+     "a15",
+     "t'"
+    ],
+    [
+     "x",
+     "a16"
+    ],
+    [
+     "a16",
+     "t'"
+    ],
+    [
+     "x",
+     "a17"
+    ],
+    [
+     "a17",
+     "t'"
+    ],
+    [
+     "x",
+     "a18"
+    ],
+    [
+     "a18",
+     "t'"
+    ],
+    [
+     "x",
+     "a19"
+    ],
+    [
+     "a19",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.21,
+   1.0
+  ],
+  "margin_mp": 0.0035400464655213526,
+  "margin_qbafpy": 0.003540046465521418,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 13 (plot only)",
+  "notes": "original notebook cell 81 (new index 84); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell83-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.44,
+    "t'": 0.53,
+    "b": 0.75,
+    "a": 0.25,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.75,
+   1.0
+  ],
+  "margin_mp": 0.02400622622133718,
+  "margin_qbafpy": 0.02400622622133719,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 14",
+  "notes": "original notebook cell 83 (new index 86); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.74,
+   "ctrb_neg": [
+    -0.03743580856873353,
+    -0.03743580856873353,
+    -0.037435807287693024
+   ],
+   "s_pos": 0.76,
+   "ctrb_pos": [
+    0.16372598462201898,
+    0.16372598462201898,
+    0.16372599452733994
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell83-strongPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.44,
+    "t'": 0.53,
+    "b": 0.75,
+    "a": 0.25,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "a"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.67,
+   1.0
+  ],
+  "margin_mp": 0.010396163685275,
+  "margin_qbafpy": 0.010396163685274962,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 14",
+  "notes": "original notebook cell 83 (new index 86); heading: Existence of Pseudo-Nonmonotonic Effects / Support-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell86-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.39,
+   1.0
+  ],
+  "margin_mp": 0.003728561205754588,
+  "margin_qbafpy": 0.003728561205754599,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11",
+  "notes": "original notebook cell 86 (new index 89); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Support-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.87,
+   "ctrb_neg": [
+    -0.04183882872902549,
+    -0.04183882872902549,
+    -0.04183882474899292
+   ],
+   "s_pos": 0.2,
+   "ctrb_pos": [
+    0.014845060137689936,
+    0.014845060137689936,
+    0.014845043420791626
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell86-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.22,
+   1.0
+  ],
+  "margin_mp": 0.0010376321457187057,
+  "margin_qbafpy": 0.0010376321457186144,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11",
+  "notes": "original notebook cell 86 (new index 89); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Support-Only Graphs / QE Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell90-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.42,
+    "t'": 0.524,
+    "a": 0.6,
+    "b": 0.25,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.49,
+   1.0
+  ],
+  "margin_mp": 0.007818100243460037,
+  "margin_qbafpy": 0.007818100243459969,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 12",
+  "notes": "original notebook cell 90 (new index 94); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Support-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.137855,
+    -0.13785499334335327
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.024201183431952662,
+    null,
+    0.02420119196176529
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell90-strongPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.42,
+    "t'": 0.524,
+    "a": 0.6,
+    "b": 0.25,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.31,
+   1.0
+  ],
+  "margin_mp": 0.002923076923076923,
+  "margin_qbafpy": 0.002923076923076806,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 12",
+  "notes": "original notebook cell 90 (new index 94); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Support-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell92-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.3,
+    "t'": 0.2,
+    "a": 0.25,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.56,
+   1.0
+  ],
+  "margin_mp": 0.0015130912163126287,
+  "margin_qbafpy": 0.0015130912163124899,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 92 (new index 97); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Support-Only Graphs / Euler-based Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.007262140911281347,
+    null,
+    -0.007262147963047028
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.005461431638208218,
+    0.005461439490318298
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell94-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.44,
+    "t'": 0.53,
+    "c": 0.75,
+    "d": 0.25,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.75,
+   1.0
+  ],
+  "margin_mp": 0.02400622622133718,
+  "margin_qbafpy": 0.02400622622133719,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 14",
+  "notes": "original notebook cell 94 (new index 99); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Support-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.74,
+   "ctrb_neg": [
+    -0.03743580856873353,
+    -0.03743580856873353,
+    -0.037435807287693024
+   ],
+   "s_pos": 0.76,
+   "ctrb_pos": [
+    0.16372598462201898,
+    0.16372598462201898,
+    0.16372599452733994
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell94-strongPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.44,
+    "t'": 0.53,
+    "c": 0.75,
+    "d": 0.25,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "c",
+     "t"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.67,
+   1.0
+  ],
+  "margin_mp": 0.010396163685275,
+  "margin_qbafpy": 0.010396163685274962,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 14",
+  "notes": "original notebook cell 94 (new index 99); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Support-Only Graphs / Euler-based Top Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell97-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.39,
+   1.0
+  ],
+  "margin_mp": 0.003728561205754588,
+  "margin_qbafpy": 0.003728561205754599,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11",
+  "notes": "original notebook cell 97 (new index 104); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / QE Semantics; cell valid for its claim: False",
+  "ctrb_check": {
+   "s_neg": 0.87,
+   "ctrb_neg": [
+    -0.04183882872902549,
+    -0.04183882872902549,
+    -0.04183882474899292
+   ],
+   "s_pos": 0.2,
+   "ctrb_pos": [
+    0.014845060137689936,
+    0.014845060137689936,
+    0.014845043420791626
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell97-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.19,
+    "t'": 0.727,
+    "a": 0.805,
+    "b": 0.09,
+    "c": 0.602,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ],
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "c",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.22,
+   1.0
+  ],
+  "margin_mp": 0.0010376321457187057,
+  "margin_qbafpy": 0.0010376321457186144,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "journal Fig 11",
+  "notes": "original notebook cell 97 (new index 104); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / QE Semantics; cell valid for its claim: False",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell99-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.11,
+    "t'": 0.1,
+    "a": 0.25,
+    "b": 0,
+    "x": 0
+   },
+   "att": [],
+   "sup": [
+    [
+     "a",
+     "t'"
+    ],
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "b"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "t'",
+     "t"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_mp": 0.1153548,
+  "margin_qbafpy": 0.11535479999999998,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": false,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 99 (new index 107); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.675,
+    null,
+    -0.6749999895691872
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.5265,
+    0.5264999940991402
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell102-NM",
+  "semantics": "DFQuAD",
+  "effect": "NM",
+  "graph": {
+   "tau": {
+    "t": 0.7,
+    "t'": 0.2,
+    "a": 0.6,
+    "b": 0.3,
+    "c": 0.8,
+    "x": 0
+   },
+   "att": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "c",
+     "b"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": null,
+  "points": [
+   0.0,
+   0.37,
+   1.0
+  ],
+  "margin_mp": 0.078736,
+  "margin_qbafpy": 0.07873599999999997,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 102 (new index 112); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.7,
+    null,
+    -0.699999988079071
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.42,
+    0.41999998688697815
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell102-weakPNM",
+  "semantics": "DFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.7,
+    "t'": 0.2,
+    "a": 0.6,
+    "b": 0.3,
+    "c": 0.8,
+    "x": 0
+   },
+   "att": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "c",
+     "b"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.37,
+   1.0
+  ],
+  "margin_mp": 0.078736,
+  "margin_qbafpy": 0.07873599999999997,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 102 (new index 112); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.7,
+    null,
+    -0.699999988079071
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.42,
+    0.41999998688697815
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell102-strongPNM",
+  "semantics": "DFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.7,
+    "t'": 0.2,
+    "a": 0.6,
+    "b": 0.3,
+    "c": 0.8,
+    "x": 0
+   },
+   "att": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "c",
+     "b"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.37,
+   1.0
+  ],
+  "margin_mp": 0.018736,
+  "margin_qbafpy": 0.018735999999999975,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 102 (new index 112); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell103-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.8923,
+    "t'": 0.1857,
+    "a": 0.952,
+    "b": 0.9202,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.38,
+   1.0
+  ],
+  "margin_mp": 0.01894474382606273,
+  "margin_qbafpy": 0.018944743826062746,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 103 (new index 114); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.16461822971124698,
+    -0.1646182294934988
+   ],
+   "s_pos": 0.76,
+   "ctrb_pos": [
+    0.03868523679221189,
+    0.03868523679221189,
+    0.03868523333221674
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell103-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.8923,
+    "t'": 0.1857,
+    "a": 0.952,
+    "b": 0.9202,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.13,
+   1.0
+  ],
+  "margin_mp": 0.0036197369516015473,
+  "margin_qbafpy": 0.003619736951601546,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 103 (new index 114); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell104-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.937,
+    "t'": 0.585,
+    "b": 0.476,
+    "x": 0
+   },
+   "att": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.79,
+   1.0
+  ],
+  "margin_mp": 0.002482575805200376,
+  "margin_qbafpy": 0.0024825758052003932,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 104 (new index 116); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.5929084144130469,
+    -0.5929084047675133
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.018726918526748362,
+    null,
+    0.01872691884636879
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell104-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.937,
+    "t'": 0.585,
+    "b": 0.476,
+    "x": 0
+   },
+   "att": [
+    [
+     "b",
+     "t"
+    ],
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.79,
+   1.0
+  ],
+  "margin_mp": 0.00019648291328902947,
+  "margin_qbafpy": 0.0001964829132889978,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 104 (new index 116); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / SD-DFQuAD Semantics; cell valid for its claim: False",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-cell106-weakPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.8923,
+    "t'": 0.1857,
+    "a": 0.952,
+    "b": 0.9202,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.38,
+   1.0
+  ],
+  "margin_mp": 0.01894474382606273,
+  "margin_qbafpy": 0.018944743826062746,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 106 (new index 118); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / Attack-only Multi-Tree, QE Semantics; cell valid for its claim: True",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.16461822971124698,
+    -0.1646182294934988
+   ],
+   "s_pos": 0.76,
+   "ctrb_pos": [
+    0.03868523679221189,
+    0.03868523679221189,
+    0.03868523333221674
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-cell106-strongPNM",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.8923,
+    "t'": 0.1857,
+    "a": 0.952,
+    "b": 0.9202,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.13,
+   1.0
+  ],
+  "margin_mp": 0.0036197369516015473,
+  "margin_qbafpy": 0.003619736951601546,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": null,
+  "notes": "original notebook cell 106 (new index 118); heading: Existence of Pseudo-Nonmonotonic Effects / Multitree-Like Attack-Only Graphs / Attack-only Multi-Tree, QE Semantics; cell valid for its claim: True",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-newcell110-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 1.0,
+    "t'": 0.6,
+    "a": 0.25,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.36,
+   1.0
+  ],
+  "margin_mp": 0.016718266253869962,
+  "margin_qbafpy": 0.016718266253869962,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, attack-only multitree, weak PNM",
+  "notes": "added by Claude in the empty original cell 101 (new index 110)",
+  "ctrb_check": {
+   "s_neg": 1.0,
+   "ctrb_neg": [
+    -0.0375,
+    null,
+    -0.03750000149011612
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.12,
+    0.11999999731779099
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-newcell120-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.3,
+    "t'": 0.75,
+    "a": 0.35,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_mp": 0.004501748190704258,
+  "margin_qbafpy": 0.004501748190704258,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, attack-only multitree, weak PNM",
+  "notes": "added by Claude in the empty original cell 107 (new index 120)",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.02395024227429328,
+    -0.0239502415060997
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.013221753337273365,
+    null,
+    0.013221748173236847
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-newcell124-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.4,
+    "t'": 0.15,
+    "a": 0.35,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.35,
+   1.0
+  ],
+  "margin_mp": 0.03405278026018943,
+  "margin_qbafpy": 0.03405278026018932,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, attack-only multitree, weak PNM",
+  "notes": "added by Claude in the empty original cell 109 (new index 124)",
+  "ctrb_check": {
+   "s_neg": 0.36,
+   "ctrb_neg": [
+    -0.0594538524802746,
+    -0.0594538524802746,
+    -0.05945384502410889
+   ],
+   "s_pos": 0.0,
+   "ctrb_pos": [
+    null,
+    0.1108695652173913,
+    0.11086955666542053
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-side-SD-DFQuAD-attackMT-weakPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.57,
+    "t'": 0.7,
+    "a": 0.07,
+    "b": 0.91,
+    "c": 0.47,
+    "d": 0.74,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.63,
+   1.0
+  ],
+  "margin_mp": 0.0008880585134075844,
+  "margin_qbafpy": 0.0008880585134076191,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, attack-only multitree",
+  "notes": "quick template search (T1); T3 to refine",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.018792573205579442,
+    -0.018792569637298584
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.004337349025551025,
+    null,
+    0.004337351769208908
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-side-SD-DFQuAD-attackMT-strongPNM",
+  "semantics": "SquaredDFQuAD",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.57,
+    "t'": 0.7,
+    "a": 0.07,
+    "b": 0.91,
+    "c": 0.47,
+    "d": 0.74,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.44,
+   1.0
+  ],
+  "margin_mp": 0.0002848754758291245,
+  "margin_qbafpy": 0.0002848754758291161,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, attack-only multitree",
+  "notes": "quick template search (T1); T3 to refine",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-side-EBT-attackMT-weakPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.49,
+    "t'": 0.56,
+    "a": 0.14,
+    "b": 0.89,
+    "c": 0.63,
+    "d": 0.39,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.89,
+   1.0
+  ],
+  "margin_mp": 0.0020227979659547188,
+  "margin_qbafpy": 0.0020227979659547257,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, attack-only multitree",
+  "notes": "quick template search (T1); T3 to refine",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.0025664012485562895,
+    -0.002566404640674591
+   ],
+   "s_pos": 0.9,
+   "ctrb_pos": [
+    0.10181541808151644,
+    0.10181541808151644,
+    0.10181540995836258
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-side-EBT-attackMT-strongPNM",
+  "semantics": "EulerBasedTop",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.49,
+    "t'": 0.56,
+    "a": 0.14,
+    "b": 0.89,
+    "c": 0.63,
+    "d": 0.39,
+    "x": 0.5
+   },
+   "att": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.73,
+   1.0
+  ],
+  "margin_mp": 0.0008516658014423901,
+  "margin_qbafpy": 0.0008516658014422473,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, attack-only multitree",
+  "notes": "quick template search (T1); T3 to refine",
+  "ctrb_check": null
+ },
+ {
+  "id": "T1-side-EB-supportMT-weakPNM",
+  "semantics": "EulerBased",
+  "effect": "weakPNM",
+  "graph": {
+   "tau": {
+    "t": 0.25,
+    "t'": 0.1,
+    "a": 0.56,
+    "b": 0.99,
+    "c": 0.11,
+    "d": 0.75,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.41,
+   1.0
+  ],
+  "margin_mp": 0.001411499675659579,
+  "margin_qbafpy": 0.0014114996756597886,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, support-only multitree",
+  "notes": "quick template search (T1); T3 to refine",
+  "ctrb_check": {
+   "s_neg": 0.0,
+   "ctrb_neg": [
+    null,
+    -0.0062943040348641685,
+    -0.006294310092926025
+   ],
+   "s_pos": 1.0,
+   "ctrb_pos": [
+    0.01498644360539586,
+    null,
+    0.014986440539360046
+   ],
+   "ok": true
+  }
+ },
+ {
+  "id": "T1-side-EB-supportMT-strongPNM",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "t": 0.25,
+    "t'": 0.1,
+    "a": 0.56,
+    "b": 0.99,
+    "c": 0.11,
+    "d": 0.75,
+    "x": 0.5
+   },
+   "att": [],
+   "sup": [
+    [
+     "x",
+     "c"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "x",
+     "d"
+    ],
+    [
+     "d",
+     "t'"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t'"
+    ]
+   ]
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.41,
+   1.0
+  ],
+  "margin_mp": 0.0005351179417414242,
+  "margin_qbafpy": 0.0005351179417415475,
+  "topology": {
+   "attack_only": false,
+   "support_only": true,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, support-only multitree",
+  "notes": "quick template search (T1); T3 to refine",
+  "ctrb_check": null
+ }
+]
