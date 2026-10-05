@@ -24,6 +24,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | R2 | clean version after KC's decisions on T6 (in place, R outgoing, TO CHECKs merged, small fixes) | done 2026-10-05 (47 blocks, 38-page preview; `proposals/CHANGELOG.md`, R2; see session log) |
 | Sync | R2 preview uploaded to Overleaf by KC; KC's Overleaf edits mirrored (P51) | done 2026-10-05 (48 blocks; preview = Overleaf download; `proposals/CHANGELOG.md`, Overleaf sync) |
 | Copy | nme-supp copied into the co-authors' repo as `claude/supp/`; notebooks self-contained | done 2026-10-05 (from `17861fa`; all notebooks re-executed in a standalone clone; see session log) |
+| L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | planned 2026-10-05 (overnight run by KC) |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -60,7 +61,9 @@ written when it closes, so the next run completes it. Claude Code deletes transc
   `overleaf-snapshot/`, `costs/` (cost log).
 - `nme-nb` (remote `Agents-and-Reasoning/qbaf-nonmonotonic-effects`, **co-authors' repo: never push `main`, never rename the remote**): `non_monotonic_effects.ipynb`. New: `claude/` with `nmelib.py` and one executed
   notebook per task.
-- `Lean-QBAFs`: later.
+- `Lean-QBAFs` (remote `Agents-and-Reasoning/Lean-QBAFs`, **co-authors' repo, Tim's code**): Lean formalisation of
+  the paper, planned in `plan/lean_formalisation.html` (same content in `.md`), first task `L0_tooling.md`. Nothing is
+  pushed there until Tim has agreed on the design and a push convention.
 - Both repos have a branch `claude/research` (pushed to origin as a backup). Commit there and
   push that branch at the end of each session. **Never push or merge into `main`.**
 

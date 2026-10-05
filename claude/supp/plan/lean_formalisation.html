@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean formalisation plan</title>
+<style>
+:root {
+  --bg: #fbfaf8; --fg: #1d1d1f; --muted: #5f6368; --rule: #e3e1dc;
+  --head: #f1efea; --code-bg: #efede8; --accent: #b85c00; --link: #1a5fb4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #18181a; --fg: #e8e6e3; --muted: #a3a3a8; --rule: #34343a;
+    --head: #222226; --code-bg: #2a2a2f; --accent: #f0a050; --link: #8ab4f8;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #18181a; --fg: #e8e6e3; --muted: #a3a3a8; --rule: #34343a;
+  --head: #222226; --code-bg: #2a2a2f; --accent: #f0a050; --link: #8ab4f8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 1.3rem; margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.byline { color: var(--muted); font-size: .92rem; margin: 0 0 18px; }
+.lead { font-size: 1.08rem; }
+.note { color: var(--muted); font-size: .9rem; border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+a { color: var(--link); }
+code { font: .86em/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+th { background: var(--head); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+ul { padding-left: 1.3em; }
+li { margin: 4px 0; }
+nav { font-size: .92rem; margin: 18px 0 0; }
+nav a { margin-right: 14px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Lean formalisation of the NME paper</h1>
+<p class="byline">2026-10-05 · written by Claude (Anthropic) for KC, to discuss with Tim · paper version: R2 as uploaded to Overleaf on 2026-10-05</p>
+
+<p class="lead">Formalising the paper on top of Lean-QBAFs is feasible. The whole paper would take about 7–12k lines of Lean, 16–34 agent sessions and $460–1,370 at API list prices. We propose starting with a pilot of results that need no real analysis (about $190–470, 1–2 weeks), once Tim has settled the design questions below.</p>
+
+<nav>
+<a href="#gaps">What is missing</a>
+<a href="#decisions">Decisions for Tim</a>
+<a href="#scope">Pilot scope</a>
+<a href="#plan">Pilot plan and cost</a>
+<a href="#after">After the pilot</a>
+<a href="#considerations">Considerations</a>
+</nav>
+
+<h2 id="gaps">What Lean-QBAFs has and what the paper needs</h2>
+<p>Tim's initial commit (b26e32f, about 1,000 lines, no <code>sorry</code>) gives a good base: the five semantics' aggregation and influence functions, their monotonicity lemmas (most of Lemma <code>lem:five-semantics</code>), and Float tests against QBAF-py. Four basic pieces are missing.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Topic</th><th>Lean-QBAFs today</th><th>The paper needs</th></tr></thead>
+<tbody>
+<tr><td>Evaluation</td><td>The first round of the iterative update only: a final strength uses the <em>initial</em> strengths of the direct parents. This equals the real semantics only when all parents are unattacked and unsupported, as in Tim's test cases</td><td>The fixed point of the iteration, which uses the parents' <em>final</em> strengths. On acyclic QBAGs it is reached after at most n rounds and equals one pass in topological order</td></tr>
+<tr><td>Initial strength</td><td>Stored inside the node, as a rational (ℚ)</td><td>A real-valued τ separate from the graph, so that τ(x) = s can vary over [0, 1]</td></tr>
+<tr><td>Aggregation</td><td>Over ℚ, of initial strengths</td><td>Over ℝ, of final strengths (EB and EBT strengths are irrational)</td></tr>
+<tr><td>Graph notions</td><td>Attackers, supporters, edge removal, strength update</td><td>Paths, polarity, acyclic, multitree-like, consistent polarity, attack-only, support-only</td></tr>
+<tr><td>Effects</td><td>None</td><td>Contributions (derivatives in s), the three effects of Def. <code>def:nonmonotonic-effect</code>, Principle 1</td></tr>
+</tbody></table></div>
+<p>We would add these as a new layer (for example <code>QBAFs/NME/</code>) rather than rewrite Tim's files. A bridge theorem would show that the new semantics agrees with Tim's on depth-1 graphs, so the existing tests keep their meaning.</p>
+
+<h2 id="decisions">Decisions for Tim</h2>
+<p>Lean-QBAFs is Tim's repo, so these are Tim's calls. Each row gives our proposal.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Decision</th><th>Proposal</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Initial strengths</td><td>A new QBAG structure with τ : arguments → ℝ, beside Tim's <code>QBAFNode</code>, which stays unchanged</td><td>Derivatives in s need real s, and changing τ(x) should not change which node x is</td></tr>
+<tr><td>Iterative semantics</td><td>Iterate Tim's update map (computable: exact over ℚ for DFQuAD, QE, SD-DFQuAD; Float for tests). Prove that on acyclic QBAGs it stabilises after n rounds at the unique fixed point, and derive the recursion along a topological order</td><td>Matches the iterative definition in the literature; examples and tests need computation; the paper's proofs use induction along a topological order</td></tr>
+<tr><td>Lean version</td><td>Move from v4.13.0-rc3 (Mathlib of October 2024) to the current stable release first; porting Tim's code takes about one session</td><td>Mathlib's API has changed a lot since; Claude knows the newer one; later phases need newer analysis results; the cache for the old version may no longer be served</td></tr>
+<tr><td>Where the work goes</td><td>A <code>claude/lean</code> branch, merged by PR after Tim's review; Claude never pushes to <code>main</code></td><td>Same rule as in the notebook repo</td></tr>
+<tr><td>Who checks statements</td><td>Tim (and KC, if KC reads Lean) review the definitions and one <code>Statements.lean</code> file</td><td>Lean checks the proofs, but not that the definitions and statements match the paper</td></tr>
+<tr><td>Marking</td><td>Every Lean file written by Claude says so in its header</td><td>Same transparency rule as the orange marking in the paper</td></tr>
+</tbody></table></div>
+
+<h2 id="scope">Pilot scope: results without real analysis</h2>
+<p>Most results can be piloted without real analysis: the examples under DFQuAD, QE and SD-DFQuAD, and the simpler structural results. This covers the two DFQuAD propositions in KC's TO CHECK note fully, and most of the appendix.</p>
+<p>There is one catch. Def. <code>def:nonmonotonic-effect</code> defines nonmonotonic and weak effects by derivatives, but strong effects by final strengths. So the pilot states the paper's definitions and also derivative-free versions:</p>
+<ul>
+<li><strong>Nonmonotonic (turn form):</strong> s ↦ FS of t is neither non-decreasing nor non-increasing on [0, 1], shown by three points as in <code>lem:turn</code>.</li>
+<li><strong>Weak (turn form):</strong> the same for the difference of the FS of t and t'.</li>
+<li><strong>Strong:</strong> already derivative-free, so proved as stated.</li>
+</ul>
+<p><code>prop:df-equivalence</code> says the two versions coincide for the five semantics. The pilot states it as an open statement, with no <code>sorry</code>, and proves it later. If the authors preferred, Def. <code>def:nonmonotonic-effect</code> could make the derivative-free forms primary, and the pilot would then match the paper as written.</p>
+<p>Under DFQuAD, QE and SD-DFQuAD, all final strengths of the examples are rational, so Lean checks them exactly (<code>norm_num</code>, <code>decide</code>). 13 figure QBAGs use these semantics.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Result</th><th>Pilot proves</th><th>Gap to the paper</th></tr></thead>
+<tbody>
+<tr><td><code>prop:nonmon-attackonly</code></td><td>DFQuAD, QE, SD-DFQuAD on the figures' QBAGs, turn form</td><td>Derivative form needs <code>df-equivalence</code>; EB, EBT need bounds on exp (stretch)</td></tr>
+<tr><td><code>prop:pnonmon-supportonly</code></td><td>Weak for DFQuAD, QE, SD-DFQuAD (turn form); strong for QE, SD-DFQuAD as stated</td><td>As above</td></tr>
+<tr><td><code>prop:pnonmon-multitree</code></td><td>Weak (turn form) and strong (as stated) for DFQuAD, QE, SD-DFQuAD, including the attack-only multitree figures</td><td>As above</td></tr>
+<tr><td>Corollary in Section 4.2</td><td>Weak and strong effects in attack-only QBAGs, via the construction of <code>prop:nonmon-psnonmon</code>(i)</td><td>As above</td></tr>
+<tr><td>Figures</td><td>The final strengths printed in each figure; each figure's topology (attack-only, multitree-like, …) by <code>decide</code></td><td>None; this also tests that the definitions match the paper</td></tr>
+<tr><td><code>rem:nm-min-size</code>, depths table</td><td>Upper bounds by example (3 arguments suffice under DFQuAD and SD-DFQuAD, 4 under QE); depth lower bounds for DFQuAD, QE, SD-DFQuAD</td><td>Lower bounds on size need analysis</td></tr>
+<tr><td><code>prop:monotonicity-counterexamples</code></td><td>(b) as stated, effect in turn form</td><td>(a) uses exp: with the EB stretch</td></tr>
+<tr><td><code>lem:turn</code></td><td>First part (three-point characterisation), order only</td><td>Second part (derivatives): stretch</td></tr>
+<tr><td><code>lem:five-semantics</code>, <code>prop:five-monotonicity</code></td><td>As stated, reusing Tim's lemmas</td><td>None</td></tr>
+<tr><td><code>prop:polarity-monotone</code></td><td>As stated</td><td>None</td></tr>
+<tr><td><code>prop:no-nmn-consistent-polarity</code>, <code>lemma:no-nmn-multitree</code></td><td>For the five semantics: the FS of t is monotone in the IS of x</td><td>Derivative form: stretch lemma; any modular semantics: needs <code>prop:principle-based</code></td></tr>
+<tr><td><code>prop:nonmon-psnonmon</code>(i)</td><td>For the five semantics, starting from a turn</td><td>Any modular semantics: next wave</td></tr>
+<tr><td><code>lemma:dfquad-onepolarity</code>, <code>prop:dfquad-onepolarity-multitree</code>, <code>prop:dfquad-support-no-strong</code></td><td>As stated: affine strengths, at most one sign change, no strong effect</td><td>The “no nonmonotonic or weak effect” corollaries: stretch lemma</td></tr>
+<tr><td><code>prop:incoming-R</code></td><td>As stated, effect in turn form</td><td>None</td></tr>
+<tr><td><code>prop:depth2</code> and its counterexample</td><td>As stated</td><td>None</td></tr>
+<tr><td><code>prop:depth-bounds</code></td><td>The depth definition, D &gt; 0 iff not monotone, D ≤ max − min, and (i) for SD-DFQuAD</td><td>(ii) and (iii) later</td></tr>
+</tbody></table></div>
+<p><strong>Stretch goals, if the pilot goes well:</strong></p>
+<ul>
+<li>EB and EBT examples (9 figure QBAGs), with verified rational bounds on exp. Their margins go down to about 3·10⁻⁴.</li>
+<li>One short lemma with light analysis: a monotone function has no one-sided derivatives of both strict signs. It turns the monotone forms above into the paper's exact statements.</li>
+</ul>
+<p><strong>Not in the pilot:</strong> <code>prop:df-equivalence</code> and <code>prop:nonmon-psnonmon</code>(ii); <code>prop:qe-fig4</code>, <code>prop:eb6</code>, <code>prop:mt-shape</code>; the size lower bounds in <code>rem:nm-min-size</code>; <code>prop:depth-bounds</code>(ii)–(iii); <code>rem:kinks</code>; <code>prop:principle-based</code> (no analysis, but heavy graph surgery with fresh arguments).</p>
+
+<h2 id="plan">Pilot plan and cost</h2>
+<p>The pilot takes 7–13 agent sessions, $190–470 and about 1–2 weeks. Costs are at API list prices, the same basis as <code>claude/supp/costs/COSTS.md</code> in the notebook repo, where the project so far totals $388. Each step ends with a check-in, and we can stop after any of them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Content</th><th class="num">Sessions</th><th class="num">Cost (USD)</th></tr></thead>
+<tbody>
+<tr><td>0. Tooling</td><td>Lean and the Mathlib cache on KC's laptop; a Lean MCP server (goal states, lemma search) for the agents; Tim's repo built and tested; the Lean version moved if Tim agrees. Task file: <code>claude/supp/plan/L0_tooling.md</code></td><td class="num">1–2</td><td class="num">10–40</td></tr>
+<tr><td>1. Foundations</td><td>QBAG with real τ, paths and polarity, topology predicates, iterative semantics and its fixed point, Principle 1, contributions, the three effects and their turn forms</td><td class="num">2–4</td><td class="num">60–150</td></tr>
+<tr><td>2. Examples</td><td>The 13 figure QBAGs under DFQuAD, QE and SD-DFQuAD, with Lean files generated from the certified witnesses in <code>claude/supp/findings/*_witnesses.json</code></td><td class="num">1–2</td><td class="num">30–80</td></tr>
+<tr><td>3. Structural results</td><td>The no-analysis rows of the table above</td><td class="num">3–5</td><td class="num">90–200</td></tr>
+<tr><td>Stretch</td><td>EB and EBT examples with bounds on exp; the derivative lemma</td><td class="num">1–3</td><td class="num">30–100</td></tr>
+</tbody></table></div>
+<p>What the pilot delivers:</p>
+<ul>
+<li>One <code>Statements.lean</code> that states every result covered, named by its LaTeX <code>\label</code> (numbers keep shifting), with the proofs in other files.</li>
+<li><code>#print axioms</code> for each theorem, showing no <code>sorry</code> and no <code>native_decide</code>.</li>
+<li>Float regression tests of the iterative semantics against QBAF-py, on the 194 certified witnesses of T3.</li>
+<li>A measured cost per proved line, from which we re-estimate the rest of the paper.</li>
+</ul>
+
+<h2 id="after">After the pilot</h2>
+<p>The rest of the paper adds 9–21 sessions and $270–900. With the pilot, the whole paper comes to 16–34 sessions, $460–1,370 and 2–4 weeks. These figures are ±50% until the pilot has measured real costs.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phase</th><th>Content</th><th class="num">Sessions</th><th class="num">Cost (USD)</th></tr></thead>
+<tbody>
+<tr><td>EB and EBT</td><td>The 9 EB and EBT figure QBAGs and the derivative lemma, if not done as pilot stretch goals</td><td class="num">1–3</td><td class="num">30–100</td></tr>
+<tr><td>Any modular semantics</td><td><code>prop:principle-based</code>, then <code>prop:no-nmn-consistent-polarity</code> and <code>prop:nonmon-psnonmon</code>(i) for any modular semantics, not only the five</td><td class="num">2–4</td><td class="num">60–150</td></tr>
+<tr><td>Regularity</td><td><code>prop:df-equivalence</code> (strengths are piecewise analytic with finitely many kinks), hence <code>prop:nonmon-psnonmon</code>(ii) and the derivative forms of all example results. This is the riskiest phase: real-analysis proofs are where Claude is weakest in Lean</td><td class="num">3–8</td><td class="num">100–400</td></tr>
+<tr><td>Analytic results</td><td><code>prop:qe-fig4</code>, <code>prop:eb6</code>, <code>prop:mt-shape</code>, the size lower bounds in <code>rem:nm-min-size</code>, <code>prop:depth-bounds</code>(ii)–(iii) (part iii is only a sketch in the paper), <code>rem:kinks</code></td><td class="num">3–6</td><td class="num">80–250</td></tr>
+</tbody></table></div>
+<p>At the scale of the heaviest past sessions, the whole paper means roughly 0.7–2 billion tokens processed, mostly cache reads, and 5–10 million output tokens. The search claims (“the largest depths we found”), the intuitions and the plots cannot be formalised.</p>
+
+<h2 id="considerations">Considerations</h2>
+<ul>
+<li><strong>Trust.</strong> Lean checks proofs, not definitions. Humans review the definitions and <code>Statements.lean</code>, about 400–600 lines in all. The example theorems double as tests that the definitions match the paper.</li>
+<li><strong>Contributions.</strong> Mathlib's <code>deriv</code> silently returns 0 wherever a function is not differentiable. Contributions must use one-sided derivatives within [0, 1] (<code>HasDerivWithinAt</code>); the kinks of <code>rem:kinks</code> are where this matters.</li>
+<li><strong>Machine.</strong> KC's laptop (4 cores, 16 GB RAM) is fine with the Mathlib cache and runs about two Lean processes at a time, so at most two agents in parallel. Building Mathlib from source would take many hours. Cloud sessions are possible, but each one has to set up Lean again.</li>
+<li><strong>Moving paper.</strong> We formalise a dated snapshot of the Overleaf source (R2 as of 2026-10-05) and refer to results by <code>\label</code>.</li>
+<li><strong>Findings for the paper.</strong> Formalising usually finds gaps, as T2 and T6 did. Likely spots: what “modular semantics” means exactly in <code>prop:nonmon-psnonmon</code>(i) and <code>prop:principle-based</code>, and the sketched proofs of <code>prop:df-equivalence</code> and <code>prop:depth-bounds</code>(iii). Paper changes follow the usual marking; a Lean-checked result can replace its red TO CHECK.</li>
+<li><strong>Budget.</strong> T3 and T4 both stopped at a spend limit, so each step gets its own cap.</li>
+<li><strong>Licence.</strong> Lean-QBAFs is GPL-3.0, and the new files would be too.</li>
+</ul>
+
+<p class="note">Same content as <code>lean_formalisation.md</code> next to this file, which GitHub renders in the browser (the repo is private, so GitHub shows this HTML file as source; download it or open it from a clone to view it rendered).</p>
+
+</main>
+</body>
+</html>

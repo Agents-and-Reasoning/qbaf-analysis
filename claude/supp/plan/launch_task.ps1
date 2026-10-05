@@ -8,6 +8,7 @@
   .\nme-supp\plan\launch_task.ps1 -Task T4_generalisations.md -Hours 2
   .\nme-supp\plan\launch_task.ps1 -Hours 0 -DryRun                     # just print the prompt
   .\nme-supp\plan\launch_task.ps1 -Task T6_review_prompts.md -Section 'Critic prompt' -Hours 0
+  .\qbaf-nonmonotonic-effects\claude\supp\plan\launch_task.ps1 -Task L0_tooling.md -Hours 0 -Model sonnet
 
 .NOTES
   Keeps Windows from idle-sleeping while it waits and while Claude runs (closing the lid may
@@ -18,6 +19,7 @@ param(
     [double]$Hours = 5,
     [string]$Task = 'T3_missing_results.md',
     [string]$Section = 'Session prompt',
+    [string]$Model = '',   # e.g. 'sonnet'; empty = Claude Code's default model
     [switch]$DryRun
 )
 
@@ -63,7 +65,9 @@ try {
 
     Set-Location $repoRoot
     $prompt = Get-SessionPrompt $planFile $Section
-    claude --permission-mode auto --name $name $prompt
+    $cliArgs = @('--permission-mode', 'auto', '--name', $name)
+    if ($Model) { $cliArgs += @('--model', $Model) }
+    claude @cliArgs $prompt
 }
 finally {
     [void][Win32.Power]::SetThreadExecutionState(0x80000000u)   # back to normal sleep behaviour
