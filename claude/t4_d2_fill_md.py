@@ -1,10 +1,10 @@
 """Fill the witness tables and numbers into nme-supp/findings/T4_D2.md from T4_D2_witnesses.json.  [Claude, T4/D2]"""
 import json
 
-W = json.load(open("../../nme-supp/findings/T4_D2_witnesses.json"))
+W = json.load(open("supp/findings/T4_D2_witnesses.json"))
 N = json.load(open("t4_data/d2/negatives.json"))
 by = {r["id"]: r for r in W}
-md_path = "../../nme-supp/findings/T4_D2.md"
+md_path = "supp/findings/T4_D2.md"
 md = open(md_path, encoding="utf-8").read()
 
 

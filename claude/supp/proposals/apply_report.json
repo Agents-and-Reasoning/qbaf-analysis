@@ -1,0 +1,1172 @@
+{
+ "blocks": 48,
+ "parts": 81,
+ "edits": [
+  {
+   "id": "P51",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 146,
+   "where": "running head"
+  },
+  {
+   "id": "P51",
+   "part": 2,
+   "op": "replace line",
+   "main_tex_line": 156,
+   "where": "author list: KC added after the Ume\u00e5 address"
+  },
+  {
+   "id": "P51",
+   "part": 3,
+   "op": "replace text",
+   "main_tex_line": 177,
+   "where": "Disclaimer"
+  },
+  {
+   "id": "P51",
+   "part": 4,
+   "op": "replace text",
+   "main_tex_line": 177,
+   "where": "Disclaimer: \"Then ...\" deleted"
+  },
+  {
+   "id": "P45",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 160,
+   "where": "Abstract"
+  },
+  {
+   "id": "P45",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 161,
+   "where": "Abstract"
+  },
+  {
+   "id": "P1",
+   "part": 1,
+   "op": "replace line",
+   "main_tex_line": 174,
+   "where": "Preface; R1: renamed at KC's request, so marked \\KC"
+  },
+  {
+   "id": "P1",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 177,
+   "where": "Preface"
+  },
+  {
+   "id": "P1",
+   "part": 3,
+   "op": "replace text",
+   "main_tex_line": 177,
+   "where": "Preface"
+  },
+  {
+   "id": "P1",
+   "part": 4,
+   "op": "replace text",
+   "main_tex_line": 177,
+   "where": "Preface; the September sessions ran on Claude Opus 5, costs/COSTS.md"
+  },
+  {
+   "id": "P1",
+   "part": 5,
+   "op": "replace text",
+   "main_tex_line": 177,
+   "where": "Preface"
+  },
+  {
+   "id": "P1",
+   "part": 6,
+   "op": "replace text",
+   "main_tex_line": 177,
+   "where": "Preface"
+  },
+  {
+   "id": "P1",
+   "part": 7,
+   "op": "after text",
+   "main_tex_line": 177,
+   "where": "Preface; R1: compute costs"
+  },
+  {
+   "id": "P46",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 195,
+   "where": "Section 1"
+  },
+  {
+   "id": "P46",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 230,
+   "where": "Section 1; l. 234 and the footnote to Def 3.1 say that the workshop paper introduced them"
+  },
+  {
+   "id": "P2",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 232,
+   "where": "Section 1"
+  },
+  {
+   "id": "P2",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 232,
+   "where": "Section 1"
+  },
+  {
+   "id": "P3",
+   "part": 1,
+   "op": "replace lines",
+   "main_tex_line": 239,
+   "where": "Section 1, Table 1"
+  },
+  {
+   "id": "P4",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 282,
+   "where": "Section 1"
+  },
+  {
+   "id": "P5",
+   "part": 1,
+   "op": "replace line",
+   "main_tex_line": 301,
+   "where": "Section 2"
+  },
+  {
+   "id": "P40",
+   "part": 1,
+   "op": "after text",
+   "main_tex_line": 302,
+   "where": "Section 2"
+  },
+  {
+   "id": "P40",
+   "part": 2,
+   "op": "after text",
+   "main_tex_line": 303,
+   "where": "Section 2"
+  },
+  {
+   "id": "P6",
+   "part": 1,
+   "op": "replace line",
+   "main_tex_line": 304,
+   "where": "Section 2"
+  },
+  {
+   "id": "P47",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 323,
+   "where": "Section 2, Table 2"
+  },
+  {
+   "id": "P41",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 359,
+   "where": "Section 2"
+  },
+  {
+   "id": "P41",
+   "part": 2,
+   "op": "replace line",
+   "main_tex_line": 371,
+   "where": "Section 2"
+  },
+  {
+   "id": "P7",
+   "part": 1,
+   "op": "replace lines",
+   "main_tex_line": 359,
+   "where": "Section 2"
+  },
+  {
+   "id": "P8",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 374,
+   "where": "Section 2"
+  },
+  {
+   "id": "P9",
+   "part": 1,
+   "op": "replace line",
+   "main_tex_line": 382,
+   "where": "Section 2"
+  },
+  {
+   "id": "P10",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 392,
+   "where": "Section 3"
+  },
+  {
+   "id": "P42",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 395,
+   "where": "Section 3"
+  },
+  {
+   "id": "P11",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 406,
+   "where": "Section 3"
+  },
+  {
+   "id": "P12",
+   "part": 1,
+   "op": "replace line",
+   "main_tex_line": 438,
+   "where": "Section 3, proof of Prop 3.2"
+  },
+  {
+   "id": "P12",
+   "part": 2,
+   "op": "replace line",
+   "main_tex_line": 440,
+   "where": "Section 3, proof of Prop 3.2: the cases become (a) and (b), as the items of the proposition are (i) and (ii)"
+  },
+  {
+   "id": "P12",
+   "part": 3,
+   "op": "replace line",
+   "main_tex_line": 447,
+   "where": "Section 3, proof of Prop 3.2"
+  },
+  {
+   "id": "P12",
+   "part": 4,
+   "op": "replace lines",
+   "main_tex_line": 452,
+   "where": "Section 3, proof of Prop 3.2"
+  },
+  {
+   "id": "P12",
+   "part": 5,
+   "op": "replace line",
+   "main_tex_line": 456,
+   "where": "Section 3, proof of Prop 3.2"
+  },
+  {
+   "id": "P12",
+   "part": 6,
+   "op": "replace lines",
+   "main_tex_line": 457,
+   "where": "Section 3, proof of Prop 3.2: G -> G', as t' is not an argument of G"
+  },
+  {
+   "id": "P12",
+   "part": 7,
+   "op": "replace line",
+   "main_tex_line": 461,
+   "where": "Section 3, proof of Prop 3.2"
+  },
+  {
+   "id": "P12",
+   "part": 8,
+   "op": "replace text",
+   "main_tex_line": 462,
+   "where": "Section 3, proof of Prop 3.2"
+  },
+  {
+   "id": "P12",
+   "part": 9,
+   "op": "after line",
+   "main_tex_line": 464,
+   "where": "Section 3"
+  },
+  {
+   "id": "P13",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 466,
+   "where": "Section 3"
+  },
+  {
+   "id": "P13",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 466,
+   "where": "Section 3"
+  },
+  {
+   "id": "P13",
+   "part": 3,
+   "op": "replace text",
+   "main_tex_line": 468,
+   "where": "Section 3"
+  },
+  {
+   "id": "P14",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 476,
+   "where": "Section 3, Figure 3"
+  },
+  {
+   "id": "P14",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 481,
+   "where": "Section 3, Figure 3"
+  },
+  {
+   "id": "P14",
+   "part": 3,
+   "op": "after text",
+   "main_tex_line": 496,
+   "where": "Section 3, Figure 3"
+  },
+  {
+   "id": "P15",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 518,
+   "where": "Section 4.1"
+  },
+  {
+   "id": "P15",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 520,
+   "where": "Section 4.1"
+  },
+  {
+   "id": "P16",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 524,
+   "where": "Section 4.1"
+  },
+  {
+   "id": "P16",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 527,
+   "where": "Section 4.1, proof of Prop 4.1"
+  },
+  {
+   "id": "P17",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 533,
+   "where": "Section 4.1, Lemma 4.2"
+  },
+  {
+   "id": "P17",
+   "part": 2,
+   "op": "after line",
+   "main_tex_line": 538,
+   "where": "Section 4.1"
+  },
+  {
+   "id": "P18",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 546,
+   "where": "Section 4.1"
+  },
+  {
+   "id": "P21",
+   "part": 1,
+   "op": "replace lines",
+   "main_tex_line": 595,
+   "where": "Section 4.2"
+  },
+  {
+   "id": "P21",
+   "part": 2,
+   "op": "after line",
+   "main_tex_line": 600,
+   "where": "Section 4.2"
+  },
+  {
+   "id": "P22",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 627,
+   "where": "Section 4.2"
+  },
+  {
+   "id": "P23",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 660,
+   "where": "Section 4.2"
+  },
+  {
+   "id": "P24",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 660,
+   "where": "Section 4.2"
+  },
+  {
+   "id": "P50",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 678,
+   "where": "Section 5; the argument of Prop 4.1 covers all consistent-polarity QBAGs"
+  },
+  {
+   "id": "P50",
+   "part": 2,
+   "op": "replace text",
+   "main_tex_line": 680,
+   "where": "Section 5"
+  },
+  {
+   "id": "P50",
+   "part": 3,
+   "op": "replace text",
+   "main_tex_line": 681,
+   "where": "Section 5"
+  },
+  {
+   "id": "P25",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 684,
+   "where": "Section 5"
+  },
+  {
+   "id": "P44",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 697,
+   "where": "Appendix"
+  },
+  {
+   "id": "P26",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 697,
+   "where": "Appendix"
+  },
+  {
+   "id": "P49",
+   "part": 1,
+   "op": "after text",
+   "main_tex_line": 797,
+   "where": "Appendix, Figure 9"
+  },
+  {
+   "id": "P49",
+   "part": 2,
+   "op": "after text",
+   "main_tex_line": 827,
+   "where": "Appendix, Figure 10"
+  },
+  {
+   "id": "P27",
+   "part": 1,
+   "op": "replace lines",
+   "main_tex_line": 831,
+   "where": "Appendix"
+  },
+  {
+   "id": "P28",
+   "part": 1,
+   "op": "replace lines",
+   "main_tex_line": 842,
+   "where": "Appendix"
+  },
+  {
+   "id": "P30",
+   "part": 1,
+   "op": "replace text",
+   "main_tex_line": 888,
+   "where": "Appendix, Figure 12"
+  },
+  {
+   "id": "P31",
+   "part": 1,
+   "op": "replace lines",
+   "main_tex_line": 911,
+   "where": "Appendix, Figure 13"
+  },
+  {
+   "id": "P32",
+   "part": 1,
+   "op": "after line",
+   "main_tex_line": 960,
+   "where": "Appendix"
+  },
+  {
+   "id": "P33",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P34",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P35",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P36",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P37",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P38",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P39",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P43",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end"
+  },
+  {
+   "id": "P48",
+   "part": 1,
+   "op": "before line",
+   "main_tex_line": 966,
+   "where": "Appendix, end: after P43, so that the subsection heading does not cover other material"
+  }
+ ],
+ "witness_ids": [
+  "T1-Fig3fixed-strongPNM",
+  "T1-Fig5-weakPNM",
+  "T1-Fig6-strongPNM",
+  "T2C1-F10-EBT-NM-kink",
+  "T2C1-F3-DFQuAD-strongPNM-plotted",
+  "T2C1-F5-DFQuAD-weak-not-strong",
+  "T2C1-F6-DFQuAD-weakPNM-kink",
+  "T2C1-K1-DFQuAD-NM-kink",
+  "T2C1-K1-SDDFQuAD-NM-kink",
+  "T2C1-K3-EBT-NM-kink",
+  "T2C1-P32i-F10-EulerBasedTop",
+  "T2C1-P32i-F4-DFQuAD",
+  "T2C1-P32i-F7-QuadraticEnergy",
+  "T2C1-P32i-F8-SquaredDFQuAD",
+  "T2C1-P32i-F9-EulerBased",
+  "T2C2-CE1",
+  "T2C2-CE2",
+  "T2C2-CE3",
+  "T3B2a-EB-n3-023",
+  "T3B2a-QE-n3-001",
+  "T3B3-AOMT-EB-strong",
+  "T3B3-AOMT-EB-under-EBT-strong",
+  "T3B3-AOMT-EB-under-EBT-weak",
+  "T3B3-AOMT-EB-weak",
+  "T3B3-AOMT-EBT-strong",
+  "T3B3-AOMT-EBT-weak",
+  "T3B3-AOMT-QE-strong",
+  "T3B3-AOMT-QE-weak",
+  "T3B3-AOMT-SD-DFQuAD-strong",
+  "T3B3-AOMT-SD-DFQuAD-weak",
+  "T3B3-Fig11-QE-strong",
+  "T3B3-Fig11-QE-weak",
+  "T3B3-Fig12-SD-DFQuAD-strong",
+  "T3B3-Fig12-SD-DFQuAD-weak",
+  "T3B3-Fig13new-EB-SOMT-strong",
+  "T3B3-Fig13new-EB-SOMT-weak",
+  "T3B3-Fig14-EBT-strong",
+  "T3B3-Fig14-EBT-weak",
+  "T3B3-Fig5-DFQuAD-weak",
+  "T3B3-Fig6-DFQuAD-strong",
+  "T3B3-Fig6-DFQuAD-weak",
+  "T4D1-DFQuAD-AO-NM-n3",
+  "T4D1-EB-AO-NM-n5",
+  "T4D1-EB-DIR-NM-n6",
+  "T4D1-EB-L2-NM-n4",
+  "T4D1-EBT-AO-NM-n3",
+  "T4D1-QE-AO-NM-n4",
+  "T4D1-QE-FAN3-NM-n6",
+  "T4D1-QE-L2-NM-n5",
+  "T4D1-SD-DFQuAD-AO-NM-n3",
+  "T4D1-SUMasym-L2P-NM-n4",
+  "T4D2-DFQuAD-MT-strong-journalFig6",
+  "T4D2-EB-MT-weak-G6best",
+  "T4D2-EB-MT-weak-cor15",
+  "T4D2-EBT-MT-weak-G6best",
+  "T4D2-QE-AO-NM-p12-best",
+  "T4D2-QE-MT-strong-G6best",
+  "T4D2-SD-DFQuAD-MT-strong-G6best",
+  "T4D3-DFQuAD-AO-NM-n6",
+  "T4D3-DFQuAD-fig4topo-NM-exact",
+  "T4D3-DFQuAD-gen-NM-n5",
+  "T4D3-DFQuAD-gen-strong-n5",
+  "T4D3-EB-AO-NM-n6",
+  "T4D3-EB-fig4topo-NM-max",
+  "T4D3-EB-gen-strong-n5",
+  "T4D3-EBT-AO-NM-n3",
+  "T4D3-EBT-fig4topo-NM-max",
+  "T4D3-EBT-gen-NM-n6",
+  "T4D3-EBT-gen-strong-n5",
+  "T4D3-QE-AO-NM-n6",
+  "T4D3-QE-fig4topo-NM-max",
+  "T4D3-QE-gen-NM-n6",
+  "T4D3-QE-gen-strong-n5",
+  "T4D3-SD-DFQuAD-AO-NM-n3",
+  "T4D3-SD-DFQuAD-fig4topo-NM-max",
+  "T4D3-SD-DFQuAD-gen-NM-n6",
+  "T4D3-SD-DFQuAD-gen-strong-n5"
+ ],
+ "overleaf": {
+  "download": "overleaf-snapshot\\2026-10-05\\main.tex",
+  "identical": true,
+  "differing_lines_approx": 0
+ },
+ "compile": {
+  "passes": [
+   [
+    "pdflatex",
+    1
+   ],
+   [
+    "bibtex",
+    0
+   ],
+   [
+    "pdflatex",
+    1
+   ],
+   [
+    "pdflatex",
+    1
+   ]
+  ],
+  "errors": [
+   "! LaTeX Error: Something's wrong--perhaps a missing \\item.  []"
+  ],
+  "undefined_refs": [],
+  "multiply_defined": [],
+  "pages": 38
+ },
+ "pdf_probes": [
+  {
+   "id": "P51",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P51",
+   "part": 2,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P51",
+   "part": 3,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P51",
+   "part": 4,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P45",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P45",
+   "part": 2,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P1",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P1",
+   "part": 2,
+   "probe": "the definitions of nonmonotonic and",
+   "found": true
+  },
+  {
+   "id": "P1",
+   "part": 3,
+   "probe": "and results and examples for",
+   "found": true
+  },
+  {
+   "id": "P1",
+   "part": 4,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P1",
+   "part": 5,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P1",
+   "part": 6,
+   "probe": "audit the executable notebook and",
+   "found": true
+  },
+  {
+   "id": "P1",
+   "part": 7,
+   "probe": "The compute cost of Claude",
+   "found": true
+  },
+  {
+   "id": "P46",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P46",
+   "part": 2,
+   "probe": "apart from our previous workshop",
+   "found": true
+  },
+  {
+   "id": "P2",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P2",
+   "part": 2,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P3",
+   "part": 1,
+   "probe": "For DFQuAD the crosses for",
+   "found": true
+  },
+  {
+   "id": "P4",
+   "part": 1,
+   "probe": "Under DFQuAD however neither effect",
+   "found": true
+  },
+  {
+   "id": "P5",
+   "part": 1,
+   "probe": "as the set of incoming",
+   "found": true
+  },
+  {
+   "id": "P40",
+   "part": 1,
+   "probe": "by setting the IS of",
+   "found": true
+  },
+  {
+   "id": "P40",
+   "part": 2,
+   "probe": "by replacing its initial strength",
+   "found": true
+  },
+  {
+   "id": "P6",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P47",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P41",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P41",
+   "part": 2,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P7",
+   "part": 1,
+   "probe": "is the set of outgoing",
+   "found": true
+  },
+  {
+   "id": "P8",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P9",
+   "part": 1,
+   "probe": "is the final strength of",
+   "found": true
+  },
+  {
+   "id": "P10",
+   "part": 1,
+   "probe": "In the main text we",
+   "found": true
+  },
+  {
+   "id": "P42",
+   "part": 1,
+   "probe": "means that increasing the IS",
+   "found": true
+  },
+  {
+   "id": "P11",
+   "part": 1,
+   "probe": "For the five semantics of",
+   "found": true
+  },
+  {
+   "id": "P12",
+   "part": 1,
+   "probe": "for which it holds that",
+   "found": true
+  },
+  {
+   "id": "P12",
+   "part": 2,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P12",
+   "part": 3,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P12",
+   "part": 4,
+   "probe": "in case a and with",
+   "found": true
+  },
+  {
+   "id": "P12",
+   "part": 5,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P12",
+   "part": 6,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P12",
+   "part": 7,
+   "probe": "and in case a for",
+   "found": true
+  },
+  {
+   "id": "P12",
+   "part": 8,
+   "probe": "Weak effects are defined by",
+   "found": true
+  },
+  {
+   "id": "P12",
+   "part": 9,
+   "probe": "The converse of ii does",
+   "found": true
+  },
+  {
+   "id": "P13",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P13",
+   "part": 2,
+   "probe": "constant FS lies strictly between",
+   "found": true
+  },
+  {
+   "id": "P13",
+   "part": 3,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P14",
+   "part": 1,
+   "probe": "0.5",
+   "found": true
+  },
+  {
+   "id": "P14",
+   "part": 2,
+   "probe": "0.25",
+   "found": true
+  },
+  {
+   "id": "P14",
+   "part": 3,
+   "probe": "given DFQuAD semantics the QBAG",
+   "found": true
+  },
+  {
+   "id": "P15",
+   "part": 1,
+   "probe": "Analogous sign results for attributions",
+   "found": true
+  },
+  {
+   "id": "P15",
+   "part": 2,
+   "probe": "If the contributor cannot reach",
+   "found": true
+  },
+  {
+   "id": "P16",
+   "part": 1,
+   "probe": "do not occur in consistent-polarity",
+   "found": true
+  },
+  {
+   "id": "P16",
+   "part": 2,
+   "probe": "and the proof after it",
+   "found": true
+  },
+  {
+   "id": "P17",
+   "part": 1,
+   "probe": "under the hypotheses of Proposition",
+   "found": true
+  },
+  {
+   "id": "P17",
+   "part": 2,
+   "probe": "alone does not prevent nonmonotonic",
+   "found": true
+  },
+  {
+   "id": "P18",
+   "part": 1,
+   "probe": "in the appendix under QE",
+   "found": true
+  },
+  {
+   "id": "P21",
+   "part": 1,
+   "probe": "For DFQuAD semantics no such",
+   "found": true
+  },
+  {
+   "id": "P21",
+   "part": 2,
+   "probe": "be an acyclic support-only QBAG",
+   "found": true
+  },
+  {
+   "id": "P22",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P23",
+   "part": 1,
+   "probe": "also distinguishes attack-only and support-only",
+   "found": true
+  },
+  {
+   "id": "P24",
+   "part": 1,
+   "probe": "Two further observations explain the",
+   "found": true
+  },
+  {
+   "id": "P50",
+   "part": 1,
+   "probe": "consistent-polarity graphs and hence in",
+   "found": true
+  },
+  {
+   "id": "P50",
+   "part": 2,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P50",
+   "part": 3,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P25",
+   "part": 1,
+   "probe": "how far the FS of",
+   "found": true
+  },
+  {
+   "id": "P44",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P26",
+   "part": 1,
+   "probe": "means that the contribution of",
+   "found": true
+  },
+  {
+   "id": "P49",
+   "part": 1,
+   "probe": "The vertical axis is scaled",
+   "found": true
+  },
+  {
+   "id": "P49",
+   "part": 2,
+   "probe": "The vertical axis is scaled",
+   "found": true
+  },
+  {
+   "id": "P27",
+   "part": 1,
+   "probe": "For the strong effect set",
+   "found": true
+  },
+  {
+   "id": "P28",
+   "part": 1,
+   "probe": "which is multitree-like and support-only",
+   "found": true
+  },
+  {
+   "id": "P30",
+   "part": 1,
+   "probe": "0.683",
+   "found": true
+  },
+  {
+   "id": "P31",
+   "part": 1,
+   "probe": "Weak and strong pseudo-nonmonotonic effect",
+   "found": true
+  },
+  {
+   "id": "P32",
+   "part": 1,
+   "probe": "Weak and strong pseudo-nonmonotonic effect",
+   "found": true
+  },
+  {
+   "id": "P33",
+   "part": 1,
+   "probe": "is neither non-decreasing nor non-increasing",
+   "found": true
+  },
+  {
+   "id": "P34",
+   "part": 1,
+   "probe": "be a modular semantics whose",
+   "found": true
+  },
+  {
+   "id": "P35",
+   "part": 1,
+   "probe": "be a modular semantics under",
+   "found": true
+  },
+  {
+   "id": "P36",
+   "part": 1,
+   "probe": "be a modular semantics with",
+   "found": true
+  },
+  {
+   "id": "P37",
+   "part": 1,
+   "probe": "be the number of paths",
+   "found": true
+  },
+  {
+   "id": "P38",
+   "part": 1,
+   "probe": "be one of the five",
+   "found": true
+  },
+  {
+   "id": "P39",
+   "part": 1,
+   "probe": "under QE and under EB",
+   "found": true
+  },
+  {
+   "id": "P43",
+   "part": 1,
+   "probe": "The smallest QBAGs with a",
+   "found": true
+  },
+  {
+   "id": "P48",
+   "part": 1,
+   "probe": "An earlier draft of this",
+   "found": true
+  }
+ ],
+ "claude_caption_prefixes_in_pdf": 9
+}

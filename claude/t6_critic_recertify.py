@@ -5,8 +5,8 @@ import glob, json, re, sys, os
 from t6_critic_lib import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIND = os.path.join(HERE, "..", "..", "nme-supp", "findings")
-PROP = os.path.join(HERE, "..", "..", "nme-supp", "proposals", "proposals.tex")
+FIND = os.path.join(HERE, "supp", "findings")
+PROP = os.path.join(HERE, "supp", "proposals", "history", "proposals_R1.tex")  # the version the critic reviewed
 
 def load_all():
     recs = {}

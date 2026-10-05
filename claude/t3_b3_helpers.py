@@ -17,10 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nmelib as L  # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-FIND = os.path.join(ROOT, "nme-supp", "findings")
+SUPP = os.path.join(HERE, "supp")
+FIND = os.path.join(SUPP, "findings")
 FIG = os.path.join(FIND, "fig")
-SNAP = os.path.join(ROOT, "nme-supp", "overleaf-snapshot")
+SNAP = os.path.join(SUPP, "overleaf-snapshot")
 DATA = os.path.join(HERE, "t3_data", "b3")
 
 SEMS = L.SEMANTICS

@@ -421,7 +421,7 @@ for s_, c_ in (('QuadraticEnergy', 'AO'), ('EulerBased', 'AO')):
     t = TABLE[(s_, c_)]
     print(f'minimal {D.SHORT[s_]} AO witness: {t[0]} args, margin mp {t[1]:.3e}')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-figdir = os.path.abspath(os.path.join('..', '..', 'nme-supp', 'findings', 'fig')); os.makedirs(figdir, exist_ok=True)
+figdir = os.path.abspath(os.path.join('supp', 'findings', 'fig')); os.makedirs(figdir, exist_ok=True)
 for (s_, c_), fn in ((('QuadraticEnergy', 'AO'), 'T4D1_QE_AO_n4.pdf'), (('EulerBased', 'AO'), 'T4D1_EB_AO_n5.pdf'),
                      (('QuadraticEnergy', 'L2'), 'T4D1_QE_L2_n5.pdf'), (('QuadraticEnergy', 'FAN3'), 'T4D1_QE_FAN3_n6.pdf')):
     cell = TB[f'{s_}|{c_}']; n = cell['n_min_found']; e = [tuple(x) for x in cell['edges']]; w = cell['witness']
@@ -484,7 +484,7 @@ add(4, x['edges'], 'SUM-asym', x['witness'], 'T4D1-SUMasym-L2P-NM-n4',
 need = ['id', 'semantics', 'effect', 'graph', 'x', 't', 't2', 'points', 'margin_mp', 'margin_qbafpy', 'topology', 'paper_ref',
         'notes', 'n_args', 'x_reaches_both', 'also_strong', 'nice', 'cells', 'agent']
 assert all(all(k in r for k in need) for r in recs) and len({r['id'] for r in recs}) == len(recs)
-out = os.path.abspath(os.path.join('..', '..', 'nme-supp', 'findings', 'T4_D1_witnesses.json'))
+out = os.path.abspath(os.path.join('supp', 'findings', 'T4_D1_witnesses.json'))
 json.dump(recs, open(out, 'w'), indent=1)
 mm = [min(r['margin_mp'], r['margin_qbafpy']) for r in recs]
 print(len(recs), 'records written to', out, '| min margin', f'{min(mm):.2e}', '| below 1e-4:', sum(m < 1e-4 for m in mm),

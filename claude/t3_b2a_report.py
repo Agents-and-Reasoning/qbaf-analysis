@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import t3_b2a_helpers as H  # noqa: E402
 
-W = json.load(open(os.path.join(HERE, "..", "..", "nme-supp", "findings", "T3_B2a_witnesses.json")))
+W = json.load(open(os.path.join(HERE, "supp", "findings", "T3_B2a_witnesses.json")))
 SUM = json.load(open(os.path.join(HERE, "t3_data", "b2a", "summary.json")))
 SEMS = ["QE", "DFQuAD", "SD-DFQuAD", "EB", "EBT"]
 T1 = {

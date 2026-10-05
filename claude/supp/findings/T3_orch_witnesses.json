@@ -1,0 +1,159 @@
+[
+ {
+  "id": "T3orch-EB-AOMT-strong-branch31",
+  "semantics": "EulerBased",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "v1": 0.5429687121645992,
+    "k_v1_0": 2.055861256322622e-05,
+    "v2": 0.3857727703264107,
+    "k_v2_0": 4.644200902403917e-06,
+    "t": 0.4530971566083635,
+    "k_t_0": 6.852026749514703e-05,
+    "t'": 0.6327010658993385,
+    "k_t'_0": 0.9049258712962619,
+    "k_t'_1": 0.9049258712962619,
+    "k_t'_2": 0.9049258712962619,
+    "k_t'_3": 0.9049258712962619,
+    "k_t'_4": 0.9049258712962619
+   },
+   "att": [
+    [
+     "x",
+     "v1"
+    ],
+    [
+     "k_v1_0",
+     "v1"
+    ],
+    [
+     "v1",
+     "v2"
+    ],
+    [
+     "k_v2_0",
+     "v2"
+    ],
+    [
+     "v2",
+     "t"
+    ],
+    [
+     "k_t_0",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "k_t'_0",
+     "t'"
+    ],
+    [
+     "k_t'_1",
+     "t'"
+    ],
+    [
+     "k_t'_2",
+     "t'"
+    ],
+    [
+     "k_t'_3",
+     "t'"
+    ],
+    [
+     "k_t'_4",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.4135,
+   1.0
+  ],
+  "margin_mp": 9.09709273386807e-05,
+  "margin_qbafpy": 9.097092733878487e-05,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": true,
+   "consistent_polarity": true
+  },
+  "paper_ref": "Table 1, strong PNM, attack-only multitree, EB (branch lengths (3,1))",
+  "notes": "Orchestrator realisation of agent B1's constructive optimum (t3_data/b1/eb_shapes.json, m1=3, m2=1): co-attack offset A realised by ceil(A) source co-attackers of IS A/ceil(A). Refutes B2b's 'no branch of length 1' conjecture. Raw (not nice); margin 9.1e-5 < 1e-4 (small). Not a paper-figure candidate.",
+  "n_args": 13,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": false,
+  "cells": [
+   "strongPNM/AOMT/EB",
+   "strongPNM/MT/EB",
+   "strongPNM/AO/EB",
+   "strongPNM/CP/EB",
+   "strongPNM/gen/EB"
+  ],
+  "agent": "orchestrator"
+ },
+ {
+  "id": "T3orch-QE-AO-strong-n3",
+  "semantics": "QuadraticEnergy",
+  "effect": "strongPNM",
+  "graph": {
+   "tau": {
+    "x": 0.5,
+    "t": 0.67,
+    "t'": 1.0
+   },
+   "att": [
+    [
+     "x",
+     "t"
+    ],
+    [
+     "x",
+     "t'"
+    ],
+    [
+     "t",
+     "t'"
+    ]
+   ],
+   "sup": []
+  },
+  "x": "x",
+  "t": "t",
+  "t2": "t'",
+  "points": [
+   0.0,
+   0.32,
+   1.0
+  ],
+  "margin_mp": 0.020178756297881153,
+  "margin_qbafpy": 0.02017875629788113,
+  "topology": {
+   "attack_only": true,
+   "support_only": false,
+   "multitree": false,
+   "consistent_polarity": false
+  },
+  "paper_ref": "Table 1, strong PNM, attack-only, QE",
+  "notes": "Same QBAG and points as agent B2a's weak-PNM witness T3B2a-QE-n3-035 (its strong_check used s2=0.3155). sigma(t) < sigma(t'), then >, then < (Delta = -0.0202, +0.0703, -0.0244). Neither topic alone is nonmonotonic. 3 arguments, the absolute minimum; before T3: 6.9e-3 with 6 arguments (T2C1-P32i). Not CP (x reaches t' by paths of both parities).",
+  "n_args": 3,
+  "x_reaches_both": true,
+  "also_strong": null,
+  "nice": true,
+  "cells": [
+   "strongPNM/AO/QE",
+   "strongPNM/gen/QE"
+  ],
+  "agent": "orchestrator"
+ }
+]

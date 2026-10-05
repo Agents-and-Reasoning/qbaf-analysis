@@ -1,0 +1,53 @@
+session,task,agent,description,model,effort,calls,input,cache_write,cache_read,output,output_estimated,cost_usd
+c08d568b-81dc-40da-b783-3ef5df631a5a,S0,main,orchestrator,claude-opus-5,xhigh,73,146,297418,9135192,96012,0,9.9428
+c08d568b-81dc-40da-b783-3ef5df631a5a,S0,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,92430,0,0,856,0,0.0967
+c08d568b-81dc-40da-b783-3ef5df631a5a,S0,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.3131
+4011015a-8bfc-49f6-83b7-96dcfe6f8899,S0,main,orchestrator,claude-opus-5,xhigh,13,26,26073,650274,7885,0,0.7831
+4011015a-8bfc-49f6-83b7-96dcfe6f8899,S0,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.0719
+c709b1e4-31d2-47bf-ba0c-1b43f6eaa320,T0,main,orchestrator,claude-opus-5-5,medium,56,112,331572,7394942,58213,0,5.2963
+c709b1e4-31d2-47bf-ba0c-1b43f6eaa320,T0,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,2792,0,0,34,0,0.003
+c709b1e4-31d2-47bf-ba0c-1b43f6eaa320,T0,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.0907
+98ba05ea-d121-4aab-a1cc-8238cb09eeb4,T1,agent-a062ce4ffeca4c205,nme-researcher: T1 notebook audit,claude-opus-5-5,xhigh,61,122,331757,12121968,180866,128204,7.701
+98ba05ea-d121-4aab-a1cc-8238cb09eeb4,T1,main,orchestrator,claude-opus-5-5,xhigh,53,114,439885,5679837,60000,0,4.9397
+98ba05ea-d121-4aab-a1cc-8238cb09eeb4,T1,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,2050,0,0,30,0,0.0022
+98ba05ea-d121-4aab-a1cc-8238cb09eeb4,T1,(not in transcripts),side calls not in the transcripts,,,,,,,,0,2.4817
+f2eadf49-4ab2-403c-8be2-183242cce5ff,T2,agent-a2bd8459f7ecd393d,nme-researcher: T2 C2: Prop 4.1 and Lemma 4.2,claude-opus-5-5,xhigh,58,116,326128,11184962,191834,110456,7.7048
+f2eadf49-4ab2-403c-8be2-183242cce5ff,T2,agent-ac93a9fb14f5c2638,nme-researcher: T2 C1: Prop 3.2 and Def 3.1,claude-opus-5-5,xhigh,42,84,345453,8636310,228417,152924,8.0232
+f2eadf49-4ab2-403c-8be2-183242cce5ff,T2,main,orchestrator,claude-opus-5-5,xhigh,52,108,200223,7550952,58949,0,4.2914
+f2eadf49-4ab2-403c-8be2-183242cce5ff,T2,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,149498,0,0,821,0,0.1636
+f2eadf49-4ab2-403c-8be2-183242cce5ff,T2,(not in transcripts),side calls not in the transcripts,,,,,,,,0,3.1065
+2df0b42d-8e39-4737-8e39-5af94fc1c92c,T3,main,orchestrator,claude-opus-5-5,xhigh,8,16,27508,423138,8896,0,0.4827
+2df0b42d-8e39-4737-8e39-5af94fc1c92c,T3,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,1852,0,0,45,0,0.0021
+2df0b42d-8e39-4737-8e39-5af94fc1c92c,T3,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.0205
+daa31210-10e1-4031-ac76-482901b5e1e6,T3,agent-a3d22c1065371c46c,nme-researcher: T3 B2a: weak PNM witnesses,claude-opus-5-5,xhigh,164,328,5470196,37091648,214088,167206,39.0524
+daa31210-10e1-4031-ac76-482901b5e1e6,T3,agent-a693cbfb1d66872e5,nme-researcher: T3 B2b: strong PNM witnesses,claude-opus-5-5,xhigh,224,448,4276035,71259038,427909,326762,44.192
+daa31210-10e1-4031-ac76-482901b5e1e6,T3,agent-ac638cb8f2d6cbe71,"nme-researcher: T3 B1: DFQuAD theory, multitree chains",claude-opus-5-5,xhigh,139,278,1198298,43538520,288274,225359,20.4658
+daa31210-10e1-4031-ac76-482901b5e1e6,T3,main,orchestrator,claude-opus-5-5,xhigh,36,78,604865,4446438,59537,0,5.9603
+daa31210-10e1-4031-ac76-482901b5e1e6,T3,(not in transcripts),side calls not in the transcripts,,,,,,,,0,31.519
+0a9fe2aa-6631-445d-a182-af721c00092a,T3,main,orchestrator,claude-opus-5-5,xhigh,30,60,173294,4062867,46194,0,3.123
+0a9fe2aa-6631-445d-a182-af721c00092a,T3,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,2288,0,0,36,0,0.0025
+663d7f1c-e95f-4d8d-814a-67b4e0335082,T3,main,orchestrator,claude-opus-5-5,xhigh,68,136,264748,13486448,86605,0,6.5479
+663d7f1c-e95f-4d8d-814a-67b4e0335082,T3,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,1144,0,0,17,0,0.0012
+bedc9872-a6c0-46c8-8d9e-ad35065f1124,T3,agent-a9575342e6809cf2d,"nme-researcher: T3 agent B3: figures, table",claude-opus-5-5,xhigh,85,170,375866,19868687,145754,88603,8.7688
+bedc9872-a6c0-46c8-8d9e-ad35065f1124,T3,main,orchestrator,claude-opus-5-5,xhigh,41,84,123471,4431880,37681,0,2.6281
+bedc9872-a6c0-46c8-8d9e-ad35065f1124,T3,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,1924,0,0,35,0,0.0021
+bedc9872-a6c0-46c8-8d9e-ad35065f1124,T3,(not in transcripts),side calls not in the transcripts,,,,,,,,0,2.8071
+e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d,T4,agent-a3e9aa241b338c74b,nme-researcher: T4 D3: effect magnitudes,claude-opus-5-5,xhigh,135,270,3238546,41798395,236134,163229,29.2762
+e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d,T4,agent-a56d4d4a5e98f452d,nme-researcher: T4 D1: Prop 10 generalisation,claude-opus-5-5,xhigh,82,164,1802888,17279992,181150,137026,16.0941
+e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d,T4,agent-abe93d6bd31d528ae,nme-researcher: T4 D2: closed-form criteria,claude-opus-5-5,xhigh,133,266,704884,38808314,352696,292840,18.3411
+e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d,T4,main,orchestrator,claude-opus-5-5,xhigh,86,184,549029,16811107,108686,0,9.9289
+e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d,T4,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,910,0,0,14,0,0.001
+e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d,T4,(not in transcripts),side calls not in the transcripts,,,,,,,,0,15.512
+03dfd703-78e1-4edd-8236-916ae5ef8368,T5,main,orchestrator,claude-opus-5-5,xhigh,21,42,81780,1820787,19496,0,1.4085
+03dfd703-78e1-4edd-8236-916ae5ef8368,T5,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,1003,0,0,13,0,0.0011
+6dd29eb7-917a-461a-8269-f7c8d04df5c6,T5,main,orchestrator,claude-opus-5-5,xhigh,85,170,634407,39744344,193030,0,16.8854
+7fb22f9d-7945-4bd1-a245-8fb99dbe5d0a,R1,main,orchestrator,claude-opus-5-5,xhigh,97,194,322013,23900725,119822,0,9.7535
+33ff4f34-99c0-47bc-b950-62ba6f7ae00f,T6,main,orchestrator,claude-opus-5-5,xhigh,29,58,81307,2463582,26955,0,1.6825
+8490f5d3-9b5f-4c26-8e26-f56042457dcf,T6,main,orchestrator,claude-opus-5-5,xhigh,66,132,372738,17862077,163372,0,9.8223
+8490f5d3-9b5f-4c26-8e26-f56042457dcf,T6,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,134908,0,0,411,0,0.137
+8490f5d3-9b5f-4c26-8e26-f56042457dcf,T6,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.0953
+c605c1cf-a404-4d19-9784-77f110b4ca60,T6,main,orchestrator,claude-opus-5-5,xhigh,111,222,443675,37340664,189756,0,14.8135
+c605c1cf-a404-4d19-9784-77f110b4ca60,T6,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.1117
+4b550fe4-9621-4141-9419-4a6de2691777,R2,main,orchestrator,claude-opus-5-5,xhigh,94,188,412956,30315277,154183,0,12.4511
+4b550fe4-9621-4141-9419-4a6de2691777,R2,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.1034
+45dd4703-7068-4368-8cd6-949e4ea6e23a,Sync,main,orchestrator,claude-opus-5-5,xhigh,151,334,289830,30082504,151382,0,11.3641

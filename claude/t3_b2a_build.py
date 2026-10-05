@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 import t3_b2a_helpers as H  # noqa: E402
 
 DATA = os.path.join(HERE, "t3_data", "b2a")
-OUT_W = os.path.join(HERE, "..", "..", "nme-supp", "findings", "T3_B2a_witnesses.json")
+OUT_W = os.path.join(HERE, "supp", "findings", "T3_B2a_witnesses.json")
 THR = 1e-7
 K = 4                     # shapes refined per (cell, variant, kind)
 PREF = 0.7

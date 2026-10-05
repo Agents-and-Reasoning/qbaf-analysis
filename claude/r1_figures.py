@@ -24,10 +24,10 @@ sys.path.insert(0, HERE)
 import nmelib as L  # noqa: E402
 import t3_b3_helpers as H  # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-FIND = os.path.join(ROOT, "nme-supp", "findings")
+SUPP = os.path.join(HERE, "supp")
+FIND = os.path.join(SUPP, "findings")
 FIG = os.path.join(FIND, "fig")
-UPLOAD = os.path.join(ROOT, "nme-supp", "proposals", "figures")
+UPLOAD = os.path.join(SUPP, "proposals", "figures")
 TEX_OUT = os.path.join(FIND, "R1_figures.tex")
 CHECKS_OUT = os.path.join(FIND, "R1_checks.json")
 

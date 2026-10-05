@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.abspath('.'))
 import nmelib as L
 import t3_b2a_helpers as H
 DATA = 't3_data/b2a'
-WFILE = '../../nme-supp/findings/T3_B2a_witnesses.json'
+WFILE = 'supp/findings/T3_B2a_witnesses.json'
 pd.set_option('display.width', 250); pd.set_option('display.max_columns', 40); pd.set_option('display.max_rows', 400)
 t_start = time.time()
 print('numpy', np.__version__, '| sympy', sp.__version__, '| mpmath', mp.__version__)""")

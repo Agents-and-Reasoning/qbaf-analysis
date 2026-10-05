@@ -20,7 +20,6 @@ import itertools
 import json
 import random
 import re
-import subprocess
 import time
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -34,10 +33,11 @@ from t6_critic_figs import parse_tikz
 import t5_recertify as t5
 
 HERE = Path(__file__).resolve().parent
-SUPP = HERE.parent.parent / "nme-supp"
-PROP = SUPP / "proposals" / "proposals.tex"
+SUPP = HERE / "supp"
+PROP = SUPP / "proposals" / "proposals.tex"      # the current version; T6_worker.ipynb sets it to history/proposals_T6.tex
+HISTORY = SUPP / "proposals" / "history"
 FIND = SUPP / "findings"
-BEFORE_T6 = "da7ea10"          # last commit before the T6 worker (proposals.tex as reviewed by the critic)
+BEFORE_T6 = "R1"               # proposals.tex as reviewed by the critic (KC's repo, commits 8a7e0c5 = da7ea10)
 XS = np.linspace(0, 1, 2001)
 
 
@@ -57,8 +57,7 @@ def records():
 def proposals_text(rev=None):
     if rev is None:
         return PROP.read_text(encoding="utf-8")
-    return subprocess.run(["git", "show", f"{rev}:proposals/proposals.tex"], cwd=SUPP, capture_output=True,
-                          text=True, encoding="utf-8", check=True).stdout
+    return (HISTORY / f"proposals_{rev}.tex").read_text(encoding="utf-8")
 
 
 def balanced(s, i):

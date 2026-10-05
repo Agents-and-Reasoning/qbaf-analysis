@@ -30,7 +30,7 @@ import numpy as np
 from nmelib import QBAG, qbafpy_fs
 
 HERE = Path(__file__).resolve().parent
-SUPP = HERE.parent.parent / "nme-supp"
+SUPP = HERE / "supp"
 SNAP = SUPP / "overleaf-snapshot" / "main.tex"
 PREV = SUPP / "proposals" / "preview" / "main.tex"
 FIND = SUPP / "findings"

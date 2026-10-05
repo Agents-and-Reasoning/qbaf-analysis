@@ -4,8 +4,7 @@ Usage: python t3_merge.py T3_B1_witnesses.json T3_B2a_witnesses.json T3_B2b_witn
 """
 import json, sys, collections, pathlib
 
-ROOT = pathlib.Path(r"C:\Users\kcyra\Desktop\git\Research")
-F = ROOT / "nme-supp" / "findings"
+F = pathlib.Path(__file__).resolve().parent / "supp" / "findings"
 srcs = sys.argv[1:] or ["T3_B1_witnesses.json", "T3_B2a_witnesses.json", "T3_B2b_witnesses.json"]
 REQ = ["id", "semantics", "effect", "graph", "x", "t", "t2", "points", "margin_mp", "margin_qbafpy",
        "topology", "paper_ref", "notes", "n_args", "x_reaches_both", "also_strong", "nice", "cells", "agent"]

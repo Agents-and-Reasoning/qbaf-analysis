@@ -19,7 +19,8 @@ cells = [
        "intervals for EB/EBT, exact contributions), `nmelib.certify_*` (mpmath at 60 digits and QBAF-Py), and for "
        "the critic's findings quoted next to the TO CHECK notes a minimal exact DFQuAD written in "
        "`t6_worker_checks.py`. Results are also written to `nme-supp/findings/T6_worker_checks.json`."),
-    code("import t6_worker_checks as w"),
+    code("import t6_worker_checks as w\n"
+         "w.PROP = w.HISTORY / \"proposals_T6.tex\"   # the version this notebook checked (KC's repo, commit ef22345)"),
     md("## 0. KC's text and the red TO CHECK notes\nThe `\\KC{...}` spans and the `\\textcolor{red}{TO CHECK: ...}` "
        "notes of `proposals.tex` (LaTeX text, comments ignored) are compared with the version the critic reviewed "
        "(commit `da7ea10`). They must be identical."),

@@ -37,7 +37,7 @@ SHORT = {"QuadraticEnergy": "QE", "DFQuAD": "DFQuAD", "SquaredDFQuAD": "SD-DFQuA
          "EulerBased": "EB", "EulerBasedTop": "EBT"}
 LONG = {v: k for k, v in SHORT.items()}
 DATA = os.path.join(HERE, "t4_data", "d3")
-FINDINGS = os.path.normpath(os.path.join(HERE, "..", "..", "nme-supp", "findings"))
+FINDINGS = os.path.normpath(os.path.join(HERE, "supp", "findings"))
 
 
 # ============================================================================ depth functionals

@@ -42,7 +42,7 @@ sys.path.insert(0, os.getcwd())
 import nmelib as L
 import t3_b2b_helpers as H
 DATA = os.path.join("t3_data", "b2b")
-FIND = os.path.join("..", "..", "nme-supp", "findings")
+FIND = os.path.join("supp", "findings")
 pd.set_option("display.width", 200); pd.set_option("display.max_colwidth", 80)
 RECORDS = []   # witness records for the JSON file
 

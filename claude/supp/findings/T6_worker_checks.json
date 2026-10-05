@@ -1,0 +1,1413 @@
+{
+ "0. KC text and TO CHECK notes unchanged": {
+  "KC spans before/after": [
+   2,
+   2
+  ],
+  "KC spans identical": true,
+  "red TO CHECK before/after": [
+   6,
+   6
+  ],
+  "TO CHECK notes identical": true
+ },
+ "1. every cited witness, two evaluators": {
+  "cited ids": 76,
+  "missing": [],
+  "all certified": true,
+  "max |margin - stored| (any evaluator)": 1.0514592668764422e-15,
+  "smallest cited margins": [
+   [
+    "T4D2-EB-MT-weak-cor15",
+    4.123141135560504e-05
+   ],
+   [
+    "T2C1-P32i-F9-EulerBased",
+    5.700592663291783e-05
+   ],
+   [
+    "T4D3-EB-fig4topo-NM-max",
+    0.00018021166031641014
+   ],
+   [
+    "T4D1-EB-AO-NM-n5",
+    0.00018043492400030673
+   ],
+   [
+    "T4D3-EB-AO-NM-n6",
+    0.0003303787346509445
+   ]
+  ],
+  "rows": [
+   {
+    "id": "T1-Fig3fixed-strongPNM",
+    "semantics": "DFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.0075,
+    "critic_lib": 0.0075,
+    "mode": "exact",
+    "nmelib_mp": 0.0075,
+    "nmelib_qbafpy_or_exact": 0.007499999999999979,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 2.0816681711721685e-17
+   },
+   {
+    "id": "T1-Fig5-weakPNM",
+    "semantics": "DFQuAD",
+    "effect": "weakPNM",
+    "stored": 0.0925925,
+    "critic_lib": 0.0925925,
+    "mode": "exact",
+    "nmelib_mp": 0.0925925,
+    "nmelib_qbafpy_or_exact": 0.09259250000000008,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 8.326672684688674e-17
+   },
+   {
+    "id": "T1-Fig6-strongPNM",
+    "semantics": "DFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.02,
+    "critic_lib": 0.02,
+    "mode": "exact",
+    "nmelib_mp": 0.02,
+    "nmelib_qbafpy_or_exact": 0.01999999999999999,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.0408340855860843e-17
+   },
+   {
+    "id": "T2C1-F10-EBT-NM-kink",
+    "semantics": "EulerBasedTop",
+    "effect": "NM",
+    "stored": 0.001040287709618936,
+    "critic_lib": 0.0010402877096186147,
+    "mode": "iv60",
+    "nmelib_mp": 0.001040287709618936,
+    "nmelib_qbafpy_or_exact": 0.0010402877096189478,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 3.213575239247035e-16
+   },
+   {
+    "id": "T2C1-F3-DFQuAD-strongPNM-plotted",
+    "semantics": "DFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.0075,
+    "critic_lib": 0.0075,
+    "mode": "exact",
+    "nmelib_mp": 0.0075,
+    "nmelib_qbafpy_or_exact": 0.007499999999999979,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 2.0816681711721685e-17
+   },
+   {
+    "id": "T2C1-F5-DFQuAD-weak-not-strong",
+    "semantics": "DFQuAD",
+    "effect": "weakPNM",
+    "stored": 0.0925925,
+    "critic_lib": 0.0925925,
+    "mode": "exact",
+    "nmelib_mp": 0.0925925,
+    "nmelib_qbafpy_or_exact": 0.09259250000000008,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 8.326672684688674e-17
+   },
+   {
+    "id": "T2C1-F6-DFQuAD-weakPNM-kink",
+    "semantics": "DFQuAD",
+    "effect": "weakPNM",
+    "stored": 0.08,
+    "critic_lib": 0.08,
+    "mode": "exact",
+    "nmelib_mp": 0.08,
+    "nmelib_qbafpy_or_exact": 0.08000000000000002,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.3877787807814457e-17
+   },
+   {
+    "id": "T2C1-K1-DFQuAD-NM-kink",
+    "semantics": "DFQuAD",
+    "effect": "NM",
+    "stored": 0.075,
+    "critic_lib": 0.075,
+    "mode": "exact",
+    "nmelib_mp": 0.075,
+    "nmelib_qbafpy_or_exact": 0.07500000000000001,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 1.3877787807814457e-17
+   },
+   {
+    "id": "T2C1-K1-SDDFQuAD-NM-kink",
+    "semantics": "SquaredDFQuAD",
+    "effect": "NM",
+    "stored": 0.024944567627494457,
+    "critic_lib": 0.024944567627494457,
+    "mode": "exact",
+    "nmelib_mp": 0.024944567627494457,
+    "nmelib_qbafpy_or_exact": 0.02494456762749442,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 3.8163916471489756e-17
+   },
+   {
+    "id": "T2C1-K3-EBT-NM-kink",
+    "semantics": "EulerBasedTop",
+    "effect": "NM",
+    "stored": 0.008301400539167747,
+    "critic_lib": 0.008301400539167503,
+    "mode": "iv60",
+    "nmelib_mp": 0.008301400539167747,
+    "nmelib_qbafpy_or_exact": 0.008301400539167836,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 2.445960101127298e-16
+   },
+   {
+    "id": "T2C1-P32i-F10-EulerBasedTop",
+    "semantics": "EulerBasedTop",
+    "effect": "strongPNM",
+    "stored": 0.0005194189282208179,
+    "critic_lib": 0.0005194189282204942,
+    "mode": "iv60",
+    "nmelib_mp": 0.0005194189282208179,
+    "nmelib_qbafpy_or_exact": 0.0005194189282208272,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 3.237427687041716e-16
+   },
+   {
+    "id": "T2C1-P32i-F4-DFQuAD",
+    "semantics": "DFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.01290752,
+    "critic_lib": 0.01290752,
+    "mode": "exact",
+    "nmelib_mp": 0.01290752,
+    "nmelib_qbafpy_or_exact": 0.012907519999999985,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.5612511283791264e-17
+   },
+   {
+    "id": "T2C1-P32i-F7-QuadraticEnergy",
+    "semantics": "QuadraticEnergy",
+    "effect": "strongPNM",
+    "stored": 0.00692603287151406,
+    "critic_lib": 0.00692603287151406,
+    "mode": "exact",
+    "nmelib_mp": 0.00692603287151406,
+    "nmelib_qbafpy_or_exact": 0.0069260328715141095,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 4.9439619065339e-17
+   },
+   {
+    "id": "T2C1-P32i-F8-SquaredDFQuAD",
+    "semantics": "SquaredDFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.0004914305107754964,
+    "critic_lib": 0.0004914305107754964,
+    "mode": "exact",
+    "nmelib_mp": 0.0004914305107754964,
+    "nmelib_qbafpy_or_exact": 0.0004914305107754924,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 4.0115480381963664e-18
+   },
+   {
+    "id": "T2C1-P32i-F9-EulerBased",
+    "semantics": "EulerBased",
+    "effect": "strongPNM",
+    "stored": 5.700592663291783e-05,
+    "critic_lib": 5.7005926632602844e-05,
+    "mode": "iv60",
+    "nmelib_mp": 5.700592663291783e-05,
+    "nmelib_qbafpy_or_exact": 5.700592663293591e-05,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 3.149878361613512e-16
+   },
+   {
+    "id": "T2C2-CE2",
+    "semantics": "CE2 (contrived, NOT modular): sigma(v)=iota_e(tau(v),A_v), A_v=sum_sup e(u)-sum_att e(u), e(v)=tau(v)(1-2g(1-g)), g=clip(A_v,0,1)",
+    "effect": "NM",
+    "stored": 0.0931905921661673,
+    "nmelib_mp": 0.0931905921661673,
+    "nmelib_qbafpy_or_exact": 0.5,
+    "method": "t2_c2_helpers (mpmath) + exact rational aggregates",
+    "certified": true,
+    "max_dev_from_stored": 0.0
+   },
+   {
+    "id": "T2C2-CE3",
+    "semantics": "CE3 (contrived, modular): aggregation [v has a supporter]; influence w + a*4w(1-w)^2",
+    "effect": "NM",
+    "stored": 0.0625,
+    "nmelib_mp": 0.0625,
+    "nmelib_qbafpy_or_exact": 0.0625,
+    "method": "t2_c2_helpers.certify_nm_any",
+    "certified": true,
+    "max_dev_from_stored": 0.0
+   },
+   {
+    "id": "T3B2a-EB-n3-023",
+    "semantics": "EulerBased",
+    "effect": "weakPNM",
+    "stored": 0.011506139755731448,
+    "critic_lib": 0.011506139755730671,
+    "mode": "iv60",
+    "nmelib_mp": 0.011506139755731448,
+    "nmelib_qbafpy_or_exact": 0.011506139755731448,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 7.771561172376096e-16
+   },
+   {
+    "id": "T3B2a-QE-n3-001",
+    "semantics": "QuadraticEnergy",
+    "effect": "weakPNM",
+    "stored": 0.2231874876333479,
+    "critic_lib": 0.22318748763334786,
+    "mode": "exact",
+    "nmelib_mp": 0.2231874876333479,
+    "nmelib_qbafpy_or_exact": 0.22318748763334795,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 5.551115123125783e-17
+   },
+   {
+    "id": "T3B3-AOMT-EB-strong",
+    "semantics": "EulerBased",
+    "effect": "strongPNM",
+    "stored": 0.0003310114984674939,
+    "critic_lib": 0.0003310114984670376,
+    "mode": "iv60",
+    "nmelib_mp": 0.0003310114984674939,
+    "nmelib_qbafpy_or_exact": 0.0003310114984674817,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 4.562864842905245e-16
+   },
+   {
+    "id": "T3B3-AOMT-EB-under-EBT-strong",
+    "semantics": "EulerBasedTop",
+    "effect": "strongPNM",
+    "stored": 0.0003310114984674939,
+    "critic_lib": 0.0003310114984670376,
+    "mode": "iv60",
+    "nmelib_mp": 0.0003310114984674939,
+    "nmelib_qbafpy_or_exact": 0.0003310114984674817,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 4.562864842905245e-16
+   },
+   {
+    "id": "T3B3-AOMT-EB-under-EBT-weak",
+    "semantics": "EulerBasedTop",
+    "effect": "weakPNM",
+    "stored": 0.0006661953183416081,
+    "critic_lib": 0.0006661953183405567,
+    "mode": "iv60",
+    "nmelib_mp": 0.0006661953183416081,
+    "nmelib_qbafpy_or_exact": 0.0006661953183416669,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.0514592668764422e-15
+   },
+   {
+    "id": "T3B3-AOMT-EB-weak",
+    "semantics": "EulerBased",
+    "effect": "weakPNM",
+    "stored": 0.0006661953183416081,
+    "critic_lib": 0.0006661953183405567,
+    "mode": "iv60",
+    "nmelib_mp": 0.0006661953183416081,
+    "nmelib_qbafpy_or_exact": 0.0006661953183416669,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.0514592668764422e-15
+   },
+   {
+    "id": "T3B3-AOMT-EBT-strong",
+    "semantics": "EulerBasedTop",
+    "effect": "strongPNM",
+    "stored": 0.004522779968447847,
+    "critic_lib": 0.004522779968447521,
+    "mode": "iv60",
+    "nmelib_mp": 0.004522779968447847,
+    "nmelib_qbafpy_or_exact": 0.004522779968447743,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 3.2612801348363973e-16
+   },
+   {
+    "id": "T3B3-AOMT-EBT-weak",
+    "semantics": "EulerBasedTop",
+    "effect": "weakPNM",
+    "stored": 0.008337167085725348,
+    "critic_lib": 0.00833716708572474,
+    "mode": "iv60",
+    "nmelib_mp": 0.008337167085725348,
+    "nmelib_qbafpy_or_exact": 0.008337167085725294,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 6.088879400678593e-16
+   },
+   {
+    "id": "T3B3-AOMT-QE-strong",
+    "semantics": "QuadraticEnergy",
+    "effect": "strongPNM",
+    "stored": 0.02952164445844346,
+    "critic_lib": 0.02952164445844346,
+    "mode": "exact",
+    "nmelib_mp": 0.02952164445844346,
+    "nmelib_qbafpy_or_exact": 0.02952164445844352,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 5.898059818321144e-17
+   },
+   {
+    "id": "T3B3-AOMT-QE-weak",
+    "semantics": "QuadraticEnergy",
+    "effect": "weakPNM",
+    "stored": 0.05961028265344749,
+    "critic_lib": 0.05961028265344749,
+    "mode": "exact",
+    "nmelib_mp": 0.05961028265344749,
+    "nmelib_qbafpy_or_exact": 0.05961028265344748,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.3877787807814457e-17
+   },
+   {
+    "id": "T3B3-AOMT-SD-DFQuAD-strong",
+    "semantics": "SquaredDFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.003117408906882591,
+    "critic_lib": 0.003117408906882591,
+    "mode": "exact",
+    "nmelib_mp": 0.003117408906882591,
+    "nmelib_qbafpy_or_exact": 0.0031174089068826127,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 2.168404344971009e-17
+   },
+   {
+    "id": "T3B3-AOMT-SD-DFQuAD-weak",
+    "semantics": "SquaredDFQuAD",
+    "effect": "weakPNM",
+    "stored": 0.006281140152805618,
+    "critic_lib": 0.006281140152805618,
+    "mode": "exact",
+    "nmelib_mp": 0.006281140152805618,
+    "nmelib_qbafpy_or_exact": 0.006281140152805786,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.682681771697503e-16
+   },
+   {
+    "id": "T3B3-Fig11-QE-strong",
+    "semantics": "QuadraticEnergy",
+    "effect": "strongPNM",
+    "stored": 0.0010376321457187057,
+    "critic_lib": 0.0010376321457187057,
+    "mode": "exact",
+    "nmelib_mp": 0.0010376321457187057,
+    "nmelib_qbafpy_or_exact": 0.0010376321457186144,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 9.128982292327947e-17
+   },
+   {
+    "id": "T3B3-Fig11-QE-weak",
+    "semantics": "QuadraticEnergy",
+    "effect": "weakPNM",
+    "stored": 0.0037234092061976757,
+    "critic_lib": 0.003723409206197676,
+    "mode": "exact",
+    "nmelib_mp": 0.0037234092061976757,
+    "nmelib_qbafpy_or_exact": 0.0037234092061976254,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 5.0306980803327406e-17
+   },
+   {
+    "id": "T3B3-Fig12-SD-DFQuAD-strong",
+    "semantics": "SquaredDFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.002923076923076923,
+    "critic_lib": 0.002923076923076923,
+    "mode": "exact",
+    "nmelib_mp": 0.002923076923076923,
+    "nmelib_qbafpy_or_exact": 0.002923076923076806,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.1709383462843448e-16
+   },
+   {
+    "id": "T3B3-Fig12-SD-DFQuAD-weak",
+    "semantics": "SquaredDFQuAD",
+    "effect": "weakPNM",
+    "stored": 0.007811965811965812,
+    "critic_lib": 0.007811965811965812,
+    "mode": "exact",
+    "nmelib_mp": 0.007811965811965812,
+    "nmelib_qbafpy_or_exact": 0.007811965811965638,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.7433970933566911e-16
+   },
+   {
+    "id": "T3B3-Fig13new-EB-SOMT-strong",
+    "semantics": "EulerBased",
+    "effect": "strongPNM",
+    "stored": 0.0011456992753657498,
+    "critic_lib": 0.0011456992753653417,
+    "mode": "iv60",
+    "nmelib_mp": 0.0011456992753657498,
+    "nmelib_qbafpy_or_exact": 0.0011456992753656747,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 4.0809369772354387e-16
+   },
+   {
+    "id": "T3B3-Fig13new-EB-SOMT-weak",
+    "semantics": "EulerBased",
+    "effect": "weakPNM",
+    "stored": 0.002324283843081562,
+    "critic_lib": 0.002324283843080699,
+    "mode": "iv60",
+    "nmelib_mp": 0.002324283843081562,
+    "nmelib_qbafpy_or_exact": 0.002324283843081476,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 8.630249292984615e-16
+   },
+   {
+    "id": "T3B3-Fig14-EBT-strong",
+    "semantics": "EulerBasedTop",
+    "effect": "strongPNM",
+    "stored": 0.010396163685275,
+    "critic_lib": 0.01039616368527474,
+    "mode": "iv60",
+    "nmelib_mp": 0.010396163685275,
+    "nmelib_qbafpy_or_exact": 0.010396163685274962,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 2.6020852139652106e-16
+   },
+   {
+    "id": "T3B3-Fig14-EBT-weak",
+    "semantics": "EulerBasedTop",
+    "effect": "weakPNM",
+    "stored": 0.02214408385394847,
+    "critic_lib": 0.022144083853947727,
+    "mode": "iv60",
+    "nmelib_mp": 0.02214408385394847,
+    "nmelib_qbafpy_or_exact": 0.022144083853948504,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 7.424616477180734e-16
+   },
+   {
+    "id": "T3B3-Fig5-DFQuAD-weak",
+    "semantics": "DFQuAD",
+    "effect": "weakPNM",
+    "stored": 0.092,
+    "critic_lib": 0.092,
+    "mode": "exact",
+    "nmelib_mp": 0.092,
+    "nmelib_qbafpy_or_exact": 0.09199999999999997,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 2.7755575615628914e-17
+   },
+   {
+    "id": "T3B3-Fig6-DFQuAD-strong",
+    "semantics": "DFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.02,
+    "critic_lib": 0.02,
+    "mode": "exact",
+    "nmelib_mp": 0.02,
+    "nmelib_qbafpy_or_exact": 0.01999999999999999,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.0408340855860843e-17
+   },
+   {
+    "id": "T3B3-Fig6-DFQuAD-weak",
+    "semantics": "DFQuAD",
+    "effect": "weakPNM",
+    "stored": 0.08,
+    "critic_lib": 0.08,
+    "mode": "exact",
+    "nmelib_mp": 0.08,
+    "nmelib_qbafpy_or_exact": 0.08000000000000002,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.3877787807814457e-17
+   },
+   {
+    "id": "T4D1-DFQuAD-AO-NM-n3",
+    "semantics": "DFQuAD",
+    "effect": "NM",
+    "stored": 0.25,
+    "critic_lib": 0.25,
+    "mode": "exact",
+    "nmelib_mp": 0.25,
+    "nmelib_qbafpy_or_exact": 0.25,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 0.0
+   },
+   {
+    "id": "T4D1-EB-AO-NM-n5",
+    "semantics": "EulerBased",
+    "effect": "NM",
+    "stored": 0.00018043492400030673,
+    "critic_lib": 0.0001804349239998837,
+    "mode": "iv60",
+    "nmelib_mp": 0.00018043492400030673,
+    "nmelib_qbafpy_or_exact": 0.0001804349240004388,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 4.230285826495317e-16
+   },
+   {
+    "id": "T4D1-EB-DIR-NM-n6",
+    "semantics": "EulerBased",
+    "effect": "NM",
+    "stored": 0.019943913029226063,
+    "critic_lib": 0.01994391302922538,
+    "mode": "iv60",
+    "nmelib_mp": 0.019943913029226063,
+    "nmelib_qbafpy_or_exact": 0.019943913029226046,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 6.83481049534862e-16
+   },
+   {
+    "id": "T4D1-EB-L2-NM-n4",
+    "semantics": "EulerBased",
+    "effect": "NM",
+    "stored": 0.004229804298120197,
+    "critic_lib": 0.004229804298119699,
+    "mode": "iv60",
+    "nmelib_mp": 0.004229804298120197,
+    "nmelib_qbafpy_or_exact": 0.004229804298120143,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 4.978656376053436e-16
+   },
+   {
+    "id": "T4D1-EBT-AO-NM-n3",
+    "semantics": "EulerBasedTop",
+    "effect": "NM",
+    "stored": 0.009339438731367012,
+    "critic_lib": 0.009339438731366445,
+    "mode": "iv60",
+    "nmelib_mp": 0.009339438731367012,
+    "nmelib_qbafpy_or_exact": 0.009339438731367111,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 5.672545766444159e-16
+   },
+   {
+    "id": "T4D1-QE-AO-NM-n4",
+    "semantics": "QuadraticEnergy",
+    "effect": "NM",
+    "stored": 0.0200674266310204,
+    "critic_lib": 0.0200674266310204,
+    "mode": "exact",
+    "nmelib_mp": 0.0200674266310204,
+    "nmelib_qbafpy_or_exact": 0.020067426631020346,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 5.204170427930421e-17
+   },
+   {
+    "id": "T4D1-QE-FAN3-NM-n6",
+    "semantics": "QuadraticEnergy",
+    "effect": "NM",
+    "stored": 0.028585191404399725,
+    "critic_lib": 0.028585191404399725,
+    "mode": "exact",
+    "nmelib_mp": 0.028585191404399725,
+    "nmelib_qbafpy_or_exact": 0.028585191404399746,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 2.0816681711721685e-17
+   },
+   {
+    "id": "T4D1-QE-L2-NM-n5",
+    "semantics": "QuadraticEnergy",
+    "effect": "NM",
+    "stored": 0.12885906040268458,
+    "critic_lib": 0.12885906040268458,
+    "mode": "exact",
+    "nmelib_mp": 0.12885906040268458,
+    "nmelib_qbafpy_or_exact": 0.12885906040268458,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 0.0
+   },
+   {
+    "id": "T4D1-SD-DFQuAD-AO-NM-n3",
+    "semantics": "SquaredDFQuAD",
+    "effect": "NM",
+    "stored": 0.04691439432139948,
+    "critic_lib": 0.04691439432139948,
+    "mode": "exact",
+    "nmelib_mp": 0.04691439432139948,
+    "nmelib_qbafpy_or_exact": 0.04691439432139943,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 4.85722573273506e-17
+   },
+   {
+    "id": "T4D1-SUMasym-L2P-NM-n4",
+    "semantics": "SUM-asym",
+    "effect": "NM",
+    "stored": 0.08062478517510215,
+    "nmelib_mp": 0.08062478517510215,
+    "nmelib_qbafpy_or_exact": 0.08062478517510219,
+    "method": "t4_d1_helpers.certify_nm_custom",
+    "certified": true,
+    "max_dev_from_stored": 4.163336342344337e-17
+   },
+   {
+    "id": "T4D2-DFQuAD-MT-strong-journalFig6",
+    "semantics": "DFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.02,
+    "critic_lib": 0.02,
+    "mode": "exact",
+    "nmelib_mp": 0.02,
+    "nmelib_qbafpy_or_exact": 0.01999999999999999,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.0408340855860843e-17
+   },
+   {
+    "id": "T4D2-EB-MT-weak-G6best",
+    "semantics": "EulerBased",
+    "effect": "weakPNM",
+    "stored": 0.011673962569850205,
+    "critic_lib": 0.011673962569849317,
+    "mode": "iv60",
+    "nmelib_mp": 0.011673962569850205,
+    "nmelib_qbafpy_or_exact": 0.011673962569850316,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 8.881784197001252e-16
+   },
+   {
+    "id": "T4D2-EB-MT-weak-cor15",
+    "semantics": "EulerBased",
+    "effect": "weakPNM",
+    "stored": 4.123141135560504e-05,
+    "critic_lib": 4.1231411354702985e-05,
+    "mode": "iv60",
+    "nmelib_mp": 4.123141135560504e-05,
+    "nmelib_qbafpy_or_exact": 4.123141135559116e-05,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 9.020562075079397e-16
+   },
+   {
+    "id": "T4D2-EBT-MT-weak-G6best",
+    "semantics": "EulerBasedTop",
+    "effect": "weakPNM",
+    "stored": 0.011673962569850205,
+    "critic_lib": 0.011673962569849317,
+    "mode": "iv60",
+    "nmelib_mp": 0.011673962569850205,
+    "nmelib_qbafpy_or_exact": 0.011673962569850316,
+    "method": "nmelib.certify_weakPNM",
+    "certified": true,
+    "max_dev_from_stored": 8.881784197001252e-16
+   },
+   {
+    "id": "T4D2-QE-AO-NM-p12-best",
+    "semantics": "QuadraticEnergy",
+    "effect": "NM",
+    "stored": 0.004654299284806647,
+    "critic_lib": 0.004654299284806647,
+    "mode": "exact",
+    "nmelib_mp": 0.004654299284806647,
+    "nmelib_qbafpy_or_exact": 0.004654299284806762,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 1.1535911115245767e-16
+   },
+   {
+    "id": "T4D2-QE-MT-strong-G6best",
+    "semantics": "QuadraticEnergy",
+    "effect": "strongPNM",
+    "stored": 0.05529128785105494,
+    "critic_lib": 0.05529128785105494,
+    "mode": "exact",
+    "nmelib_mp": 0.05529128785105494,
+    "nmelib_qbafpy_or_exact": 0.05529128785105497,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 2.7755575615628914e-17
+   },
+   {
+    "id": "T4D2-SD-DFQuAD-MT-strong-G6best",
+    "semantics": "SquaredDFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.05083655083655084,
+    "critic_lib": 0.05083655083655084,
+    "mode": "exact",
+    "nmelib_mp": 0.05083655083655084,
+    "nmelib_qbafpy_or_exact": 0.05083655083655081,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 2.7755575615628914e-17
+   },
+   {
+    "id": "T4D3-DFQuAD-AO-NM-n6",
+    "semantics": "DFQuAD",
+    "effect": "NM",
+    "stored": 0.578125,
+    "critic_lib": 0.578125,
+    "mode": "exact",
+    "nmelib_mp": 0.578125,
+    "nmelib_qbafpy_or_exact": 0.578125,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 0.0
+   },
+   {
+    "id": "T4D3-DFQuAD-fig4topo-NM-exact",
+    "semantics": "DFQuAD",
+    "effect": "NM",
+    "stored": 0.25,
+    "critic_lib": 0.25,
+    "mode": "exact",
+    "nmelib_mp": 0.25,
+    "nmelib_qbafpy_or_exact": 0.25,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 0.0
+   },
+   {
+    "id": "T4D3-DFQuAD-gen-NM-n5",
+    "semantics": "DFQuAD",
+    "effect": "NM",
+    "stored": 1.0,
+    "critic_lib": 1.0,
+    "mode": "exact",
+    "nmelib_mp": 1.0,
+    "nmelib_qbafpy_or_exact": 1.0,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 0.0
+   },
+   {
+    "id": "T4D3-DFQuAD-gen-strong-n5",
+    "semantics": "DFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.6,
+    "critic_lib": 0.6,
+    "mode": "exact",
+    "nmelib_mp": 0.6,
+    "nmelib_qbafpy_or_exact": 0.6000000000000001,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.1102230246251565e-16
+   },
+   {
+    "id": "T4D3-EB-AO-NM-n6",
+    "semantics": "EulerBased",
+    "effect": "NM",
+    "stored": 0.0003303787346509445,
+    "critic_lib": 0.00033037873465047163,
+    "mode": "iv60",
+    "nmelib_mp": 0.0003303787346509445,
+    "nmelib_qbafpy_or_exact": 0.00033037873465102674,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 4.728747775295528e-16
+   },
+   {
+    "id": "T4D3-EB-fig4topo-NM-max",
+    "semantics": "EulerBased",
+    "effect": "NM",
+    "stored": 0.00018021166031641014,
+    "critic_lib": 0.00018021166031578773,
+    "mode": "iv60",
+    "nmelib_mp": 0.00018021166031641014,
+    "nmelib_qbafpy_or_exact": 0.00018021166031656488,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 6.22413362169616e-16
+   },
+   {
+    "id": "T4D3-EB-gen-strong-n5",
+    "semantics": "EulerBased",
+    "effect": "strongPNM",
+    "stored": 0.007132540639367839,
+    "critic_lib": 0.007132540639367191,
+    "mode": "iv60",
+    "nmelib_mp": 0.007132540639367839,
+    "nmelib_qbafpy_or_exact": 0.007132540639367857,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 6.4791921827733745e-16
+   },
+   {
+    "id": "T4D3-EBT-AO-NM-n3",
+    "semantics": "EulerBasedTop",
+    "effect": "NM",
+    "stored": 0.009437601144227412,
+    "critic_lib": 0.009437601144227092,
+    "mode": "iv60",
+    "nmelib_mp": 0.009437601144227412,
+    "nmelib_qbafpy_or_exact": 0.009437601144227536,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 3.191891195797325e-16
+   },
+   {
+    "id": "T4D3-EBT-fig4topo-NM-max",
+    "semantics": "EulerBasedTop",
+    "effect": "NM",
+    "stored": 0.0024547367046149245,
+    "critic_lib": 0.002454736704614491,
+    "mode": "iv60",
+    "nmelib_mp": 0.0024547367046149245,
+    "nmelib_qbafpy_or_exact": 0.002454736704615046,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 4.3368086899420177e-16
+   },
+   {
+    "id": "T4D3-EBT-gen-NM-n6",
+    "semantics": "EulerBasedTop",
+    "effect": "NM",
+    "stored": 0.04722196655468774,
+    "critic_lib": 0.047221966554687356,
+    "mode": "iv60",
+    "nmelib_mp": 0.04722196655468774,
+    "nmelib_qbafpy_or_exact": 0.04722196655468791,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 3.8163916471489756e-16
+   },
+   {
+    "id": "T4D3-EBT-gen-strong-n5",
+    "semantics": "EulerBasedTop",
+    "effect": "strongPNM",
+    "stored": 0.03487116395731231,
+    "critic_lib": 0.03487116395731171,
+    "mode": "iv60",
+    "nmelib_mp": 0.03487116395731231,
+    "nmelib_qbafpy_or_exact": 0.03487116395731227,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 5.967448757360216e-16
+   },
+   {
+    "id": "T4D3-QE-AO-NM-n6",
+    "semantics": "QuadraticEnergy",
+    "effect": "NM",
+    "stored": 0.06417373925308675,
+    "critic_lib": 0.06417373925308675,
+    "mode": "exact",
+    "nmelib_mp": 0.06417373925308675,
+    "nmelib_qbafpy_or_exact": 0.064173739253087,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 2.498001805406602e-16
+   },
+   {
+    "id": "T4D3-QE-fig4topo-NM-max",
+    "semantics": "QuadraticEnergy",
+    "effect": "NM",
+    "stored": 0.004692636908878331,
+    "critic_lib": 0.004692636908878331,
+    "mode": "exact",
+    "nmelib_mp": 0.004692636908878331,
+    "nmelib_qbafpy_or_exact": 0.004692636908878445,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 1.1362438767648086e-16
+   },
+   {
+    "id": "T4D3-QE-gen-NM-n6",
+    "semantics": "QuadraticEnergy",
+    "effect": "NM",
+    "stored": 0.34712999076592604,
+    "critic_lib": 0.34712999076592604,
+    "mode": "exact",
+    "nmelib_mp": 0.34712999076592604,
+    "nmelib_qbafpy_or_exact": 0.3471299907659261,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 5.551115123125783e-17
+   },
+   {
+    "id": "T4D3-QE-gen-strong-n5",
+    "semantics": "QuadraticEnergy",
+    "effect": "strongPNM",
+    "stored": 0.1449946433158466,
+    "critic_lib": 0.1449946433158466,
+    "mode": "exact",
+    "nmelib_mp": 0.1449946433158466,
+    "nmelib_qbafpy_or_exact": 0.14499464331584655,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 5.551115123125783e-17
+   },
+   {
+    "id": "T4D3-SD-DFQuAD-AO-NM-n3",
+    "semantics": "SquaredDFQuAD",
+    "effect": "NM",
+    "stored": 0.04691816067802713,
+    "critic_lib": 0.04691816067802713,
+    "mode": "exact",
+    "nmelib_mp": 0.04691816067802713,
+    "nmelib_qbafpy_or_exact": 0.04691816067802712,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 6.938893903907228e-18
+   },
+   {
+    "id": "T4D3-SD-DFQuAD-fig4topo-NM-max",
+    "semantics": "SquaredDFQuAD",
+    "effect": "NM",
+    "stored": 0.005921697760682311,
+    "critic_lib": 0.005921697760682311,
+    "mode": "exact",
+    "nmelib_mp": 0.005921697760682311,
+    "nmelib_qbafpy_or_exact": 0.0059216977606824095,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 9.8879238130678e-17
+   },
+   {
+    "id": "T4D3-SD-DFQuAD-gen-NM-n6",
+    "semantics": "SquaredDFQuAD",
+    "effect": "NM",
+    "stored": 0.37123211903169595,
+    "critic_lib": 0.37123211903169595,
+    "mode": "exact",
+    "nmelib_mp": 0.37123211903169595,
+    "nmelib_qbafpy_or_exact": 0.371232119031696,
+    "method": "nmelib.certify_NM",
+    "certified": true,
+    "max_dev_from_stored": 5.551115123125783e-17
+   },
+   {
+    "id": "T4D3-SD-DFQuAD-gen-strong-n5",
+    "semantics": "SquaredDFQuAD",
+    "effect": "strongPNM",
+    "stored": 0.16978164658673722,
+    "critic_lib": 0.16978164658673722,
+    "mode": "exact",
+    "nmelib_mp": 0.16978164658673722,
+    "nmelib_qbafpy_or_exact": 0.16978164658673733,
+    "method": "nmelib.certify_strongPNM",
+    "certified": true,
+    "max_dev_from_stored": 1.1102230246251565e-16
+   }
+  ]
+ },
+ "2. P33 remark (kinks)": {
+  "Fig 10 attackers of a": [
+   "b",
+   "x"
+  ],
+  "Fig 10 tie at s": 0.47965208131978215,
+  "Fig 10 Ctrb left of the tie": [
+   0.0003033161814519886,
+   0.0003033278894934249,
+   0.0003034449383968635,
+   0.00030461224729470967
+  ],
+  "Fig 10 Ctrb right of the tie": [
+   -0.002295069140983921,
+   -0.002294970466826205,
+   -0.002293983554725934,
+   -0.002284097604430705
+  ],
+  "Fig 10 Ctrb sign (left of tie?, sign) on a 201-point grid": [
+   [
+    false,
+    -1
+   ],
+   [
+    true,
+    1
+   ]
+  ],
+  "Fig 6 Delta' (exact)": {
+   "0": "-1/10",
+   "1/5": "-1/10",
+   "2/5": "-1/10",
+   "79/100": "-1/10",
+   "81/100": "7/10",
+   "9/10": "7/10",
+   "1": "7/10",
+   "4/5": "kink (no contribution)"
+  },
+  "K1 SD-DFQuAD Ctrb at 1/2 -/+ 1e-12": [
+   -0.00516528925636035,
+   0.13429752066095982
+  ],
+  "K1 SD-DFQuAD expected": [
+   -0.005165289256198347,
+   0.13429752066115702
+  ]
+ },
+ "3. P12 example and (ii)": {
+  "f(q) agrees with the DFQuAD evaluator (exact)": true,
+  "turning point in [0,1]": [
+   "11/21"
+  ],
+  "f(0), f(11/21), f(1)": [
+   "9/400",
+   "10/189",
+   "0"
+  ],
+  "f(q) - s* at r, r', r''": {
+   "s*=r'=11/21": [
+    -0.5013,
+    -0.4709,
+    -0.5238
+   ],
+   "s*=f(r')": [
+    -0.0304,
+    0.0,
+    -0.0529
+   ],
+   "s*=0.03": [
+    -0.0075,
+    0.0229,
+    -0.03
+   ]
+  },
+  "strong effects found (grid) / with Ctrb differences of both signs (exact)": [
+   44,
+   44
+  ]
+ },
+ "4. P16/P17/P35 principle-based Prop 4.1": {
+  "five semantics: FS curves on random consistent-polarity DAGs (all x, t incl. x = t)": 197175,
+  "five semantics: non-monotone curves": 0,
+  "of which x = t": 0,
+  "CE3: non-monotone curves with t != x / t = x": [
+   0,
+   2908
+  ],
+  "CE3 FS(t) at 1/4, 1/2, 3/4 (exact)": [
+   "13/16",
+   "1",
+   "15/16"
+  ],
+  "CE3 influence max on [0,1]": 1.0,
+  "CE2 aggregate of t at 0, 1/2, 1 (exact)": [
+   "1",
+   "1/2",
+   "1"
+  ],
+  "CE2 FS(t) at 0, 1/2, 1": [
+   0.6820876635743718,
+   0.5888970714082046,
+   0.6820876635743718
+  ]
+ },
+ "5. P18/P43 QE on the Fig 4 topology": {
+  "drawn figure (preview Fig 21)": {
+   "IS": {
+    "x": "0.50",
+    "d": "1.00",
+    "b": "0.30",
+    "a": "0.30",
+    "c": "1.00",
+    "t": "1.00"
+   },
+   "FS(t) at 0, peak, 1": [
+    0.45248868778280543,
+    0.4571430017566654,
+    0.45248868778280543
+   ],
+   "peak at s": 0.51938,
+   "rise = fall (exact lower bound)": 0.0046543139738599365,
+   "rises then falls": true
+  },
+  "DE optimum T4D3-QE-fig4topo-NM-max": [
+   0.004692636908878331,
+   "exact"
+  ],
+  "largest depth in 20000 random IS (401-point grid)": 0.00380190273826686,
+  "F4(b): argmax psi, psi(1), bound": [
+   1.0,
+   0.14951902008000517,
+   0.01213943419760444
+  ]
+ },
+ "6. P25/P39 table of depths": {
+  "Nonmon., general": [
+   [
+    "QE",
+    "T4D3-QE-gen-NM-n6",
+    6,
+    0.34712999076592604,
+    0.347,
+    true
+   ],
+   [
+    "DFQuAD",
+    "T4D3-DFQuAD-gen-NM-n5",
+    5,
+    1.0,
+    1.0,
+    true
+   ],
+   [
+    "SD-DFQuAD",
+    "T4D3-SD-DFQuAD-gen-NM-n6",
+    6,
+    0.37123211903169595,
+    0.371,
+    true
+   ],
+   [
+    "EB",
+    "T4D1-EB-DIR-NM-n6",
+    6,
+    0.01994391302922538,
+    0.0199,
+    true
+   ],
+   [
+    "EBT",
+    "T4D3-EBT-gen-NM-n6",
+    6,
+    0.047221966554687356,
+    0.0472,
+    true
+   ]
+  ],
+  "Nonmon., attack-only": [
+   [
+    "QE",
+    "T4D3-QE-AO-NM-n6",
+    6,
+    0.06417373925308675,
+    0.0642,
+    true
+   ],
+   [
+    "DFQuAD",
+    "T4D3-DFQuAD-AO-NM-n6",
+    6,
+    0.578125,
+    0.578,
+    true
+   ],
+   [
+    "SD-DFQuAD",
+    "T4D3-SD-DFQuAD-AO-NM-n3",
+    3,
+    0.04691816067802713,
+    0.0469,
+    true
+   ],
+   [
+    "EB",
+    "T4D3-EB-AO-NM-n6",
+    6,
+    0.00033037873465047163,
+    0.00033,
+    true
+   ],
+   [
+    "EBT",
+    "T4D3-EBT-AO-NM-n3",
+    3,
+    0.009437601144227092,
+    0.00944,
+    true
+   ]
+  ],
+  "Strong, general": [
+   [
+    "QE",
+    "T4D3-QE-gen-strong-n5",
+    5,
+    0.1449946433158466,
+    0.145,
+    true
+   ],
+   [
+    "DFQuAD",
+    "T4D3-DFQuAD-gen-strong-n5",
+    5,
+    0.6,
+    0.6,
+    true
+   ],
+   [
+    "SD-DFQuAD",
+    "T4D3-SD-DFQuAD-gen-strong-n5",
+    5,
+    0.16978164658673722,
+    0.17,
+    true
+   ],
+   [
+    "EB",
+    "T4D3-EB-gen-strong-n5",
+    5,
+    0.007132540639367191,
+    0.00713,
+    true
+   ],
+   [
+    "EBT",
+    "T4D3-EBT-gen-strong-n5",
+    5,
+    0.03487116395731171,
+    0.0349,
+    true
+   ]
+  ],
+  "Nonmon., Figure": [
+   [
+    "QE",
+    "T4D3-QE-fig4topo-NM-max",
+    6,
+    0.004692636908878331,
+    0.004690000000000001,
+    true
+   ],
+   [
+    "DFQuAD",
+    "T4D3-DFQuAD-fig4topo-NM-exact",
+    6,
+    0.25,
+    0.25,
+    true
+   ],
+   [
+    "SD-DFQuAD",
+    "T4D3-SD-DFQuAD-fig4topo-NM-max",
+    6,
+    0.005921697760682311,
+    0.00592,
+    true
+   ],
+   [
+    "EB",
+    "T4D3-EB-fig4topo-NM-max",
+    6,
+    0.00018021166031578773,
+    0.00018,
+    true
+   ],
+   [
+    "EBT",
+    "T4D3-EBT-fig4topo-NM-max",
+    6,
+    0.002454736704614491,
+    0.0024500000000000004,
+    true
+   ]
+  ],
+  "every printed value = certified margin to 3 significant digits": true,
+  "EBT bound: max_w (iota(1) - iota(-1)) and argmax": [
+   0.32993712898459154,
+   0.39037706094283386
+  ],
+  "orders of magnitude below DFQuAD (P25: one to three)": {
+   "general EB": 1.7001896283575653,
+   "general EBT": 1.3258559307247817,
+   "attack-only EB": 3.243009664586022,
+   "attack-only EBT": 1.7871601310199752
+  }
+ },
+ "7. P36 EB attack-only lower bound": {
+  "attack-only DAGs on 4 labelled arguments": 543,
+  "with x->t paths of both parities": 43,
+  "case 'x attacks t' (other paths <= 3, sum <= 9/16)": 37,
+  "case 'odd path x->a->b->t'": 6,
+  "neither case": 0,
+  "secant sums in the second case": [
+   "-l_p*(l_q - 1)",
+   "-l_p*l_q + l_p + l_q",
+   "-l_q*(l_p - 1)"
+  ],
+  "EB random-IS screen: curves / non-monotone": [
+   64500,
+   0
+  ],
+  "max d iota_e / d alpha": 0.24999943507730138,
+  "5-argument EB witness (T4D1-EB-AO-NM-n5)": [
+   0.0001804349239998837,
+   "iv60"
+  ]
+ },
+ "8. P36 asymmetric influence example": {
+  "graph": {
+   "att": [
+    [
+     "x",
+     "b"
+    ]
+   ],
+   "sup": [
+    [
+     "x",
+     "a"
+    ],
+    [
+     "a",
+     "t"
+    ],
+    [
+     "b",
+     "t"
+    ]
+   ],
+   "tau": {
+    "x": 0.5,
+    "t": 0.0,
+    "a": 0.0,
+    "b": 1.0
+   }
+  },
+  "FS(t) at 0, 0.35, 1 (exact)": [
+   "1/2",
+   "106151809/253118938",
+   "1/2"
+  ],
+  "as decimals": [
+   0.5,
+   0.4194,
+   0.5
+  ],
+  "margin": 0.08062478517510215,
+  "stored margin": 0.08062478517510215
+ },
+ "9. critic's findings next to TO CHECK (P21, P23)": {
+  "P21: support-only DAGs": 400,
+  "closed-form mismatches": 0,
+  "topic pairs": 5244,
+  "pairs whose difference changes strict sign twice": 0,
+  "P23: attack-only/support-only multitrees": 400,
+  "FS curves": 2155,
+  "non-affine curves": 0
+ }
+}
