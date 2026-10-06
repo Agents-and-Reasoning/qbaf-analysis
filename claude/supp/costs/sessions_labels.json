@@ -78,5 +78,9 @@
  "4209f1f3-25fb-4742-a37d-eda5ce9c21f3": {
   "task": "L0",
   "label": "L0 Lean tooling: elan, Mathlib cache, Tim's tests, lean-lsp-mcp; version trial blocked (orchestrator only)"
+ },
+ "2a22ee1d-0990-4270-803a-0f4ecc96012f": {
+  "task": "L1",
+  "label": "Lean pilot prototype on local branch claude/lean (v4.34.1): foundations, 15 figure QBAGs, 22 statements incl. both DFQuAD TO CHECK propositions (orchestrator only)"
  }
 }

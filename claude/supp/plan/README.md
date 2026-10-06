@@ -25,6 +25,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | Sync | R2 preview uploaded to Overleaf by KC; KC's Overleaf edits mirrored (P51) | done 2026-10-05 (48 blocks; preview = Overleaf download; `proposals/CHANGELOG.md`, Overleaf sync) |
 | Copy | nme-supp copied into the co-authors' repo as `claude/supp/`; notebooks self-contained | done 2026-10-05 (from `17861fa`; all notebooks re-executed in a standalone clone; see session log) |
 | L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | done 2026-10-05/06 (step 5 Mathlib v4.34.1 trial run on 2026-10-06 after KC allowed worktree creation: 8 errors in QBAF.lean, Semantics.lean blocked by a renamed module; trial disk size/smoke times not measured; `findings/L0_tooling.md`) |
+| L1 | Lean pilot, prototype before Tim's design decision (KC's go-ahead 2026-10-06): steps 1 and 2 and most of step 3 of `lean_formalisation.md` | done 2026-10-06 on the **local** branch `claude/lean` of Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`, Lean/Mathlib v4.34.1; nothing pushed): 22 statements by `\label` in `QBAFs/NME/Statements.lean`, incl. both DFQuAD propositions of KC's TO CHECK note; 15 figure QBAGs; report `QBAFs/NME/README.md` in that worktree |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -518,3 +519,28 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   smoke check ~5 s. Tim's 6 `.lean` tests pass; his pytest errors on Windows (bash not on PATH in PowerShell, backslash path
   stripped by bash): an adapted copy passes 75/75. Step 5 (version trial) was first blocked by the permission classifier; after KC added `Bash(git worktree add:*)` on 2026-10-06 it ran: Mathlib v4.34.1, cache served, `lake build` fails (8 errors in QBAF.lean, Semantics.lean blocked by the removed module `Mathlib.Algebra.BigOperators.Group.Finset`). Worktree `Lean-QBAFs-bump` left uncommitted. Lean-QBAFs untouched; three background commands were stopped by Claude Code (low memory).
   Report: `findings/L0_tooling.md`.
+- 2026-10-06 (L1; orchestrator only, no agent; Opus). Lean pilot as a prototype, at KC's request before Tim has settled
+  the design; KC chose "local branch only" for backup (local commits plus a git bundle in the session scratchpad). Worktree
+  `Research/Lean-QBAFs-nme`, branch `claude/lean` from Tim's `b26e32f`: one commit moves to Lean/Mathlib v4.34.1 (only
+  toolchain, lakefile, manifest; `.lake/packages` copied from the trial worktree), then a self-contained layer
+  `QBAFs/NME/` that does not import Tim's files: QBAG with τ separate from the arguments, modular semantics on multisets
+  iterated |Args| times (unique fixed point on acyclic QBAGs), the five semantics, one-sided-derivative contributions, the
+  three effects and their turn forms, paths/polarity/multitree-like/consistent polarity with `decide`-able criteria.
+  - **Proved** (axioms only propext, Classical.choice, Quot.sound): `lem:turn`; `prop:nonmon-psnonmon`(i) (any modular
+    semantics keeping isolated IS, FS in 𝕀) and (ii) (turn form); `prop:polarity-monotone`; `lem:five-semantics`;
+    `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` (five semantics, derivative form as stated);
+    `prop:five-monotonicity`; `lemma:dfquad-onepolarity`; `prop:dfquad-support-no-strong`;
+    `prop:dfquad-onepolarity-multitree`; the existence results of Sections 4.1–4.2 for DFQuAD, QE, SD-DFQuAD (turn form
+    for NM and weak, strong as stated); `rem:nm-min-size` upper bounds.
+  - **Figures:** 15 DFQuAD/QE/SD-DFQuAD figure QBAGs generated from the R2 TikZ (`scripts/nme/gen_figures.py`): exact
+    final strengths, printed values = exact rounded, topology by `decide`, effects at grid points.
+  - **Found:** no errors in the paper; three remarks in the report (domain reading of the hypotheses of
+    `prop:polarity-monotone`, the exponent in `prop:dfquad-support-no-strong`, FS ∈ 𝕀 in `prop:nonmon-psnonmon`(i)).
+  - **Version:** v4.34.1 despite the L0 recommendation, as lean-lsp-mcp refuses Lean < 4.24 (so the MCP never worked on
+    the pinned project) and the layer does not need Tim's files. `lake`/`lean` proxies copied to `~/.local/bin` so the MCP
+    server of a session started before elan finds them. `deriving Fintype` is broken in this Mathlib (explicit instances).
+  - **Size and cost:** 2,522 hand-written + 1,903 generated lines in about 75 minutes; about $15 at API list prices
+    (the plan estimated $180–430 for steps 1–3).
+  - **Next:** Tim reviews the design and `Statements.lean`; then the rest of step 3 (`prop:principle-based`,
+    `prop:monotonicity-counterexamples`, `prop:depth2`, `prop:depth-bounds`(i)), EB/EBT figures, ℚ/Float regression
+    tests, the bridge to Tim's semantics.
