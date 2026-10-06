@@ -90,5 +90,9 @@
  "4411c55a-d428-4347-8140-413c6a474afe": {
   "task": "R3",
   "label": "R3: Lean findings and a label into the proposals; what Lean checks in KC's TO CHECK note (orchestrator only)"
+ },
+ "c8030554-5c37-4dbf-b1f3-46064c5ffbcf": {
+  "task": "L3",
+  "label": "Lean L3 on claude/lean: prop:df-equivalence for QE and EB, contributions at single points for the DFQuAD/SD-DFQuAD figures (dual numbers, decide +kernel), prop:incoming-R; 38 statements; pushed (orchestrator only)"
  }
 }
