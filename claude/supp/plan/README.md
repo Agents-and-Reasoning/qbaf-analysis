@@ -68,8 +68,9 @@ written when it closes, so the next run completes it. Claude Code deletes transc
   the paper, planned in `plan/lean_formalisation.html` (same content in `.md`; since 2026-10-06 it opens with the pilot's
   status), first task `L0_tooling.md`. Claude's pilot is on the branch `claude/lean` (pushed at KC's request on
   2026-10-06; never `main`). Local folders: `Research/Lean-QBAFs` = checkout of `main` (Tim's code, v4.13.0-rc3);
-  `Research/Lean-QBAFs-nme` = git worktree of `claude/lean` (v4.34.1, the pilot); `Research/Lean-QBAFs-bump` = git
-  worktree of the L0 version trial (`claude/lean-bump-trial`, local only). All three are one repository.
+  `Research/Lean-QBAFs-nme` = git worktree of `claude/lean` (v4.34.1, the pilot); both are one repository. The L0
+  version-trial worktree `Research/Lean-QBAFs-bump` (local branch `claude/lean-bump-trial`) was removed on 2026-10-06 at
+  KC's request; its results are in `findings/L0_tooling.md`.
 - Both repos have a branch `claude/research` (pushed to origin as a backup). Commit there and
   push that branch at the end of each session. **Never push or merge into `main`.**
 

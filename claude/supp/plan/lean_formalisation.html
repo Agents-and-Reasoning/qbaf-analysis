@@ -57,7 +57,7 @@ nav a { margin-right: 14px; white-space: nowrap; }
 <a href="#gaps">What is missing</a>
 <a href="#decisions">Decisions for Tim</a>
 <a href="#scope">Pilot scope</a>
-<a href="#plan">Pilot plan and cost</a>
+<a href="#plan">Pilot plan</a>
 <a href="#after">After the pilot</a>
 <a href="#considerations">Considerations</a>
 </nav>
@@ -118,7 +118,7 @@ nav a { margin-right: 14px; white-space: nowrap; }
 </ol>
 
 <p class="note">The rest of this page is the plan as written on 2026-10-05, before the pilot.</p>
-<p>Formalising the paper on top of Lean-QBAFs is feasible. The whole paper would take about 7–12k lines of Lean, 16–34 agent sessions and $460–1,370 at API list prices. We propose starting with a pilot of results that need no real analysis (about $190–470, 1–2 weeks), once Tim has settled the design questions below.</p>
+<p>Formalising the paper on top of Lean-QBAFs is feasible. The whole paper would take about 7–12k lines of Lean and 16–34 agent sessions. We propose starting with a pilot of results that need no real analysis (about 1–2 weeks), once Tim has settled the design questions below.</p>
 
 <h2 id="gaps">What Lean-QBAFs has and what the paper needs</h2>
 <p>Tim's initial commit (b26e32f, about 1,000 lines, no <code>sorry</code>) gives a good base: the five semantics' aggregation and influence functions, their monotonicity lemmas (most of Lemma <code>lem:five-semantics</code>), and Float tests against QBAF-py. Four basic pieces are missing.</p>
@@ -183,36 +183,36 @@ nav a { margin-right: 14px; white-space: nowrap; }
 </ul>
 <p><strong>Not in the pilot:</strong> <code>prop:df-equivalence</code> and <code>prop:nonmon-psnonmon</code>(ii); <code>prop:qe-fig4</code>, <code>prop:eb6</code>, <code>prop:mt-shape</code>; the size lower bounds in <code>rem:nm-min-size</code>; <code>prop:depth-bounds</code>(ii)–(iii); <code>rem:kinks</code>; <code>prop:principle-based</code> (no analysis, but heavy graph surgery with fresh arguments).</p>
 
-<h2 id="plan">Pilot plan and cost</h2>
-<p>The pilot takes 7–13 agent sessions, $190–470 and about 1–2 weeks. Costs are at API list prices, the same basis as <code>claude/supp/costs/COSTS.md</code> in the notebook repo, where the project so far totals $388. Each step ends with a check-in, and we can stop after any of them.</p>
+<h2 id="plan">Pilot plan</h2>
+<p>The pilot takes 7–13 agent sessions and about 1–2 weeks. Each step ends with a check-in, and we can stop after any of them.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Step</th><th>Content</th><th class="num">Sessions</th><th class="num">Cost (USD)</th></tr></thead>
+<thead><tr><th>Step</th><th>Content</th><th class="num">Sessions</th></tr></thead>
 <tbody>
-<tr><td>0. Tooling</td><td>Lean and the Mathlib cache on KC's laptop; a Lean MCP server (goal states, lemma search) for the agents; Tim's repo built and tested; the Lean version moved if Tim agrees. Task file: <code>claude/supp/plan/L0_tooling.md</code></td><td class="num">1–2</td><td class="num">10–40</td></tr>
-<tr><td>1. Foundations</td><td>QBAG with real τ, paths and polarity, topology predicates, iterative semantics and its fixed point, Principle 1, contributions, the three effects and their turn forms</td><td class="num">2–4</td><td class="num">60–150</td></tr>
-<tr><td>2. Examples</td><td>The 13 figure QBAGs under DFQuAD, QE and SD-DFQuAD, with Lean files generated from the certified witnesses in <code>claude/supp/findings/*_witnesses.json</code></td><td class="num">1–2</td><td class="num">30–80</td></tr>
-<tr><td>3. Structural results</td><td>The no-analysis rows of the table above</td><td class="num">3–5</td><td class="num">90–200</td></tr>
-<tr><td>Stretch</td><td>EB and EBT examples with bounds on exp; the derivative lemma</td><td class="num">1–3</td><td class="num">30–100</td></tr>
+<tr><td>0. Tooling</td><td>Lean and the Mathlib cache on KC's laptop; a Lean MCP server (goal states, lemma search) for the agents; Tim's repo built and tested; the Lean version moved if Tim agrees. Task file: <code>claude/supp/plan/L0_tooling.md</code></td><td class="num">1–2</td></tr>
+<tr><td>1. Foundations</td><td>QBAG with real τ, paths and polarity, topology predicates, iterative semantics and its fixed point, Principle 1, contributions, the three effects and their turn forms</td><td class="num">2–4</td></tr>
+<tr><td>2. Examples</td><td>The 13 figure QBAGs under DFQuAD, QE and SD-DFQuAD, with Lean files generated from the certified witnesses in <code>claude/supp/findings/*_witnesses.json</code></td><td class="num">1–2</td></tr>
+<tr><td>3. Structural results</td><td>The no-analysis rows of the table above</td><td class="num">3–5</td></tr>
+<tr><td>Stretch</td><td>EB and EBT examples with bounds on exp; the derivative lemma</td><td class="num">1–3</td></tr>
 </tbody></table></div>
 <p>What the pilot delivers:</p>
 <ul>
 <li>One <code>Statements.lean</code> that states every result covered, named by its LaTeX <code>\label</code> (numbers keep shifting), with the proofs in other files.</li>
 <li><code>#print axioms</code> for each theorem, showing no <code>sorry</code> and no <code>native_decide</code>.</li>
 <li>Float regression tests of the iterative semantics against QBAF-py, on the 194 certified witnesses of T3.</li>
-<li>A measured cost per proved line, from which we re-estimate the rest of the paper.</li>
+<li>A measured number of proved lines per session, from which we re-estimate the rest of the paper.</li>
 </ul>
 
 <h2 id="after">After the pilot</h2>
-<p>The rest of the paper adds 9–21 sessions and $270–900. With the pilot, the whole paper comes to 16–34 sessions, $460–1,370 and 2–4 weeks. These figures are ±50% until the pilot has measured real costs.</p>
+<p>The rest of the paper adds 9–21 sessions. With the pilot, the whole paper comes to 16–34 sessions and 2–4 weeks. These figures are ±50% until the pilot has measured real effort.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Phase</th><th>Content</th><th class="num">Sessions</th><th class="num">Cost (USD)</th></tr></thead>
+<thead><tr><th>Phase</th><th>Content</th><th class="num">Sessions</th></tr></thead>
 <tbody>
-<tr><td>EB and EBT</td><td>The 9 EB and EBT figure QBAGs and the derivative lemma, if not done as pilot stretch goals</td><td class="num">1–3</td><td class="num">30–100</td></tr>
-<tr><td>Any modular semantics</td><td><code>prop:principle-based</code>, then <code>prop:no-nmn-consistent-polarity</code> and <code>prop:nonmon-psnonmon</code>(i) for any modular semantics, not only the five</td><td class="num">2–4</td><td class="num">60–150</td></tr>
-<tr><td>Regularity</td><td><code>prop:df-equivalence</code> (strengths are piecewise analytic with finitely many kinks), hence <code>prop:nonmon-psnonmon</code>(ii) and the derivative forms of all example results. This is the riskiest phase: real-analysis proofs are where Claude is weakest in Lean</td><td class="num">3–8</td><td class="num">100–400</td></tr>
-<tr><td>Analytic results</td><td><code>prop:qe-fig4</code>, <code>prop:eb6</code>, <code>prop:mt-shape</code>, the size lower bounds in <code>rem:nm-min-size</code>, <code>prop:depth-bounds</code>(ii)–(iii) (part iii is only a sketch in the paper), <code>rem:kinks</code></td><td class="num">3–6</td><td class="num">80–250</td></tr>
+<tr><td>EB and EBT</td><td>The 9 EB and EBT figure QBAGs and the derivative lemma, if not done as pilot stretch goals</td><td class="num">1–3</td></tr>
+<tr><td>Any modular semantics</td><td><code>prop:principle-based</code>, then <code>prop:no-nmn-consistent-polarity</code> and <code>prop:nonmon-psnonmon</code>(i) for any modular semantics, not only the five</td><td class="num">2–4</td></tr>
+<tr><td>Regularity</td><td><code>prop:df-equivalence</code> (strengths are piecewise analytic with finitely many kinks), hence <code>prop:nonmon-psnonmon</code>(ii) and the derivative forms of all example results. This is the riskiest phase: real-analysis proofs are where Claude is weakest in Lean</td><td class="num">3–8</td></tr>
+<tr><td>Analytic results</td><td><code>prop:qe-fig4</code>, <code>prop:eb6</code>, <code>prop:mt-shape</code>, the size lower bounds in <code>rem:nm-min-size</code>, <code>prop:depth-bounds</code>(ii)–(iii) (part iii is only a sketch in the paper), <code>rem:kinks</code></td><td class="num">3–6</td></tr>
 </tbody></table></div>
-<p>At the scale of the heaviest past sessions, the whole paper means roughly 0.7–2 billion tokens processed, mostly cache reads, and 5–10 million output tokens. The search claims (“the largest depths we found”), the intuitions and the plots cannot be formalised.</p>
+<p>The search claims (“the largest depths we found”), the intuitions and the plots cannot be formalised.</p>
 
 <h2 id="considerations">Considerations</h2>
 <ul>
@@ -221,7 +221,6 @@ nav a { margin-right: 14px; white-space: nowrap; }
 <li><strong>Machine.</strong> KC's laptop (4 cores, 16 GB RAM) is fine with the Mathlib cache and runs about two Lean processes at a time, so at most two agents in parallel. Building Mathlib from source would take many hours. Cloud sessions are possible, but each one has to set up Lean again.</li>
 <li><strong>Moving paper.</strong> We formalise a dated snapshot of the Overleaf source (R2 as of 2026-10-05) and refer to results by <code>\label</code>.</li>
 <li><strong>Findings for the paper.</strong> Formalising usually finds gaps, as T2 and T6 did. Likely spots: what “modular semantics” means exactly in <code>prop:nonmon-psnonmon</code>(i) and <code>prop:principle-based</code>, and the sketched proofs of <code>prop:df-equivalence</code> and <code>prop:depth-bounds</code>(iii). Paper changes follow the usual marking; a Lean-checked result can replace its red TO CHECK.</li>
-<li><strong>Budget.</strong> T3 and T4 both stopped at a spend limit, so each step gets its own cap.</li>
 <li><strong>Licence.</strong> Lean-QBAFs is GPL-3.0, and the new files would be too.</li>
 </ul>
 
