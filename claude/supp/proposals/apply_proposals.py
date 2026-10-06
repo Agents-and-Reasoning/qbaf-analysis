@@ -18,6 +18,9 @@ Overleaf sync (2026-10-05): KC uploaded preview/main.tex to Overleaf and then ed
 "overleaf" mirror such edits by the authors verbatim: they need no marking and leave no "% OLD" comment. The base
 stays the authors' draft of 2026-10-01 (overleaf-snapshot/main.tex); the newest Overleaf download sits in a dated
 folder (overleaf-snapshot/<date>/main.tex), and the script reports whether preview/main.tex equals it.
+
+Revision R3 (2026-10-06): a \\label cannot be orange. A part of a block of kind "label" may therefore hold only
+"\\label{...} % Claude: <why>", and needs no other marking.
 """
 from __future__ import annotations
 
@@ -41,6 +44,7 @@ HEADER = re.compile(r"^%% ---- (P\d+): (.*?)\s+\[status: (.*?)\]\s+source: (.*)$
 LOCATION = re.compile(r'^%% Location: (after|before|replace) (line|lines|text) "(.*?)"'
                       r'(?: (to|following) "(.*?)")?\s*(?:\((.*)\))?\s*$')
 MARKS = ("\\claude{", "\\textcolor{orange}", "\\color{orange}", "\\KC{", "\\textcolor{red}{TO CHECK")
+LABEL_PART = re.compile(r"\\label\{[^}]+\} *% Claude: .+")   # R3: a part of kind "label" holds only this
 
 
 class ProposalError(Exception):
@@ -190,7 +194,8 @@ def build(blocks, text):
                 raise ProposalError(f"{blk.pid} part {j + 1}: empty body")
             moved = blk.kind.startswith("move") and all(ln.startswith(("% KC:", "% OLD (")) for ln in part.body.splitlines())
             authors = blk.kind.startswith("overleaf")      # an edit the authors made in Overleaf, mirrored verbatim
-            if not moved and not authors and not any(mk in part.body for mk in MARKS):
+            label = blk.kind.startswith("label") and LABEL_PART.fullmatch(part.body.strip())   # R3: invisible \label
+            if not moved and not authors and not label and not any(mk in part.body for mk in MARKS):
                 raise ProposalError(f"{blk.pid} part {j + 1}: no orange marking")
             keep_old = not blk.kind.startswith(("move", "overleaf"))
             s, e, rep, lineno, extra = resolve(part, text, spans, blk.pid, keep_old=keep_old)

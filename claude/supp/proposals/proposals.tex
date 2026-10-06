@@ -61,6 +61,14 @@
 % KC's edits verbatim: its kind is "overleaf" and its status AUTHORS (an edit by the authors, not a proposal), so
 % it carries no marking and leaves no "% OLD" comment. apply_proposals.py reports whether preview/main.tex equals
 % the newest Overleaf download. It must, so that a later revision can again be uploaded as a whole main.tex.
+%
+% Revision R3 (2026-10-06, KC's go-ahead; log in proposals/CHANGELOG.md): fixes from the Lean pilot (branch claude/lean
+% of Lean-QBAFs, QBAFs/NME/README.md, "Findings for the paper"). New blocks P52 (final strengths lie in I) and P53 (a
+% \label for the corollary of Sec. 4.2, which the Lean statements cite by label); additions to P34, P36, P39 and to
+% KC's TO CHECK note in P44 (KC's sentence kept as it is). A \label cannot be orange: a part of kind "label" holds only
+% \label{...} followed by a "% Claude: ..." comment, and apply_proposals.py and r2_checks.py accept exactly that.
+% Where R3 replaces Claude's own text that is already in Overleaf (P39), the old text stays in the block as a comment
+% "% OLD (P<k>, R3): ...", as for the authors' text.
 % =====================================================================================================
 
 
@@ -208,6 +216,13 @@ Support-only multitree & \cmark & \textcolor{orange}{\xmark} & \cmark & \cmark &
 %% Witnesses: none
 %% Old: \item $G \setminus \{(\argx, \argy)\} := (\Args, \tau, \Att \setminus \{(\argx, \argy), \Supp \setminus \{(\argx, \argy)\}\})$.
     \item $G \setminus \{(\argx, \argy)\} := (\Args, \tau, \Att \setminus \{(\argx, \argy)\textcolor{orange}{\}}, \Supp \setminus \{(\argx, \argy)\})$ \claude{(the QBAG obtained from $G$ by removing the edge $(\argx, \argy)$)}.
+
+
+%% ---- P52: Preliminaries: final strengths lie in I (R3; the Lean pilot needs it for Prop 3.2(i), prop:principle-based and prop:depth2, whose proofs use it)  [status: EDITORIAL]  source: Lean-QBAFs branch claude/lean, QBAFs/NME/README.md ("Findings for the paper"; hypothesis FSInI)
+%% Location: after text "A gradual semantics $\sigma$ updates IS to FS" (Section 2)
+%% Kind: insert
+%% Witnesses: none
+ \claude{in $\interval$}
 
 
 %% ---- P47: Table 2: the Top aggregation is written a instead of alpha (R2)  [status: EDITORIAL]  source: proposals/REVIEW.md sec. 3 item 6
@@ -372,6 +387,13 @@ Monotonicity (Principle~\ref{principle:monotonicity}) alone does not prevent non
 \claude{How small can such QBAGs be? Under DFQuAD, SD-DFQuAD and EBT, three arguments suffice, even attack-only (Figure~\ref{fig:nm-min-3} in the appendix); under QE and EB, four arguments are needed and suffice, and under EB five in attack-only QBAGs (Remark~\ref{rem:nm-min-size} and Figure~\ref{fig:nm-min-45} in the appendix). Under QE, the shape of the QBAG matters as well: if every path from $\argx$ to $\argt$ has length $2$ and $\argx$ is the only parent of the arguments in between, the FS of $\argt$ is monotone in the IS of $\argx$, whatever the polarities (Proposition~\ref{prop:depth2} in the appendix), so the nonmonotonic effect of Figure~\ref{fig:intro} has no QE analogue. On the topology of Figure~\ref{fig:attack-only-dfquad}, QE has a nonmonotonic effect only for some IS (Proposition~\ref{prop:qe-fig4} in the appendix), and a small one: in the best case we found, the FS of $\argt$ rises and falls back by $4.7 \cdot 10^{-3}$, against $0.25$ under DFQuAD (Figure~\ref{fig:nm-qe-fig4}).}
 
 
+%% ---- P53: Section 4.2: a label for the corollary, which the Lean statements cite by label (R3)  [status: EDITORIAL]  source: Lean-QBAFs branch claude/lean, QBAFs/NME/Statements.lean (corollary_pnm_attackonly)
+%% Location: after text "\begin{corollary}" (Section 4.2)
+%% Kind: label (invisible in the PDF, so marked by the comment that follows it)
+%% Witnesses: none
+\label{cor:pnm-attackonly} % Claude: label added for the Lean formalisation (R3)
+
+
 %% ---- P21: DFQuAD, support-only: no strong effect (resolves the open question of Sec. 4.2; R2: in place, the TO CHECK is now in P44)  [status: PROVED]  source: findings/T1_audit.md sec. 4 (C2), T3_B1.md sec. 1.2 (Lemma A1, Cor A2, Thm A), sec. 2 (Fig 5: 7/27, 17/27); T3_B3.md S2
 %% Location: replace lines "As we could not find a corresponding example" to "\tnote{ideally TODO" (Section 4.2)
 %% Kind: replace in place (the sentence and the note); insert (proposition)
@@ -427,11 +449,11 @@ An intuitive \textcolor{orange}{rationale} for
 \claude{How large can these effects be? Measured by their \emph{depth}, i.e.\ how far the FS of $\argt$ moves against the direction it takes elsewhere (Proposition~\ref{prop:depth-bounds} in the appendix), they differ widely between semantics: in the QBAGs with up to six arguments that we searched, the largest nonmonotonic effects we found have depth $1$ under DFQuAD but $0.020$ under EB, and in attack-only QBAGs $0.58$ under DFQuAD but $3.3 \cdot 10^{-4}$ under EB, so in small graphs the effects under EB and EBT are one to three orders of magnitude smaller than under DFQuAD (Table~\ref{table:depths} in the appendix). The ranking is not a matter of the aggregation function alone: under the sum-based QE and EB semantics, the depth can be made arbitrarily close to $1$ by adding arguments, whereas under SD-DFQuAD and EBT it is at most $1/2$ and $0.33$ in QBAGs of any size (Proposition~\ref{prop:depth-bounds}).}
 
 
-%% ---- P44: Appendix: what KC has not checked (R1; R2: KC's red TO CHECK notes on Prop 3.2(ii), Prop 4.7 and Prop 4.9 of the preview merged here, at KC's request)  [status: EDITORIAL]  source: KC's request (R1, follow-up; R2)
+%% ---- P44: Appendix: what KC has not checked (R1; R2: KC's red TO CHECK notes on Prop 3.2(ii), Prop 4.7 and Prop 4.9 of the preview merged here, at KC's request; R3: what the Lean pilot checks, at KC's request, KC's sentence unchanged)  [status: EDITORIAL]  source: KC's request (R1, follow-up; R2)
 %% Location: before line "The appendix contains all proofs of negative results" (Appendix)
 %% Kind: insert
 %% Witnesses: none
-\textcolor{red}{TO CHECK: KC has not checked part (ii) of Proposition~\ref{prop:nonmon-psnonmon} and its proof, Propositions~\ref{prop:dfquad-support-no-strong} and~\ref{prop:dfquad-onepolarity-multitree} and their proofs, or anything in this appendix except Lemma~\ref{lem:turn}; all of these would need Lean.}
+\textcolor{red}{TO CHECK: KC has not checked part (ii) of Proposition~\ref{prop:nonmon-psnonmon} and its proof, Propositions~\ref{prop:dfquad-support-no-strong} and~\ref{prop:dfquad-onepolarity-multitree} and their proofs, or anything in this appendix except Lemma~\ref{lem:turn}; all of these would need Lean. \claude{Most of them check out in Claude's Lean~4 formalisation (a pilot, not yet reviewed by the authors; branch \texttt{claude/lean} of the Lean-QBAFs repository), with nonmonotonic and weak pseudo-nonmonotonic effects in their derivative-free form: part (ii) of Proposition~\ref{prop:nonmon-psnonmon}; Propositions~\ref{prop:dfquad-support-no-strong} and~\ref{prop:dfquad-onepolarity-multitree} as stated; and, in this appendix, the examples of all figures (printed values and claimed effects), Lemmas~\ref{lem:turn}, \ref{lem:five-semantics} and~\ref{lemma:dfquad-onepolarity}, Propositions~\ref{prop:polarity-monotone}, \ref{prop:five-monotonicity}, \ref{prop:principle-based} (with the proof of Proposition~\ref{prop:no-nmn-consistent-polarity} built on it), \ref{prop:monotonicity-counterexamples} and~\ref{prop:depth2} (with the example after it on the function $h$), the upper bounds in Remark~\ref{rem:nm-min-size}, and Proposition~\ref{prop:depth-bounds} up to (i). Not yet in Lean: the direction of Proposition~\ref{prop:df-equivalence} from turns to derivatives, with the regularity it rests on, and Remark~\ref{rem:kinks}; the QE examples after Proposition~\ref{prop:depth2}; Propositions~\ref{prop:qe-fig4}, \ref{prop:mt-shape}, \ref{prop:eb6} and~\ref{prop:incoming-R}; the lower bounds in Remark~\ref{rem:nm-min-size}; Proposition~\ref{prop:depth-bounds}(ii) and (iii); and Table~\ref{table:depths}.}}
 
 
 %% ---- P26: Appendix introduction: mention the further proofs; what "set ..., then ..." means (R2)  [status: EDITORIAL]  source: (this file); proposals/REVIEW.md sec. 3 item 17
@@ -667,12 +689,12 @@ Contributions need not exist everywhere, and under DFQuAD, SD-DFQuAD and EBT a c
 \end{remark}}
 
 
-%% ---- P34: Appendix: Prop 4.1 without the principle (T6: the fallback of P16; R2: used in P48 for incoming edges), the hypotheses for the five semantics, monotonicity of the five semantics (for P8, P16, P17)  [status: PROVED]  source: findings/T2_C2.md sec. 2-5 (L1, Thm T1, C1-C4, L4), sec. 6.5 (P10)
+%% ---- P34: Appendix: Prop 4.1 without the principle (T6: the fallback of P16; R2: used in P48 for incoming edges), the hypotheses for the five semantics, monotonicity of the five semantics (for P8, P16, P17; R3: the hypotheses of prop:polarity-monotone are read on strengths in I, as in the Lean pilot)  [status: PROVED]  source: findings/T2_C2.md sec. 2-5 (L1, Thm T1, C1-C4, L4), sec. 6.5 (P10)
 %% Location: before line "\end{document}" (Appendix, end)
 %% Kind: new appendix item
 %% Witnesses: none
 \claude{\begin{proposition}\label{prop:polarity-monotone}
-Let $\fs$ be a modular semantics whose aggregation function is non-decreasing in the final strengths of supporters and non-increasing in those of attackers, and whose influence function maps into $\interval$ and is non-decreasing in the aggregate and in the initial strength. Let $\argx, \argt \in \Args$. If $\argt \neq \argx$ and there is no path from $\argx$ to $\argt$, then $f_{\argt}$ is constant; if all paths from $\argx$ to $\argt$ are even, $f_{\argt}$ is non-decreasing; if all are odd, $f_{\argt}$ is non-increasing.
+Let $\fs$ be a modular semantics whose aggregation function is non-decreasing in the final strengths of supporters and non-increasing in those of attackers, and whose influence function maps into $\interval$ and is non-decreasing in the aggregate and in the initial strength (strengths ranging over $\interval$, and aggregates over the values of the aggregation function on such strengths). Let $\argx, \argt \in \Args$. If $\argt \neq \argx$ and there is no path from $\argx$ to $\argt$, then $f_{\argt}$ is constant; if all paths from $\argx$ to $\argt$ are even, $f_{\argt}$ is non-decreasing; if all are odd, $f_{\argt}$ is non-increasing.
 \end{proposition}
 \begin{proof}
 For $\argz \in \Args$ let $P(\argz) \subseteq \{\mathrm{even}, \mathrm{odd}\}$ be the set of polarities of the paths from $\argx$ to $\argz$; the path of length $0$ gives $P(\argx) = \{\mathrm{even}\}$, and by acyclicity there is no other path from $\argx$ to $\argx$. Fix $a \leq b$ in $\interval$ and write $\fs^a$, $\fs^b$ for the final strengths of $G_{\leftarrow \is(\argx) = a}$ and $G_{\leftarrow \is(\argx) = b}$. We show by induction along a topological order that $\fs^a(\argz) = \fs^b(\argz)$ if $P(\argz) = \emptyset$, $\fs^a(\argz) \leq \fs^b(\argz)$ if $P(\argz) = \{\mathrm{even}\}$, and $\fs^a(\argz) \geq \fs^b(\argz)$ if $P(\argz) = \{\mathrm{odd}\}$; nothing is claimed if $P(\argz)$ has two elements.
@@ -726,7 +748,7 @@ The values are direct computations. (a) Let $(\argy, \argx)$ be the only outgoin
 \end{proof}}
 
 
-%% ---- P36: Appendix: depth-2 cancellation (earlier Prop 10, corrected), the QE criterion for the Fig 4 topology (earlier Prop 12, corrected), minimal sizes (for P18; T6: no history sentences, a human proof of the EB attack-only lower bound)  [status: PROVED; earlier Prop 10's Definition too weak (REFUTED as stated), its "Methodological consequence" REFUTED]  source: findings/T4_D1.md sec. 3.1-3.2 (Def S, Theorem A), 2 (I1, I6), 1, 3.4 (Lemma S), 3.8; T4_D2.md sec. 1.1 (Prop 12'); T3_B2a.md sec. 3 (Remark NM3); T6: proposals/REVIEW.md (P36), nme-nb/claude/T6_worker.ipynb
+%% ---- P36: Appendix: depth-2 cancellation (earlier Prop 10, corrected; R3: why u >= 0 in its proof, from the Lean pilot), the QE criterion for the Fig 4 topology (earlier Prop 12, corrected), minimal sizes (for P18; T6: no history sentences, a human proof of the EB attack-only lower bound)  [status: PROVED; earlier Prop 10's Definition too weak (REFUTED as stated), its "Methodological consequence" REFUTED]  source: findings/T4_D1.md sec. 3.1-3.2 (Def S, Theorem A), 2 (I1, I6), 1, 3.4 (Lemma S), 3.8; T4_D2.md sec. 1.1 (Prop 12'); T3_B2a.md sec. 3 (Remark NM3); T6: proposals/REVIEW.md (P36), nme-nb/claude/T6_worker.ipynb
 %% Location: before line "\end{document}" (Appendix, end)
 %% Kind: new appendix item
 %% Witnesses: T4D1-QE-L2-NM-n5, T4D1-SUMasym-L2P-NM-n4, T4D1-EB-L2-NM-n4, T4D1-QE-FAN3-NM-n6, T4D1-QE-AO-NM-n4, T4D1-EB-AO-NM-n5, T4D2-QE-AO-NM-p12-best
@@ -734,7 +756,7 @@ The values are direct computations. (a) Let $(\argy, \argx)$ be the only outgoin
 Let $\fs$ be a modular semantics with sum aggregation and an influence function of the form $\iota_w(\alpha) = w + A(w)h(\alpha)$ for $\alpha \geq 0$ and $\iota_w(\alpha) = w - B(w)h(-\alpha)$ for $\alpha \leq 0$, where $h: [0, \infty) \rightarrow \mathbb{R}$ is non-decreasing with $h(0) = 0$, $A, B \geq 0$, and $\iota_w(\alpha)$ is non-decreasing in $w$; for instance QE, with $h(z) = z^2/(1 + z^2)$, $A(w) = 1 - w$ and $B(w) = w$. Let $\argx \neq \argt$ be such that every path from $\argx$ to $\argt$ has length $2$ and $\argx$ is the only parent of every argument in between. Then $f_{\argt}$ is monotone.
 \end{proposition}
 \begin{proof}
-Let $M$ be the set of arguments in between, and for $\mathsf{m} \in M$ let $s_{\mathsf{m}} = +1$ if $\argx$ supports $\mathsf{m}$ and $-1$ if it attacks it, and $e_{\mathsf{m}} = \pm 1$ likewise for the edge from $\mathsf{m}$ to $\argt$. The parents of $\argx$ are not reachable from $\argx$, so $u := \fs(\argx) = \iota_s(\alpha_{\argx})$ with a constant aggregate; it is non-decreasing in $s = \is(\argx)$, and $u \geq 0$. For $\mathsf{m} \in M$ the aggregate is $s_{\mathsf{m}} u$, so $\fs(\mathsf{m}) = \is(\mathsf{m}) + s_{\mathsf{m}}\psi_{\mathsf{m}} h(u)$ with $\psi_{\mathsf{m}} = A(\is(\mathsf{m}))$ if $s_{\mathsf{m}} = +1$ and $\psi_{\mathsf{m}} = B(\is(\mathsf{m}))$ otherwise. Every parent of $\argt$ that is reachable from $\argx$ lies in $M$, and $\argx$ is not a parent of $\argt$, so the aggregate of $\argt$ is $K + C h(u)$ with constants $K$ and $C = \sum_{\mathsf{m} \in M} e_{\mathsf{m}} s_{\mathsf{m}} \psi_{\mathsf{m}}$. As $h(u)$ is non-decreasing in $s$, the aggregate of $\argt$, and hence $f_{\argt}$, is monotone in $s$.
+Let $M$ be the set of arguments in between, and for $\mathsf{m} \in M$ let $s_{\mathsf{m}} = +1$ if $\argx$ supports $\mathsf{m}$ and $-1$ if it attacks it, and $e_{\mathsf{m}} = \pm 1$ likewise for the edge from $\mathsf{m}$ to $\argt$. The parents of $\argx$ are not reachable from $\argx$, so $u := \fs(\argx) = \iota_s(\alpha_{\argx})$ with a constant aggregate; it is non-decreasing in $s = \is(\argx)$, and $u \geq 0$, as final strengths lie in $\interval$. For $\mathsf{m} \in M$ the aggregate is $s_{\mathsf{m}} u$, so $\fs(\mathsf{m}) = \is(\mathsf{m}) + s_{\mathsf{m}}\psi_{\mathsf{m}} h(u)$ with $\psi_{\mathsf{m}} = A(\is(\mathsf{m}))$ if $s_{\mathsf{m}} = +1$ and $\psi_{\mathsf{m}} = B(\is(\mathsf{m}))$ otherwise. Every parent of $\argt$ that is reachable from $\argx$ lies in $M$, and $\argx$ is not a parent of $\argt$, so the aggregate of $\argt$ is $K + C h(u)$ with constants $K$ and $C = \sum_{\mathsf{m} \in M} e_{\mathsf{m}} s_{\mathsf{m}} \psi_{\mathsf{m}}$. As $h(u)$ is non-decreasing in $s$, the aggregate of $\argt$, and hence $f_{\argt}$, is monotone in $s$.
 \end{proof}
 None of the assumptions can be dropped. The same function $h$ has to serve both signs of the aggregate: with $h(z) = z^2/(1 + z^2)$ for $\alpha \geq 0$ but $h(z) = z/(1 + z)$ for $\alpha \leq 0$ (and $A(w) = 1 - w$, $B(w) = w$), the FS of $\argt$ is $0.5$, $0.419$ and $0.5$ at $\is(\argx) = 0$, $0.35$ and $1$ in the QBAG in which $\argx$ supports $\arga$ and attacks $\argb$, $\arga$ and $\argb$ support $\argt$, $\is(\argt) = \is(\arga) = 0$ and $\is(\argb) = 1$. Under QE, a nonmonotonic effect occurs if some source attaches differently to the arguments in between (five arguments), if the paths have different lengths (Section~\ref{subsec:nonmonotonic-effects}), or if they all have length $3$ (six arguments). Under EB, whose influence function is not of the above form, it occurs already in a four-argument QBAG of the same shape (Figure~\ref{fig:nm-min-45}(c, d)).
 
@@ -796,14 +818,15 @@ With one supporter and one attacker, the aggregate of $\argt$ is $s - p$ for $s 
 For DFQuAD on this topology, a strong effect occurs iff the values of $f_{\argt} - f_{\argtt}$ at $0$, at $p$ or at $q$, and at $1$ alternate in sign; Figure~\ref{fig:tree-like-dfquad} attains the best margin for its IS, $0.02$ at $(0, 0.8, 1)$.}
 
 
-%% ---- P39: Appendix: bounds on the depth of nonmonotonic effects; table of the largest depths found (T6: the numbers of P25) (for P25)  [status: PROVED (bounds; (iii) as a sketch); table: CERTIFIED (lower bounds), EVIDENCE (optimality)]  source: findings/T4_D3.md sec. 1 (Def M, Lemma D1), 2.1-2.3 (Prop U items 2, 4; Prop A(a)), 3, 4, 6; T4_D1.md (EB 6-argument witness); T6: nme-nb/claude/T6_worker.ipynb
+%% ---- P39: Appendix: bounds on the depth of nonmonotonic effects; table of the largest depths found (T6: the numbers of P25) (for P25; R3: sup and inf instead of max and min, and the case t = x in the proof, from the Lean pilot)  [status: PROVED (bounds; (iii) as a sketch); table: CERTIFIED (lower bounds), EVIDENCE (optimality)]  source: findings/T4_D3.md sec. 1 (Def M, Lemma D1), 2.1-2.3 (Prop U items 2, 4; Prop A(a)), 3, 4, 6; T4_D1.md (EB 6-argument witness); T6: nme-nb/claude/T6_worker.ipynb
 %% Location: before line "\end{document}" (Appendix, end)
 %% Kind: new appendix item
 %% Witnesses: T3B2a-QE-n3-001, T3B2a-EB-n3-023, T4D3-QE-gen-NM-n6, T4D3-DFQuAD-gen-NM-n5, T4D3-SD-DFQuAD-gen-NM-n6, T4D1-EB-DIR-NM-n6, T4D3-EBT-gen-NM-n6, T4D3-QE-AO-NM-n6, T4D3-DFQuAD-AO-NM-n6, T4D3-SD-DFQuAD-AO-NM-n3, T4D3-EB-AO-NM-n6, T4D3-EBT-AO-NM-n3, T4D3-QE-gen-strong-n5, T4D3-DFQuAD-gen-strong-n5, T4D3-SD-DFQuAD-gen-strong-n5, T4D3-EB-gen-strong-n5, T4D3-EBT-gen-strong-n5, T4D3-QE-fig4topo-NM-max, T4D3-DFQuAD-fig4topo-NM-exact, T4D3-SD-DFQuAD-fig4topo-NM-max, T4D3-EB-fig4topo-NM-max, T4D3-EBT-fig4topo-NM-max
 % CLAUDE: Prop U.4 of T4_D3 (fixed-point argument, 10 lines) improves the EBT bound in (ii) to 0.1324
 % (0.0230 for attack-only QBAGs); propose it if the authors want the sharper number in the Discussion.
 \claude{\begin{proposition}\label{prop:depth-bounds}
-For $f: \interval \rightarrow \mathbb{R}$, let its \emph{depth} be $D(f) := \min\{R^+(f), R^-(f)\}$, where $R^+(f)$ and $R^-(f)$ are the suprema of $\max\{0, f(b) - f(a)\}$ and of $\max\{0, f(a) - f(b)\}$ over $a < b$ in $\interval$. Then $D(f_{\argt}) > 0$ iff $f_{\argt}$ is not monotone, and $D(f_{\argt}) \leq \max f_{\argt} - \min f_{\argt}$. Moreover:
+For $f: \interval \rightarrow \mathbb{R}$, let its \emph{depth} be $D(f) := \min\{R^+(f), R^-(f)\}$, where $R^+(f)$ and $R^-(f)$ are the suprema of $\max\{0, f(b) - f(a)\}$ and of $\max\{0, f(a) - f(b)\}$ over $a < b$ in $\interval$. Then $D(f_{\argt}) > 0$ iff $f_{\argt}$ is not monotone, and $D(f_{\argt}) \leq \sup f_{\argt} - \inf f_{\argt}$. Moreover:
+% OLD (P39, R3): $D(f_{\argt}) \leq \max f_{\argt} - \min f_{\argt}$
 \begin{enumerate*}[label=(\roman*)]
 \item under SD-DFQuAD, $D(f_{\argt}) \leq 1/2$;
 \item under EBT, $D(f_{\argt}) < 0.33$;
@@ -811,7 +834,8 @@ For $f: \interval \rightarrow \mathbb{R}$, let its \emph{depth} be $D(f) := \min
 \end{enumerate*}
 \end{proposition}
 \begin{proof}
-A function is not monotone iff it has both a rise and a fall, and every rise and every fall is at most $\max f - \min f$. (i) The product aggregate lies in $[-1, 1]$, and the 1-Max influence is non-decreasing in the aggregate with $\iota_w(1) - \iota_w(-1) = \frac{1+w}{2} - \frac{w}{2} = \frac12$, so $f_{\argt}$ takes values in an interval of length $1/2$. (ii) The top aggregate lies in $[-1, 1]$, and $\iota^e_w(1) - \iota^e_w(-1) = (1 - w^2)\,w\,(e - e^{-1})/((1 + w/e)(1 + we))$, whose maximum over $w \in [0,1]$ is $0.32994$ (at $w \approx 0.39$). (iii) Sketch: take arguments $\argu$, $\mathsf{v}$ such that $f_{\argu} - f_{\mathsf{v}}$ has a turn of margin $\mu > 0$ at $s_1 < s_2 < s_3$, say a peak (for a valley, exchange $\argu$ and $\mathsf{v}$; e.g.\ under QE: $\argx$ attacks $\argu$ and $\mathsf{v}$, $\argu$ supports $\mathsf{v}$, $\is(\argu) = 0.96$, $\is(\mathsf{v}) = 0$; under EB: $\argx$ supports $\argu$ and $\mathsf{v}$, $\is(\argu) = 0.13$, $\is(\mathsf{v}) = 0.64$). Add $k - 1$ copies of $\argu$ and of $\mathsf{v}$ (same IS and parents), a topic $T$ supported by $\argu$ and its copies and attacked by $\mathsf{v}$ and its copies, and sources that shift the aggregate of $T$ by a constant, so that, with sum aggregation, the aggregate of $T$ is at least $k\mu/2$ at $s_2$ and at most $-k\mu/2$ at $s_1$ and $s_3$. With $\is(T) = 0$, QE gives $f_T(s_2) \geq h(k\mu/2)$ and $f_T(s_1) = f_T(s_3) = 0$, a depth tending to $1$ as $k$ grows; under EB with $\is(T) = w > 0$ the depth tends to $1 - w^2$, and then let $w \to 0$.
+A function is not monotone iff it has both a rise and a fall, and every rise and every fall is at most $\sup f - \inf f$. For $\argt = \argx$, no parent of $\argx$ is reachable from $\argx$, so the aggregate of $\argx$ does not depend on $s$, and $f_{\argx}$ is non-decreasing under the five semantics (Lemma~\ref{lem:five-semantics}): $D(f_{\argx}) = 0$. So let $\argt \neq \argx$ in (i) and (ii); then $\is(\argt)$ does not depend on $s$. (i) The product aggregate lies in $[-1, 1]$, and the 1-Max influence is non-decreasing in the aggregate with $\iota_w(1) - \iota_w(-1) = \frac{1+w}{2} - \frac{w}{2} = \frac12$, so $f_{\argt}$ takes values in an interval of length $1/2$. (ii) The top aggregate lies in $[-1, 1]$, and $\iota^e_w(1) - \iota^e_w(-1) = (1 - w^2)\,w\,(e - e^{-1})/((1 + w/e)(1 + we))$, whose maximum over $w \in [0,1]$ is $0.32994$ (at $w \approx 0.39$). (iii) Sketch: take arguments $\argu$, $\mathsf{v}$ such that $f_{\argu} - f_{\mathsf{v}}$ has a turn of margin $\mu > 0$ at $s_1 < s_2 < s_3$, say a peak (for a valley, exchange $\argu$ and $\mathsf{v}$; e.g.\ under QE: $\argx$ attacks $\argu$ and $\mathsf{v}$, $\argu$ supports $\mathsf{v}$, $\is(\argu) = 0.96$, $\is(\mathsf{v}) = 0$; under EB: $\argx$ supports $\argu$ and $\mathsf{v}$, $\is(\argu) = 0.13$, $\is(\mathsf{v}) = 0.64$). Add $k - 1$ copies of $\argu$ and of $\mathsf{v}$ (same IS and parents), a topic $T$ supported by $\argu$ and its copies and attacked by $\mathsf{v}$ and its copies, and sources that shift the aggregate of $T$ by a constant, so that, with sum aggregation, the aggregate of $T$ is at least $k\mu/2$ at $s_2$ and at most $-k\mu/2$ at $s_1$ and $s_3$. With $\is(T) = 0$, QE gives $f_T(s_2) \geq h(k\mu/2)$ and $f_T(s_1) = f_T(s_3) = 0$, a depth tending to $1$ as $k$ grows; under EB with $\is(T) = w > 0$ the depth tends to $1 - w^2$, and then let $w \to 0$.
+% OLD (P39, R3): every rise and every fall is at most $\max f - \min f$.
 \end{proof}}
 \begin{table}[ht]
 \centering

@@ -15,6 +15,9 @@ Checked here:
    exact/interval code and nmelib, mpmath + QBAF-Py);
 5. (Overleaf sync) preview/main.tex equals the newest Overleaf download, overleaf-snapshot/<date>/main.tex.
 
+R3 (2026-10-06): in check 1, a \\label that Claude added counts as marked if its line carries a "% Claude:" comment
+(a label cannot be orange; block P53). Until R3 is made in Overleaf, check 5 reports a difference.
+
 Run:  python r2_checks.py   (writes nme-supp/findings/R2_checks.json)
 """
 from __future__ import annotations
@@ -105,6 +108,11 @@ def check_marking():
     old_comments = norm(old_comments)
     old, new = strip_comments(old_raw), strip_comments(new_raw)
     mask = marked_mask(new)
+    # R3: a \label that Claude added carries a "% Claude:" comment on its line (it cannot be orange)
+    claude_labels = re.findall(r"(\\label\{[^}]+\}) *% Claude: ", new_raw)
+    for lab in claude_labels:
+        assert new.count(lab) == 1, lab
+        mask[new.index(lab):new.index(lab) + len(lab)] = True
     kc_text = norm(" ".join(new[m.start():close(new, m.end() - 1)] for m in re.finditer(r"\\KC\{", new)))
     # the authors' own edits in Overleaf (block P51) need no marking: where they sit in the preview and in the draft
     bodies, anchors = authors_edits()
@@ -143,7 +151,8 @@ def check_marking():
             if d not in old_comments and d not in kc_text:
                 lost.append({"at": i1, "deleted": dele, "context": old[max(0, i1 - 40):i2 + 40]})
     return {"inserted chunks": n_ins, "deleted chunks": n_del, "unmarked insertions": len(unmarked),
-            "deletions not kept in an OLD comment": len(lost), "OLD comment lines":
+            "deletions not kept in an OLD comment": len(lost),
+            "labels added by Claude (with a % Claude: comment, R3)": claude_labels, "OLD comment lines":
             sum(ln.startswith("% OLD (P") for ln in new_raw.split("\n")),
             "chunks inside the authors' own Overleaf edits (P51, not checked)": n_authors,
             "unmarked": unmarked[:20], "lost": lost[:20]}

@@ -86,5 +86,9 @@
  "97bbca15-aa12-46d0-9cfc-6f01b0027bc5": {
   "task": "L2",
   "label": "Lean pilot, rest of step 3 (principle-based, monotonicity counterexamples, depth2, depth-bounds(i)), 9 EB/EBT figures with certified exp bounds, regression tests vs QBAF-py (224 cases); claude/lean pushed (orchestrator only)"
+ },
+ "4411c55a-d428-4347-8140-413c6a474afe": {
+  "task": "R3",
+  "label": "R3: Lean findings and a label into the proposals; what Lean checks in KC's TO CHECK note (orchestrator only)"
  }
 }

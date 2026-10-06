@@ -2,6 +2,35 @@
 
 Written by Claude. One section per revision; the newest first.
 
+## R3 (2026-10-06): fixes from the Lean pilot
+
+KC asked (2026-10-06) to bring the Lean pilot's findings into the paper, to keep KC's TO CHECK note but add what Lean
+checks, and not to mention Lean costs anywhere in the paper (the Disclaimer's costs stay those of Claude's work on the
+paper). The Lean pilot is on branch `claude/lean` of Lean-QBAFs; its findings are in `QBAFs/NME/README.md`.
+
+* **P52** (new): §2, "A gradual semantics σ updates IS to FS \claude{in 𝕀}". Three proofs use that final strengths lie
+  in 𝕀 (Prop 3.2(i), `prop:principle-based`, `prop:depth2`), but no statement listed it; Lean takes it as `FSInI`.
+* **P53** (new): `\label{cor:pnm-attackonly}` on the corollary of §4.2, the one result that Lean cites and that had no
+  label. A label cannot be orange, so it carries a `% Claude:` comment; `apply_proposals.py` (kind `label`) and
+  `r2_checks.py` (check_marking) accept exactly that.
+* **P44**: the red TO CHECK note keeps KC's sentence and adds, in orange, what the Lean pilot checks (with nonmonotonic
+  and weak effects in their derivative-free form) and what it does not yet: the turns-to-derivatives direction of
+  `prop:df-equivalence` with its regularity, `rem:kinks`, the QE examples after `prop:depth2`, `prop:qe-fig4`,
+  `prop:mt-shape`, `prop:eb6`, `prop:incoming-R`, the lower bounds in `rem:nm-min-size`, `prop:depth-bounds`(ii), (iii),
+  Table `table:depths`.
+* **P34**: `prop:polarity-monotone` reads its hypotheses on strengths in 𝕀 and the aggregates of such strengths. Read
+  globally, "non-decreasing in the initial strength" fails for DFQuAD (Linear(1) only for aggregates in [-1, 1]).
+* **P36**: the proof of `prop:depth2` says why u ≥ 0 (final strengths lie in 𝕀). The listed hypotheses alone do not give
+  it (B(w) = 1, h(z) = z gives negative strengths).
+* **P39**: `prop:depth-bounds` says sup f − inf f instead of max f − min f (max and min need continuity, which the
+  proposition does not assume); the proof treats t = x (f_x is non-decreasing, so D(f_x) = 0), which the bounds (i) and
+  (ii) skipped. The replaced text is kept as `% OLD (P39, R3)` comments, as this text is already in Overleaf.
+
+**Result.** 50 blocks, 83 parts; 38 pages; only the draft's own Table 1 error; no undefined or multiply defined labels;
+55 probed orange spans found, 0 missing. Against the Overleaf download of 2026-10-05, `preview/main.tex` differs in exactly
+the seven places above. Marking check (`r2_checks.check_marking`, base 2026-10-01 vs preview): 0 unmarked insertions,
+0 deletions without an OLD comment, 1 label with a `% Claude:` comment. Not changed: the Disclaimer (no Lean costs in the paper, KC's decision).
+
 ## Overleaf sync (2026-10-05): the R2 preview is in Overleaf
 
 KC uploaded `preview/main.tex` (R2) to Overleaf as `main.tex` and then made two edits there: KC was added as an author

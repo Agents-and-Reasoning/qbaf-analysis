@@ -1,6 +1,6 @@
 {
- "blocks": 48,
- "parts": 81,
+ "blocks": 50,
+ "parts": 83,
  "edits": [
   {
    "id": "P51",
@@ -161,6 +161,13 @@
    "part": 1,
    "op": "replace line",
    "main_tex_line": 304,
+   "where": "Section 2"
+  },
+  {
+   "id": "P52",
+   "part": 1,
+   "op": "after text",
+   "main_tex_line": 308,
    "where": "Section 2"
   },
   {
@@ -379,6 +386,13 @@
    "op": "after line",
    "main_tex_line": 546,
    "where": "Section 4.1"
+  },
+  {
+   "id": "P53",
+   "part": 1,
+   "op": "after text",
+   "main_tex_line": 584,
+   "where": "Section 4.2"
   },
   {
    "id": "P21",
@@ -651,8 +665,8 @@
  ],
  "overleaf": {
   "download": "overleaf-snapshot\\2026-10-05\\main.tex",
-  "identical": true,
-  "differing_lines_approx": 0
+  "identical": false,
+  "differing_lines_approx": 192
  },
  "compile": {
   "passes": [
@@ -815,6 +829,12 @@
   },
   {
    "id": "P6",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
+   "id": "P52",
    "part": 1,
    "probe": null,
    "found": null
@@ -1006,6 +1026,12 @@
    "found": true
   },
   {
+   "id": "P53",
+   "part": 1,
+   "probe": null,
+   "found": null
+  },
+  {
    "id": "P21",
    "part": 1,
    "probe": "For DFQuAD semantics no such",
@@ -1062,8 +1088,8 @@
   {
    "id": "P44",
    "part": 1,
-   "probe": null,
-   "found": null
+   "probe": "Most of them check out",
+   "found": true
   },
   {
    "id": "P26",

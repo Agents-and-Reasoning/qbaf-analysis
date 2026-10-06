@@ -27,6 +27,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | done 2026-10-05/06 (step 5 Mathlib v4.34.1 trial run on 2026-10-06 after KC allowed worktree creation: 8 errors in QBAF.lean, Semantics.lean blocked by a renamed module; trial: .lake 7.2 GB, smoke check cold 102 s / warm 12 s, peak RSS 1.5 GB; `findings/L0_tooling.md`) |
 | L1 | Lean pilot, prototype before Tim's design decision (KC's go-ahead 2026-10-06): steps 1 and 2 and most of step 3 of `lean_formalisation.md` | done 2026-10-06 on the **local** branch `claude/lean` of Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`, Lean/Mathlib v4.34.1; nothing pushed): 22 statements by `\label` in `QBAFs/NME/Statements.lean`, incl. both DFQuAD propositions of KC's TO CHECK note; 15 figure QBAGs; report `QBAFs/NME/README.md` in that worktree (branch pushed on 2026-10-06, see L2) |
 | L2 | Lean pilot: rest of step 3, EB/EBT figures (stretch goal), regression tests against QBAF-py (KC's request 2026-10-06) | done 2026-10-06 on `claude/lean` of Lean-QBAFs, **pushed** to `origin/claude/lean` at KC's request (not `main`): 32 statements by `\label`, standard axioms only; `prop:principle-based`, `prop:monotonicity-counterexamples` (as stated), `prop:depth2` with the same-h example, `prop:depth-bounds` (claims before (i), and (i)); `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` as stated for any modular semantics; 9 EB/EBT figure QBAGs with certified bounds on exp; 224 regression cases (194 T3 witnesses, 30 figure effects) agree with QBAF-py; report `QBAFs/NME/README.md` |
+| R3 | fixes from the Lean pilot in the proposals; a label for the corollary of Sec. 4.2; what Lean checks, in KC's TO CHECK note (KC's go-ahead 2026-10-06) | done 2026-10-06 (50 blocks, 38-page preview; `proposals/CHANGELOG.md`, R3); the preview differs from the Overleaf download in seven places, **not yet in Overleaf** (KC to approve the diff) |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -570,3 +571,10 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
     API list prices (`costs/COSTS.md`), so the pilot with its stretch goal cost about $35 against the planned $190–470.
   - **Not done:** `prop:incoming-R`; the QE examples after `prop:depth2` (no IS values in the paper); derivative forms
     of the example effects (need `prop:df-equivalence`); the bridge to Tim's semantics.
+- 2026-10-06 (R3; orchestrator only, no agent; Opus). KC asked whether the unchanged Overleaf draft should get the labels
+  the Lean statements use; only the corollary of Sec. 4.2 lacked one. At KC's go-ahead: P53 (`cor:pnm-attackonly`, with
+  a `% Claude:` comment; new block kind `label`, accepted by `apply_proposals.py` and `r2_checks.py`); P52 (Sec. 2: FS lie
+  in I); P34, P36, P39 (the Lean findings on `prop:polarity-monotone`, `prop:depth2`, `prop:depth-bounds`); P44: KC's TO
+  CHECK sentence kept, an orange sentence added on what Lean checks and what not. KC: no Lean costs anywhere in the paper;
+  the Disclaimer keeps the costs of the work on the paper. Lean-QBAFs `claude/lean`: `Statements.lean` and README cite
+  `cor:pnm-attackonly` and the R3 fixes.
