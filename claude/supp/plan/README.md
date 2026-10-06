@@ -25,7 +25,8 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | Sync | R2 preview uploaded to Overleaf by KC; KC's Overleaf edits mirrored (P51) | done 2026-10-05 (48 blocks; preview = Overleaf download; `proposals/CHANGELOG.md`, Overleaf sync) |
 | Copy | nme-supp copied into the co-authors' repo as `claude/supp/`; notebooks self-contained | done 2026-10-05 (from `17861fa`; all notebooks re-executed in a standalone clone; see session log) |
 | L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | done 2026-10-05/06 (step 5 Mathlib v4.34.1 trial run on 2026-10-06 after KC allowed worktree creation: 8 errors in QBAF.lean, Semantics.lean blocked by a renamed module; trial: .lake 7.2 GB, smoke check cold 102 s / warm 12 s, peak RSS 1.5 GB; `findings/L0_tooling.md`) |
-| L1 | Lean pilot, prototype before Tim's design decision (KC's go-ahead 2026-10-06): steps 1 and 2 and most of step 3 of `lean_formalisation.md` | done 2026-10-06 on the **local** branch `claude/lean` of Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`, Lean/Mathlib v4.34.1; nothing pushed): 22 statements by `\label` in `QBAFs/NME/Statements.lean`, incl. both DFQuAD propositions of KC's TO CHECK note; 15 figure QBAGs; report `QBAFs/NME/README.md` in that worktree |
+| L1 | Lean pilot, prototype before Tim's design decision (KC's go-ahead 2026-10-06): steps 1 and 2 and most of step 3 of `lean_formalisation.md` | done 2026-10-06 on the **local** branch `claude/lean` of Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`, Lean/Mathlib v4.34.1; nothing pushed): 22 statements by `\label` in `QBAFs/NME/Statements.lean`, incl. both DFQuAD propositions of KC's TO CHECK note; 15 figure QBAGs; report `QBAFs/NME/README.md` in that worktree (branch pushed on 2026-10-06, see L2) |
+| L2 | Lean pilot: rest of step 3, EB/EBT figures (stretch goal), regression tests against QBAF-py (KC's request 2026-10-06) | done 2026-10-06 on `claude/lean` of Lean-QBAFs, **pushed** to `origin/claude/lean` at KC's request (not `main`): 32 statements by `\label`, standard axioms only; `prop:principle-based`, `prop:monotonicity-counterexamples` (as stated), `prop:depth2` with the same-h example, `prop:depth-bounds` (claims before (i), and (i)); `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` as stated for any modular semantics; 9 EB/EBT figure QBAGs with certified bounds on exp; 224 regression cases (194 T3 witnesses, 30 figure effects) agree with QBAF-py; report `QBAFs/NME/README.md` |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -544,3 +545,28 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   - **Next:** Tim reviews the design and `Statements.lean`; then the rest of step 3 (`prop:principle-based`,
     `prop:monotonicity-counterexamples`, `prop:depth2`, `prop:depth-bounds`(i)), EB/EBT figures, ℚ/Float regression
     tests, the bridge to Tim's semantics.
+- 2026-10-06 (L2; orchestrator only, no agent; Opus). At KC's request: push `claude/lean` (done: new branch on
+  `Agents-and-Reasoning/Lean-QBAFs`, `main` untouched), then the rest of step 3, the EB/EBT figures and regression tests.
+  - **Proved** (axioms only propext, Classical.choice, Quot.sound; 32 statements in `Statements.lean`):
+    `prop:principle-based` for any modular semantics (the paper's grafted QBAG on `B ⊕ Option A`, a locality lemma for
+    final strengths); with it `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` **as stated in the main
+    text** (any modular semantics with monotonicity and kept IS; all `x, t` under the own-IS hypothesis);
+    `prop:monotonicity-counterexamples` as stated, effects with contributions, plus a Lean proof that (a) is not modular;
+    `prop:depth2` (and QE is of its form), the same-h example after it; `prop:depth-bounds`: `D > 0` iff not monotone,
+    `D ≤ sup - inf`, and (i).
+  - **EB/EBT:** the 9 figure QBAGs (`fig:attack-only-eb`/`-ebt`, `fig:support-only-eb`/`-ebt`,
+    `fig:attack-only-multitree-eb`/`-ebt`, `fig:nm-min-3`(e, f), `fig:nm-min-45`(c–f)) with certified rational bounds:
+    Taylor bounds on exp checked by `decide +kernel` (no `native_decide`), one checked step per argument. Printed
+    values and effects all check (smallest margin 1.6e-4). The existence results of Sections 4.1–4.2, the multitree
+    table cells and the `rem:nm-min-size` upper bounds now cover all five semantics.
+  - **Regression tests:** `test/test_nme_regression.py` in Lean-QBAFs: exact ℚ evaluation (DFQuAD, QE, SD-DFQuAD; proved
+    equal to the real semantics) and certified intervals (EB, EBT; proved to enclose them) against QBAF-py on the 194
+    T3 witnesses and the 30 figure effects: 224/224 pass, and Lean's values confirm every claimed effect.
+  - **Found** (no false statement): `prop:principle-based` and `prop:depth2` use final strengths in 𝕀 (resp. `u ≥ 0`),
+    which their statements do not list; the proof of `prop:depth-bounds`(i) does not treat `t = x` (claim still holds,
+    as `f_x` is non-decreasing); `fig:graph-support-only-eb` labels two TikZ pictures (the old one in `% OLD (P31)`
+    comments; harmless for LaTeX).
+  - **Size and cost:** 4,948 hand-written lines in all (L1 + L2), generated files for 24 figures; L2 about $19 at
+    API list prices (`costs/COSTS.md`), so the pilot with its stretch goal cost about $35 against the planned $190–470.
+  - **Not done:** `prop:incoming-R`; the QE examples after `prop:depth2` (no IS values in the paper); derivative forms
+    of the example effects (need `prop:df-equivalence`); the bridge to Tim's semantics.

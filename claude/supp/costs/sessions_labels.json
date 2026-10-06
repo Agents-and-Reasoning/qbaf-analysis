@@ -82,5 +82,9 @@
  "2a22ee1d-0990-4270-803a-0f4ecc96012f": {
   "task": "L1",
   "label": "Lean pilot prototype on local branch claude/lean (v4.34.1): foundations, 15 figure QBAGs, 22 statements incl. both DFQuAD TO CHECK propositions (orchestrator only)"
+ },
+ "97bbca15-aa12-46d0-9cfc-6f01b0027bc5": {
+  "task": "L2",
+  "label": "Lean pilot, rest of step 3 (principle-based, monotonicity counterexamples, depth2, depth-bounds(i)), 9 EB/EBT figures with certified exp bounds, regression tests vs QBAF-py (224 cases); claude/lean pushed (orchestrator only)"
  }
 }
