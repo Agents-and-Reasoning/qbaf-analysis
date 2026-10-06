@@ -1,7 +1,7 @@
 # `claude/supp/`: Claude's findings and proposals for the journal draft
 
 This folder is a copy of KC's private repository `kcyras/qbag-nonmonotonic-effects` at commit `17861fa`
-(2026-10-05), made after the paper's proposals went into Overleaf. It holds what the notebooks in `claude/` read
+(2026-10-05; KC deleted that repository on 2026-10-06, so this folder is now the only copy), made after the paper's proposals went into Overleaf. It holds what the notebooks in `claude/` read
 and write, so that this repository is self-contained:
 
 * `findings/`: results per task (T1–T4, R1, R2, T6) with status labels (PROVED / CERTIFIED / EVIDENCE /

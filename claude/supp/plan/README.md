@@ -58,7 +58,8 @@ written when it closes, so the next run completes it. Claude Code deletes transc
 (`cleanupPeriodDays`); the CSVs keep the numbers.
 
 ## Repos (local names)
-- `nme-supp` (remote `kcyras/qbag-nonmonotonic-effects`): first draft PDF (human only),
+- `nme-supp` (remote `kcyras/qbag-nonmonotonic-effects`; **deleted by KC on 2026-10-06, local and GitHub**; its
+  content lives on in `claude/supp/`, copied at `17861fa`): first draft PDF (human only),
   earlier Claude write-up `nonmonotonic_semantics.tex` plus scripts.
   New: `findings/` (per-task findings md + witness json), `proposals/` (T5),
   `overleaf-snapshot/`, `costs/` (cost log).
