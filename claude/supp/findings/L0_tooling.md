@@ -7,8 +7,8 @@
 | 2 pinned version (cache + build) | done |
 | 3 Tim's tests | done (`.lean` files pass; pytest passes only with an adapted copy, see below) |
 | 4 Lean MCP server | done (registered, `claude mcp list` says Connected) |
-| 5 version trial | **not done**: the permission classifier of the session denied the command that would have created the worktree `Lean-QBAFs-bump` (branch `claude/lean-bump-trial`) and edited `lakefile.toml` / `lean-toolchain` there ("Modify Shared Resources"). Nothing was created or changed; a follow-up read-only check was denied too, so the state of `Lean-QBAFs` branches/worktrees was not re-checked. No Mathlib bump data. |
-| 6 smoke test | done for the pinned project only (trial project does not exist) |
+| 5 version trial | done on 2026-10-06 after KC added the permission rule `Bash(git worktree add:*)`; build ran, errors counted, smoke test and disk size of the trial **not measured** (background commands stopped by Claude Code, low memory). Worktree `Research/Lean-QBAFs-bump`, branch `claude/lean-bump-trial`, left uncommitted. |
+| 6 smoke test | done for the pinned project; not measured for the trial (see step 5) |
 
 Nothing tracked in `Lean-QBAFs` was modified (`git status` clean after every step).
 
@@ -60,10 +60,36 @@ PATH changes; in the current session use `$env:USERPROFILE\.elan\bin`.
 - With that change in a copy (`scratchpad/lq/test`, REPO_ROOT hard-coded to the repo): **75 passed**.
   Besides, pytest was missing in `.venv` and was installed (9.1.1).
 
-## Version trial
-Not run (see step 5). Open question for Tim remains. If wanted, the next session needs the user's explicit OK, or a
-shell where `git worktree add` in `Lean-QBAFs` is allowed. Rough expectation, unmeasured: the cache for `v4.34.1` is
-likely to exist, so the work would be the port, not the build.
+## Version trial (run 2026-10-06)
+Target: latest stable Mathlib tag `v4.34.1`, whose `lean-toolchain` is `leanprover/lean4:v4.34.1` (Lake 5.0.0). The newer
+`v4.35.0-rc1..3` are release candidates and were not used. In the worktree: `lean-toolchain` set to v4.34.1,
+`rev = "v4.34.1"` added to the `[[require]]` of `lakefile.toml`, then:
+- `lake update`: 1319 s (22 min; clones Mathlib and its packages). `lake exe cache get`: 8908 files, a cache **is** served
+  for the tag; 70 s on the second call (first call's download was ~50 min wall time but partly overlapped with `lake update` waits; not timed separately).
+- `lake build`: 163 s, **fails** (`lake build -k` does not exist in Lake 5.0.0; plain `lake build` already continues
+  past failed independent jobs).
+- Errors per file: `QBAFs/QBAF.lean` **8 errors** (lines 183, 191, 229, 233, 234, 250, 254, 255); `QBAFs/Semantics.lean`
+  not checked at all: `bad import 'Mathlib.Algebra.BigOperators.Group.Finset'` (the module no longer exists, it was split
+  into `Mathlib/Algebra/BigOperators/Group/Finset/{Defs,Basic,...}.lean`) and `QBAFs.QBAF` (failed) is a dependency.
+  `QBAFs.lean` fails as a consequence. So the true error count for `Semantics.lean` (787 lines, the bulk of the code)
+  is unknown until the import is fixed and `QBAF.lean` compiles. No deprecation warnings were counted (not checked).
+- Kinds and examples (all in `QBAF.lean`, the `removeEdge`/`updateStrength` lemmas):
+  1. `Tactic 'tauto' failed` after `simp only [attackers, removeEdge, Finset.mem_filter, Finset.mem_erase, and_true]` (l. 183, 191):
+     the simp set leaves `x ∈ {source_1 ∈ g.nodes | ...} ↔ ...`, i.e. `Finset.filter` is now displayed/unfolded differently
+     (set-builder `Finset.filter` notation), so `Finset.mem_filter` no longer fires.
+  2. `rcases failed ... Quot.lift (fun l ↦ y ∈ l) ⋯ ... .val is not an inductive datatype` (l. 229, 250):
+     after `simp only [..., Finset.mem_filter, Finset.mem_image]` the goal is stated in terms of `Multiset` membership
+     (`Finset.val`) instead of `Finset` membership, so `rintro ⟨⟨x, hx, rfl⟩, -, -, h⟩` has no structure to destruct.
+  3. `Invalid ⟨...⟩ notation ... is not an inductive type` (l. 233, 254): same cause as 2.
+  4. `No goals to be solved` (l. 234, 255): a later tactic is redundant once `simp` closes the goal differently.
+  5. `Semantics.lean`: removed module `Mathlib.Algebra.BigOperators.Group.Finset` (rename).
+  Most of the visible errors thus share one root cause: the way `Finset.mem_filter`/`mem_image` unfold in new Mathlib.
+- Not measured: trial `.lake` disk size (Lean toolchain + Mathlib are ~5 GB for the pinned one, expect more), smoke-test
+  cold/warm times in the trial. Do not re-run the 10-minute-plus commands while memory is short.
+- **Recommendation:** the move looks feasible but is not free: a one-line import fix plus rework of the `simp`/`rcases`
+  lemma proofs; the effort for `Semantics.lean` (787 lines) is unknown and probably the larger part. Staying on
+  v4.13.0-rc3 is the safe choice for the pilot (cache works, everything passes); move only when new Mathlib lemmas are
+  needed, and then as a separate step by Tim. Decision is Tim's.
 
 ## For the next session
 - Call `lake` as `$env:USERPROFILE\.elan\bin\lake.exe` or with `~/.elan/bin` on PATH; run it inside `Lean-QBAFs`.
