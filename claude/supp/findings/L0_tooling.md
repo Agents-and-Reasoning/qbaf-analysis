@@ -7,8 +7,8 @@
 | 2 pinned version (cache + build) | done |
 | 3 Tim's tests | done (`.lean` files pass; pytest passes only with an adapted copy, see below) |
 | 4 Lean MCP server | done (registered, `claude mcp list` says Connected) |
-| 5 version trial | done on 2026-10-06 after KC added the permission rule `Bash(git worktree add:*)`; build ran, errors counted, smoke test and disk size of the trial **not measured** (background commands stopped by Claude Code, low memory). Worktree `Research/Lean-QBAFs-bump`, branch `claude/lean-bump-trial`, left uncommitted. |
-| 6 smoke test | done for the pinned project; not measured for the trial (see step 5) |
+| 5 version trial | done on 2026-10-06 after KC added the permission rule `Bash(git worktree add:*)`; build ran, errors counted, smoke test and disk size of the trial measured afterwards (the first attempt was stopped by Claude Code, low memory). Worktree `Research/Lean-QBAFs-bump`, branch `claude/lean-bump-trial`, left uncommitted. |
+| 6 smoke test | done for both projects |
 
 Nothing tracked in `Lean-QBAFs` was modified (`git status` clean after every step).
 
@@ -84,8 +84,11 @@ Target: latest stable Mathlib tag `v4.34.1`, whose `lean-toolchain` is `leanprov
   4. `No goals to be solved` (l. 234, 255): a later tactic is redundant once `simp` closes the goal differently.
   5. `Semantics.lean`: removed module `Mathlib.Algebra.BigOperators.Group.Finset` (rename).
   Most of the visible errors thus share one root cause: the way `Finset.mem_filter`/`mem_image` unfold in new Mathlib.
-- Not measured: trial `.lake` disk size (Lean toolchain + Mathlib are ~5 GB for the pinned one, expect more), smoke-test
-  cold/warm times in the trial. Do not re-run the 10-minute-plus commands while memory is short.
+- Trial measurements (added later on 2026-10-06): `.lake` 7.18 GB; `~/.elan` now 4.18 GB with both toolchains;
+  smoke test (same file as for the pinned project) 101.6 s on the first run (OS file cache cold after a memory-pressure
+  episode, so this is a true cold figure), 16.4 s and 12.3 s on the next runs; peak `lean` RSS 1486 MB. All three exit 0.
+  So the new Mathlib is clearly heavier than the pinned one: warm check ~12 s vs ~5 s, RSS ~1.5 GB vs ~1 GB (single
+  runs, indicative only). The pinned project's cold figure was not measured.
 - **Recommendation:** the move looks feasible but is not free: a one-line import fix plus rework of the `simp`/`rcases`
   lemma proofs; the effort for `Semantics.lean` (787 lines) is unknown and probably the larger part. Staying on
   v4.13.0-rc3 is the safe choice for the pilot (cache works, everything passes); move only when new Mathlib lemmas are
