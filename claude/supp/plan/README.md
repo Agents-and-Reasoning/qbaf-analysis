@@ -27,7 +27,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | done 2026-10-05/06 (step 5 Mathlib v4.34.1 trial run on 2026-10-06 after KC allowed worktree creation: 8 errors in QBAF.lean, Semantics.lean blocked by a renamed module; trial: .lake 7.2 GB, smoke check cold 102 s / warm 12 s, peak RSS 1.5 GB; `findings/L0_tooling.md`) |
 | L1 | Lean pilot, prototype before Tim's design decision (KC's go-ahead 2026-10-06): steps 1 and 2 and most of step 3 of `lean_formalisation.md` | done 2026-10-06 on the **local** branch `claude/lean` of Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`, Lean/Mathlib v4.34.1; nothing pushed): 22 statements by `\label` in `QBAFs/NME/Statements.lean`, incl. both DFQuAD propositions of KC's TO CHECK note; 15 figure QBAGs; report `QBAFs/NME/README.md` in that worktree (branch pushed on 2026-10-06, see L2) |
 | L2 | Lean pilot: rest of step 3, EB/EBT figures (stretch goal), regression tests against QBAF-py (KC's request 2026-10-06) | done 2026-10-06 on `claude/lean` of Lean-QBAFs, **pushed** to `origin/claude/lean` at KC's request (not `main`): 32 statements by `\label`, standard axioms only; `prop:principle-based`, `prop:monotonicity-counterexamples` (as stated), `prop:depth2` with the same-h example, `prop:depth-bounds` (claims before (i), and (i)); `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` as stated for any modular semantics; 9 EB/EBT figure QBAGs with certified bounds on exp; 224 regression cases (194 T3 witnesses, 30 figure effects) agree with QBAF-py; report `QBAFs/NME/README.md` |
-| R3 | fixes from the Lean pilot in the proposals; a label for the corollary of Sec. 4.2; what Lean checks, in KC's TO CHECK note (KC's go-ahead 2026-10-06) | done 2026-10-06 (50 blocks, 38-page preview; `proposals/CHANGELOG.md`, R3); the preview differs from the Overleaf download in seven places, **not yet in Overleaf** (KC to approve the diff) |
+| R3 | fixes from the Lean pilot in the proposals; a label for the corollary of Sec. 4.2; what Lean checks, in KC's TO CHECK note (KC's go-ahead 2026-10-06) | done 2026-10-06 (50 blocks, 38-page preview; `proposals/CHANGELOG.md`, R3); KC uploaded `preview/main.tex` to Overleaf on 2026-10-06 (the next revision needs a fresh download in `overleaf-snapshot/<date>/`); `lean_formalisation.html`/`.md` now open with the pilot's status, for Tim |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -65,8 +65,11 @@ written when it closes, so the next run completes it. Claude Code deletes transc
 - `nme-nb` (remote `Agents-and-Reasoning/qbaf-nonmonotonic-effects`, **co-authors' repo: never push `main`, never rename the remote**): `non_monotonic_effects.ipynb`. New: `claude/` with `nmelib.py` and one executed
   notebook per task.
 - `Lean-QBAFs` (remote `Agents-and-Reasoning/Lean-QBAFs`, **co-authors' repo, Tim's code**): Lean formalisation of
-  the paper, planned in `plan/lean_formalisation.html` (same content in `.md`), first task `L0_tooling.md`. Nothing is
-  pushed there until Tim has agreed on the design and a push convention.
+  the paper, planned in `plan/lean_formalisation.html` (same content in `.md`; since 2026-10-06 it opens with the pilot's
+  status), first task `L0_tooling.md`. Claude's pilot is on the branch `claude/lean` (pushed at KC's request on
+  2026-10-06; never `main`). Local folders: `Research/Lean-QBAFs` = checkout of `main` (Tim's code, v4.13.0-rc3);
+  `Research/Lean-QBAFs-nme` = git worktree of `claude/lean` (v4.34.1, the pilot); `Research/Lean-QBAFs-bump` = git
+  worktree of the L0 version trial (`claude/lean-bump-trial`, local only). All three are one repository.
 - Both repos have a branch `claude/research` (pushed to origin as a backup). Commit there and
   push that branch at the end of each session. **Never push or merge into `main`.**
 

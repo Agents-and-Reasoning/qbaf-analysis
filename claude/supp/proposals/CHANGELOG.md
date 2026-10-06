@@ -4,6 +4,10 @@ Written by Claude. One section per revision; the newest first.
 
 ## R3 (2026-10-06): fixes from the Lean pilot
 
+**In Overleaf:** KC uploaded `preview/main.tex` (R3) to Overleaf as `main.tex` on 2026-10-06. `apply_proposals.py`
+compares the preview with the newest download in `overleaf-snapshot/`, which is still that of 2026-10-05, so it reports
+a difference until a fresh download is saved as `overleaf-snapshot/2026-10-06/main.tex`.
+
 KC asked (2026-10-06) to bring the Lean pilot's findings into the paper, to keep KC's TO CHECK note but add what Lean
 checks, and not to mention Lean costs anywhere in the paper (the Disclaimer's costs stay those of Claude's work on the
 paper). The Lean pilot is on branch `claude/lean` of Lean-QBAFs; its findings are in `QBAFs/NME/README.md`.
