@@ -23,15 +23,17 @@ Snapshot: `nme-supp/overleaf-snapshot/` (checked identical to a fresh Overleaf d
 `main.tex` is the authors' draft of 2026-10-01, the base of every block. The Overleaf download after KC's upload is
 `overleaf-snapshot/2026-10-05/main.tex`.
 
-## Revision R4 (2026-10-07, the Lean sentence after L3–L5)
+## Revision R4 (2026-10-07, the Lean sentence after L3–L6)
 
 At KC's go-ahead, Claude's orange sentence after KC's TO CHECK sentence (P44) now says what the Lean formalisation
-checks after the sessions L3–L5: everything listed holds as stated (effects with contributions under all five
-semantics), and `prop:df-equivalence` and `prop:incoming-R` (with the values in its proof and the last sentence of the
-appendix) move to the checked list. Still not in Lean: `rem:kinks`, the QE examples after `prop:depth2`, `prop:qe-fig4`,
-`prop:mt-shape`, `prop:eb6`, the lower bounds in `rem:nm-min-size`, `prop:depth-bounds`(ii), (iii), Table `table:depths`.
-KC's sentence is unchanged; the R3 sentence stays in the block as `% OLD (P44, R4)`. Overleaf had not changed since the
-R3 upload (KC), and the R4 preview differs from the uploaded R3 in this one line only. Log: `CHANGELOG.md`, R4.
+checks after the sessions L3–L6: everything listed holds as stated (effects with contributions under all five
+semantics), and `prop:df-equivalence`, `prop:incoming-R` (with the values in its proof and the last sentence of the
+appendix) and `rem:kinks` move to the checked list. Still not in Lean: the QE examples after `prop:depth2`,
+`prop:qe-fig4`, `prop:mt-shape`, `prop:eb6`, the lower bounds in `rem:nm-min-size`, `prop:depth-bounds`(ii), (iii),
+Table `table:depths`. KC's sentence is unchanged; the R3 sentence stays in the block as `% OLD (P44, R4)`. After L6, and
+before KC's upload, `rem:kinks` (P33) also gained an example for SD-DFQuAD, which it names but did not illustrate (the
+QBAG of `fig:tree-like-dfquad`, proved in Lean). Overleaf had not changed since the R3 upload (KC), and the R4 preview
+differs from the uploaded R3 in these two lines only. Log: `CHANGELOG.md`, R4.
 
 ## Revision R3 (2026-10-06, fixes from the Lean pilot)
 
@@ -206,7 +208,7 @@ old text kept); *replace* (old text quoted in a `%% Old:` comment; used for floa
 | P30 | Appendix, Fig 12 (l.888) | replace | Label typo "683" → 0.683 | CERTIFIED | T1_audit §1, T3_B3 S7 | A | – |
 | P31 | Appendix, Fig 13 (`fig:support-only-eb`, l.911–930) | replace | New graph and plot. The old figure showed Fig 5's graph with its DFQuAD values, and its plot came from a 23-argument QBAG; the new one is a 5-argument EB support-only multitree (minimal size). R2: the caption's note for the authors removed | CERTIFIED | T3_B3 S6, T1_audit §3.1 | A | Upload `figures/T3B3_SOMT_EB.pdf`. Margins are small (weak 2.3e-3, strong 1.1e-3). |
 | P32 | Appendix, at "%%%% Attack-only multitree-like" (l.960) | new figure ×4 | AOMT figures for QE, SD-DFQuAD, EB (also EBT), EBT: nothing in the draft backed the AOMT ticks | CERTIFIED | T3_B3 S8 | A | Upload the four `figures/T3B3_AOMT_*.pdf`. The EB figure alone also covers EBT if you want fewer figures. |
-| P33 | Appendix, end | new appendix item | Lemma (turns), regularity of the five semantics and derivative-free equivalence (for P11, P12); T6: Remark `rem:kinks` (moved from P11: sign changes at kinks, Figs 6 and 10) | PROVED (condensed) / CERTIFIED (Fig 10 kink) | T2_C1 §2–3 | B | The regularity proof is condensed (full proof in T2_C1 §2.1). |
+| P33 | Appendix, end | new appendix item | Lemma (turns), regularity of the five semantics and derivative-free equivalence (for P11, P12); T6: Remark `rem:kinks` (moved from P11: sign changes at kinks, Figs 6 and 10); R4: an SD-DFQuAD example in `rem:kinks` (Fig 6's QBAG; Lean L6) | PROVED (condensed) / CERTIFIED (Fig 10 kink) | T2_C1 §2–3 | B | The regularity proof is condensed (full proof in T2_C1 §2.1). |
 | P34 | Appendix, end | new appendix item | Prop `polarity-monotone` (induction on path polarities; no principle); the five semantics satisfy its hypotheses; the five semantics satisfy monotonicity (for P8, P16, P48). R2: it gives Prop 4.1 and Lemma 4.2 for the five semantics directly, x = t included R3: the hypotheses of `prop:polarity-monotone` are read on strengths in 𝕀 (Lean pilot). | PROVED | T2_C2 §2–6 | A | – |
 | P35 | Appendix, end | new appendix item | Prop `principle-based` with a full proof, and the proof of Prop 4.1 as proposed (for P16); counterexamples CE2 (not modular) and CE3 (x = t) (for P17). R2: "with 𝓡 the set of outgoing edges" dropped (it is the definition now) | PROVED / CERTIFIED | T2_C2 §6.3–6.4, §6.6 | A | The proof, steps (a)–(c). |
 | P36 | Appendix, end | new appendix item | Depth-2 cancellation (corrected) with proof and necessity of each hypothesis; QE criterion on Fig 4's topology with proof; minimal sizes (for P18). T6: a short proof that EB needs five arguments for attack-only NM (no computer check); no history sentences R3: the proof of `prop:depth2` says why u ≥ 0 (Lean pilot). | PROVED; earlier Prop 10's definition and remark REFUTED as stated | T4_D1 §2–3, T4_D2 §1, T3_B2a §3 | C | – |

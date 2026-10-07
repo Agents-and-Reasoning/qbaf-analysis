@@ -2,7 +2,27 @@
 
 Written by Claude. One section per revision; the newest first.
 
-## R4 (2026-10-07): the Lean sentence in KC's TO CHECK note, after L3–L5
+## R4 (2026-10-07): the Lean sentence in KC's TO CHECK note, after L3–L6
+
+**Amended after L6, before KC's upload (2026-10-07).** KC: "Put them in" (the SD-DFQuAD example) and "Yes" (move
+`rem:kinks` to the checked list). R4 was not yet in Overleaf, so both go into R4 rather than a new revision.
+
+* **P44**, orange sentence: `rem:kinks` moves from "Not yet in Lean" to the checked list, after `prop:incoming-R`
+  (L6, `QBAFs/NME/Kinks.lean`). The `% OLD (P44, R4)` comment is unchanged: it holds the R3 sentence, which is the one
+  in Overleaf.
+* **P33**, `rem:kinks`: the remark names SD-DFQuAD but gave examples only for DFQuAD and EBT. New clause after the
+  DFQuAD sentence: under SD-DFQuAD, the QBAG of `fig:tree-like-dfquad` gives a difference of the contributions of x to t
+  and t' that is negative on [0, 0.8) and positive on (0.8, 1], about −0.039 just before 0.8 and +0.76 just after.
+  Lean (`TreeLikeDfquad.rem_kinks_sdDfquad`): the contributions are 1/(10 (9/5 − s)²) and 1/(5 (2 − s)²) on [0, 0.8),
+  9/(10 (s + 1/5)²) and 1/(5 (2 − s)²) on (0.8, 1]; the limits at 0.8 are 0.1 − 1/7.2 ≈ −0.0389 and 0.9 − 1/7.2 ≈ 0.7611.
+  The insertion is inside Claude's own orange appendix text (as P36 in R3); nothing is removed, so no OLD comment.
+
+**Result (amended).** 50 blocks, 83 parts; 38 pages; only the draft's own Table 1 error; no undefined or multiply
+defined labels; 55 probed orange spans found, 0 missing. Marking check: 0 unmarked insertions, 0 deletions without an OLD
+comment (139 OLD comment lines). Against the uploaded R3 `preview/main.tex` (commit `e7075b6`), the preview differs in
+two lines, the P44 note and the remark, plus the comment line holding the R3 sentence.
+
+### R4 as first committed (commit `6091844`)
 
 **Overleaf:** KC says that Overleaf has not changed since KC uploaded the R3 preview on 2026-10-06, so no fresh download
 was taken. `apply_proposals.py` still compares against the 2026-10-05 download and reports a difference. Against the R3
