@@ -30,6 +30,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | R3 | fixes from the Lean pilot in the proposals; a label for the corollary of Sec. 4.2; what Lean checks, in KC's TO CHECK note (KC's go-ahead 2026-10-06) | done 2026-10-06 (50 blocks, 38-page preview; `proposals/CHANGELOG.md`, R3); KC uploaded `preview/main.tex` to Overleaf on 2026-10-06 (the next revision needs a fresh download in `overleaf-snapshot/<date>/`); `lean_formalisation.html`/`.md` now open with the pilot's status, for Tim |
 | L3 | Lean, after the pilot (KC's go-ahead 2026-10-06; KC talks to Tim on 2026-10-07): `prop:incoming-R`, derivative forms of the example effects | done 2026-10-06 on `claude/lean` of Lean-QBAFs, pushed (not `main`): 38 statements, standard axioms only; `prop:df-equivalence` for QE and EB as stated (their curves are differentiable everywhere) and its equivalence part for any curve with finitely many kinks; the effects of the 10 DFQuAD and SD-DFQuAD figures with contributions (dual numbers over ℚ, proved sound, checked by `decide +kernel`); hence all existence results of Sec. 4 with contributions except under EBT; `prop:incoming-R` (i)–(iii), its values and the remark after it; report `QBAFs/NME/README.md`, overview `lean_formalisation.html`/`.md` updated |
 | L4 | Lean: the EBT figures with contributions (suggestion 1 at the end of L3; KC: "do the next step", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `IntervalDerivatives.lean` (interval value–derivative pairs with a validity flag, proved sound; EBT's top aggregation valid only where a single parent can be the largest); the effects of the 4 EBT figures as defined, checked by `decide +kernel` in about 15 s; six statements now state their EBT parts with contributions, so every existence result of Sec. 4 holds with contributions under all five semantics; still 38 statements, standard axioms only; report and overview updated |
+| L5 | Lean: the regularity in `prop:df-equivalence` (finitely many kinks) for DFQuAD, SD-DFQuAD and EBT (suggestion 2 at the end of L4; KC: "Do 2 now", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `PiecewiseAnalytic.lean` (analytic germs on each side of a point, closed under the operations of the five semantics incl. `max` via isolated zeros; induction along a topological order; compactness of 𝕀); `prop:df-equivalence` and `prop:nonmon-psnonmon`(ii) as stated for all five semantics; 40 statements, standard axioms only; report and overview updated |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -624,3 +625,18 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
     now out of date on EBT too (for a next revision, at KC's go-ahead).
   - **Not done:** the regularity for DFQuAD, SD-DFQuAD and EBT (finitely many kinks), so `prop:nonmon-psnonmon`(ii)
     as stated for them; `rem:kinks`; the analytic results; the bridge to Tim's semantics.
+- 2026-10-07 (L5; orchestrator only, no agent; Opus; same Claude Code session as L4). KC: "Do 2 now", i.e. the
+  regularity in `prop:df-equivalence` (finitely many kinks), which the plan had rated the riskiest part.
+  - **`PiecewiseAnalytic.lean`:** a local form of the paper's "piecewise analytic": `AnGerm S s f` (on the side `S` of
+    `s`, `f` agrees with a function analytic at `s`). Closed under sums, products, powers, quotients (non-zero
+    denominator), `exp`, `max{0, .}` and `max`; for `max{0, g}`, Mathlib's isolated zeros theorem gives `g = 0` near `s`
+    or `g = (t - s)^n h` with `h(s) != 0`, hence a constant sign on each side (the identity-theorem step). Every curve
+    under the five semantics has such germs at every point of I (`five_anGerm`, induction along a topological order;
+    EB/EBT need tau in I for the denominator), and by compactness of I such a function is continuous with finitely
+    many points of non-differentiability (`regularOn_of_anGerm`). About 330 lines, compiled after one round of name
+    fixes.
+  - **Statements:** `prop_df_equivalence` (all five, as stated) and `prop_nonmon_psnonmon_ii_five` (as stated); 40
+    statements, standard axioms only; full build and regression tests 224/224.
+  - **Found:** no false statement; the paper's proof is the one formalised. The P44 sentence is now out of date on
+    `prop:df-equivalence` and `prop:nonmon-psnonmon`(ii) too (next revision, at KC's go-ahead).
+  - **Not done:** `rem:kinks` (sign changes at kinks, its values); the analytic results; the bridge to Tim's semantics.
