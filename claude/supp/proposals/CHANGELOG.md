@@ -4,6 +4,15 @@ Written by Claude. One section per revision; the newest first.
 
 ## R5 (2026-10-07): from the Lean sessions L7 and L8; the held-back O1 and O2 adopted
 
+**Amended after L9, before KC's upload (2026-10-07).** KC: "Do 1 and 2 then" (the lower bounds of `rem:nm-min-size`
+and the DFQuAD criterion after the proof of `prop:eb6`, in Lean). R5 was not yet in Overleaf, so P44's orange sentence
+is amended in place: `prop:eb6` is checked "with the sentences after its proof", and "Remarks `rem:kinks` and
+`rem:nm-min-size`" replaces "Remark `rem:kinks`, and the upper bounds in Remark `rem:nm-min-size`". Still not in Lean:
+the QE examples after `prop:depth2`, and Table `table:depths`. Result as below (39 pages, same six changed lines
+against the uploaded R3), marking check: 0 unmarked insertions, 0 deletions without an OLD comment (143 OLD comment lines); 55/55 orange
+spans; only the draft's own Table 1 error.
+
+
 KC: "Add those to proposals. Also those held back - everything is I think in the appendix so we'll select what we don't
 need. Also update what's needed." R4 was never uploaded, so R5 contains it: upload R5 instead. Overleaf: KC said that it
 had not changed since the R3 upload, so no fresh download; the preview is compared with the uploaded R3

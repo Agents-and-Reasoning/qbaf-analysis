@@ -108,7 +108,7 @@
   "label": "R4 amended before upload (rem:kinks onto P44's checked list; SD-DFQuAD example in rem:kinks); Lean L7 on claude/lean: prop:mt-shape (Lipschitz chain along paths), prop:depth-bounds(ii) (polynomial certificate) and (iii) (amplifier QBAG from a strong effect); 46 statements; pushed (orchestrator only)"
  },
  "b9fea91f-291a-4b31-8405-ca0bd829eb67": {
-  "task": "O1O2-L8-R5",
-  "label": "Held-back optional proposals O1 (mt-shape polarity) and O2 (full proof of depth-bounds(iii)); Lean L8 on claude/lean: prop:qe-fig4 and prop:eb6 with arbitrary IS, strong-effect examples under SD-DFQuAD and QE; 49 statements; pushed; R5 of the proposals: O1, O2, the examples and P44's Lean sentence (orchestrator only)"
+  "task": "O1O2-L8-R5-L9",
+  "label": "Held-back optional proposals O1/O2; Lean L8 (prop:qe-fig4, prop:eb6 with arbitrary IS, strong-effect examples) and L9 (rem:nm-min-size lower bounds via difference quotients, DFQuAD criterion after prop:eb6) on claude/lean, 51 statements, pushed; R5 of the proposals (O1, O2, examples, P44's Lean sentence; amended after L9) (orchestrator only)"
  }
 }

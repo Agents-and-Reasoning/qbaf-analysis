@@ -35,6 +35,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | L6 | Lean: Remark `rem:kinks` (KC: "Then `rem:kinks`: a small step, since its example values come from the existing calculations", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `Kinks.lean`; `rem:kinks` as stated with its values (DFQuAD in closed form; EBT: tie point by the intermediate value theorem, signs by the chain rule, the two one-sided contributions by the L4 interval evaluation run over an interval of IS values); for SD-DFQuAD, which the remark names without an example, the QBAG of `fig:tree-like-dfquad`; 41 statements, standard axioms only; report and overview updated |
 | L7 | Lean: the next step of the analytic phase (KC: "proceed with the next lean step", 2026-10-07): `prop:mt-shape` and `prop:depth-bounds`(ii)–(iii) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `MtShape.lean` (`prop:mt-shape` by the paper's proof: along a path final strengths are 1-Lipschitz functions of each other, Lipschitz bounds for the five aggregation and influence functions; also the polarity version for every multitree-like QBAG), `DepthEbt.lean` (`D < 0.33` under EBT, polynomial certificate), `DepthAmp.lean` (QE, EB: depth arbitrarily close to 1, via copies of two topics with a strong effect, no sources); 46 statements, standard axioms only; report and overview updated |
 | L8 | Lean: `prop:qe-fig4` and `prop:eb6` (KC: "continue on open: prop:qe-fig4, prop:eb6", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `AnalyticTools.lean` (p-Max's `h` and its derivatives, `h' ≤ 3√3/8`; derivative signs on pieces of a curve, end points included), `QeFig4.lean` (`prop:qe-fig4` as stated, arbitrary IS, `m`, `M` as inf and sup), `Eb6.lean` (`prop:eb6` (i) and (ii) as stated, arbitrary IS; strong-effect examples under SD-DFQuAD and QE on that topology); 49 statements, standard axioms only; report and overview updated |
+| L9 | Lean: the lower bounds of `rem:nm-min-size` and the DFQuAD criterion after the proof of `prop:eb6` (KC: "Do 1 and 2 then", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `NmMinSize.lean` (≤ 2 arguments: unique paths; the remark's difference quotients for sum aggregation, `λ ≤ 3√3/8` (QE), `≤ 1/4` (EB); every QBAG with 3 arguments (QE, EB) and every attack-only one with 4 (EB) has monotone curves), `Eb6Dfquad.lean` (three affine pieces, valley/peak; the figure's best margin 1/50); 51 statements, standard axioms only; report and overview updated |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -733,3 +734,16 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   - 39 pages, only the draft's own Table 1 error, 55/55 orange spans; marking check clean (143 OLD comment lines).
     Against the uploaded R3 preview (`e7075b6`; KC: Overleaf unchanged) six of its lines change, plus five OLD comment
     lines. Log: `proposals/CHANGELOG.md`, R5; `proposals/INDEX.md`, "Revision R5".
+- 2026-10-07 (L9 and R5 amended; orchestrator only, no agent; Opus; same Claude Code session as L8 and R5). KC: "Do 1 and 2
+  then", i.e. the lower bounds of `rem:nm-min-size` and the DFQuAD criterion after the proof of `prop:eb6`.
+  - **`NmMinSize.lean`** (546 lines): at most two arguments, paths are unique, so `lemma:no-nmn-multitree` applies (all
+    five semantics). Sum aggregation: the remark's difference quotients, `Δ_z = λ_z Σ_u ε(u, z) Δ_u` with
+    `λ_z ∈ [0, L]`, `L = 3√3/8` (QE) and `1/4` (EB). Three arguments (QE, EB) and four in attack-only QBAGs (EB): the
+    sign of `Δ_t` depends only on the edges, so every curve is monotone. This covers all QBAGs of these sizes.
+  - **`Eb6Dfquad.lean`** (252 lines): `f_t - f_t'` under DFQuAD has slopes `k`, `μ`, `-k` on three pieces; it rises then
+    falls (no strong effect) or falls then rises (the criterion); the figure's best margin is `1/50`, at `(0, 4/5, 1)`.
+  - **Found:** no false statement; one detail in the remark's proof (the difference quotient where the two aggregates
+    coincide; any `λ ∈ [0, 1/4]` works), not worth a proposal.
+  - **R5 amended** (not yet uploaded): P44's orange sentence now lists `rem:nm-min-size` and the sentences after
+    `prop:eb6` as checked; still not in Lean: the QE examples after `prop:depth2`, Table `table:depths`.
+  - **Statements:** 51, standard axioms only; full build and regression tests 224/224.
