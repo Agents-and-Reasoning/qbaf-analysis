@@ -23,6 +23,16 @@ Snapshot: `nme-supp/overleaf-snapshot/` (checked identical to a fresh Overleaf d
 `main.tex` is the authors' draft of 2026-10-01, the base of every block. The Overleaf download after KC's upload is
 `overleaf-snapshot/2026-10-05/main.tex`.
 
+## Revision R4 (2026-10-07, the Lean sentence after L3–L5)
+
+At KC's go-ahead, Claude's orange sentence after KC's TO CHECK sentence (P44) now says what the Lean formalisation
+checks after the sessions L3–L5: everything listed holds as stated (effects with contributions under all five
+semantics), and `prop:df-equivalence` and `prop:incoming-R` (with the values in its proof and the last sentence of the
+appendix) move to the checked list. Still not in Lean: `rem:kinks`, the QE examples after `prop:depth2`, `prop:qe-fig4`,
+`prop:mt-shape`, `prop:eb6`, the lower bounds in `rem:nm-min-size`, `prop:depth-bounds`(ii), (iii), Table `table:depths`.
+KC's sentence is unchanged; the R3 sentence stays in the block as `% OLD (P44, R4)`. Overleaf had not changed since the
+R3 upload (KC), and the R4 preview differs from the uploaded R3 in this one line only. Log: `CHANGELOG.md`, R4.
+
 ## Revision R3 (2026-10-06, fixes from the Lean pilot)
 
 At KC's go-ahead, the findings of the Lean pilot (Lean-QBAFs, branch `claude/lean`, `QBAFs/NME/README.md`, "Findings
@@ -189,7 +199,7 @@ old text kept); *replace* (old text quoted in a `%% Old:` comment; used for floa
 | P23 | §4.2, after Fig 6 (l.660) | insert | The AOMT/SOMT rows: QE, SD-DFQuAD, EB, EBT via Figs 11–14 and the four new AOMT figures; DFQuAD impossible (affine FS), with "affine" defined and explained; new proposition, proof in P37. R2: KC's TO CHECK is in P44 | PROVED / CERTIFIED | T1_audit §4 C1, T3_B3 S3 | A | The proof (P37). |
 | P24 | §4.2, after Fig 6 (l.660) | insert | Shape of multitree examples (both topics reached, neither on the other's path, equal parity in AOMT); on Fig 6's topology EB = EBT have weak but never strong PNM, while DFQuAD/SD/QE have weak PNM for all IS in (0,1) with τ(t) ≠ τ(t′) (earlier Prop 14, generalised) | PROVED | T3_B1 §3, T4_D2 §3 | C | – |
 | P25 | §5, after l.684 | insert | T6: three sentences on magnitudes (depth; DFQuAD 1 vs EB 0.020, attack-only 0.58 vs 3.3·10⁻⁴; bounded under SD-DFQuAD/EBT, not under QE/EB); all numbers in the new Table `table:depths` (P39) | CERTIFIED (lower bounds) / PROVED (bounds) / EVIDENCE (optimality) | T4_D3 §2–6, T4_D1 | C | Framing. Every value except DFQuAD's 1 is a lower bound from a heuristic search; on Fig 4's topology DFQuAD's 0.25 is also a proved maximum (T4_D3 Prop F4(a), not proposed as text). A sharper EBT bound (0.1324) is available (T4_D3 Prop U.4). |
-| P44 | Appendix, before l.697 | TO CHECK | R2: one red note, merged from KC's four: KC has not checked part (ii) of Prop 3.2 and its proof, Props 4.7 and 4.9 (preview numbers) and their proofs, or anything in the appendix except Lemma 5.4 (`lem:turn`); all of these would need Lean. The critic's notes (what its independent checks covered) are in REVIEW.md §1 R3: after KC's sentence (unchanged), an orange sentence on what Claude's Lean pilot checks and what it does not yet. | EDITORIAL | KC's request | A | – |
+| P44 | Appendix, before l.697 | TO CHECK | R2: one red note, merged from KC's four: KC has not checked part (ii) of Prop 3.2 and its proof, Props 4.7 and 4.9 (preview numbers) and their proofs, or anything in the appendix except Lemma 5.4 (`lem:turn`); all of these would need Lean. The critic's notes (what its independent checks covered) are in REVIEW.md §1 R3: after KC's sentence (unchanged), an orange sentence on what Claude's Lean pilot checks and what it does not yet. R4: that sentence brought up to date after L3–L5. | EDITORIAL | KC's request | A | – |
 | P26 | Appendix, l.697 | insert | R2: what "set …, then …" means in the appendix proofs (opposite strict signs of the contribution, or of the difference of two); the last part of the appendix (further proofs, the definition of 𝓡) | EDITORIAL | REVIEW §3.17 | A | Only if P33–P39, P48 are kept. |
 | P27 | Appendix, proof of Prop 4.5 (l.831–840) | replace TODOs | QE, SD-DFQuAD, EB, EBT items, each with a weak (Ctrb points) and a strong (three points, Δ values) part; DFQuAD item unchanged | CERTIFIED | T3_B3 S4 | A | The EB values are tiny (Δ ≈ 1e-3). Drop the "σ(t) − σ(t′) = …" tails if you prefer the terser style. |
 | P28 | Appendix, proof of Prop 4.6 (l.842–852) | replace TODOs | QE, SD-DFQuAD, EB, EBT items (support-only via Figs 11–14, attack-only via the new figures); strong part for DFQuAD/Fig 6 | CERTIFIED | T3_B3 S5 | A | EB attack-only margin 3.3e-4. |

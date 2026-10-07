@@ -2,6 +2,30 @@
 
 Written by Claude. One section per revision; the newest first.
 
+## R4 (2026-10-07): the Lean sentence in KC's TO CHECK note, after L3–L5
+
+**Overleaf:** KC says that Overleaf has not changed since KC uploaded the R3 preview on 2026-10-06, so no fresh download
+was taken. `apply_proposals.py` still compares against the 2026-10-05 download and reports a difference. Against the R3
+`preview/main.tex` that KC uploaded (commit `e7075b6`), the R4 preview differs in one line, the P44 note, plus the
+comment line holding the R3 sentence.
+
+KC's go-ahead (2026-10-07): bring Claude's orange sentence after KC's TO CHECK sentence (P44, R3) up to date with the
+Lean sessions L3–L5 (branch `claude/lean` of Lean-QBAFs, `QBAFs/NME/README.md`). KC's sentence is unchanged.
+
+* **P44**, orange sentence:
+  * "with nonmonotonic and weak pseudo-nonmonotonic effects in their derivative-free form" becomes "as stated". Since L4
+    the figure effects are proved as Definition `def:nonmonotonic-effect` states them, with contributions, under all
+    five semantics. Since L5, part (ii) of `prop:nonmon-psnonmon` and `prop:df-equivalence` hold as stated.
+  * Now on the checked list: `prop:df-equivalence` (L3 for QE and EB, L5 for all five), and `prop:incoming-R`, with the
+    values in its proof and the last sentence of the appendix (L3).
+  * Still not in Lean: `rem:kinks`; the QE examples after `prop:depth2`; `prop:qe-fig4`, `prop:mt-shape` and `prop:eb6`;
+    the lower bounds in `rem:nm-min-size`; `prop:depth-bounds`(ii) and (iii); Table `table:depths`.
+  * The R3 sentence is kept in the block as `% OLD (P44, R4): ...`, because it is already in Overleaf (as for P39 in R3).
+
+**Result.** 50 blocks, 83 parts; 38 pages; only the draft's own Table 1 error; no undefined or multiply defined labels;
+55 probed orange spans found, 0 missing. Marking check (`r2_checks.check_marking`, base 2026-10-01 vs preview): 0 unmarked
+insertions, 0 deletions without an OLD comment (139 OLD comment lines).
+
 ## R3 (2026-10-06): fixes from the Lean pilot
 
 **In Overleaf:** KC uploaded `preview/main.tex` (R3) to Overleaf as `main.tex` on 2026-10-06. `apply_proposals.py`
