@@ -2,6 +2,45 @@
 
 Written by Claude. One section per revision; the newest first.
 
+## R5 (2026-10-07): from the Lean sessions L7 and L8; the held-back O1 and O2 adopted
+
+KC: "Add those to proposals. Also those held back - everything is I think in the appendix so we'll select what we don't
+need. Also update what's needed." R4 was never uploaded, so R5 contains it: upload R5 instead. Overleaf: KC said that it
+had not changed since the R3 upload, so no fresh download; the preview is compared with the uploaded R3
+`preview/main.tex` (commit `e7075b6`).
+
+* **P38**, statement of `prop:mt-shape` (O1, held back earlier the same day in `pending.tex`, now removed): "and the two
+  paths have the same polarity, i.e. the parts of the two paths after their last common argument contain numbers of
+  attacks of the same parity; in particular, if G is attack-only, these parts have lengths of the same parity". The
+  proof already shows this ("numbers of attacks of different parity"); Lean: `prop_mt_shape_polarity` (L7). The old
+  sentence is kept as `% OLD (P38, R5)`.
+* **P24**, its summary in §4.2: "moreover, the two paths must have the same polarity, so in attack-only multitree-like
+  QBAGs they continue with parts of equal length parity after they split"; and the strong effects on the topology of
+  Fig 6 cite "Proposition `prop:eb6` and the examples after it". Two `% OLD (P24, R5)` comments.
+* **P39**, proof of `prop:depth-bounds`(iii) (O2): the sketch is replaced by a full proof, the variant that Lean proves
+  (`prop_depth_bounds_iii`, L7): from a strong effect for x, t, t' (Figs `fig:support-only-qe`, `fig:support-only-eb`),
+  k copies of t attack and k copies of t' support a new topic T; its aggregate is k (f_t' - f_t), so
+  D(f_T) >= ι_w(kδ) - ι_w(-kδ), which tends to 1 under QE (w = 0) and to 1 - w² under EB. No sources, and the sketch's
+  gadgets (IS 0.96, 0 and 0.13, 0.64), which nothing had checked, are gone. Old text as `% OLD (P39, R5)`; the
+  block's status is now PROVED for (iii) too.
+* **P38**, after the proof of `prop:eb6`: strong effects on the topology of Fig 6 under SD-DFQuAD,
+  (w, w', p, q) = (0.7, 0.3, 1, 0), f_t - f_t' = 1/20, -1/15, 1/20 at τ(x) = 0, 1/2, 1, and under QE,
+  (0.4, 0.6, 0.2, 0.8), about 0.019, -0.101, 0.019. The main text (P24) claimed strong effects for some IS under
+  DFQuAD, SD-DFQuAD and QE, citing `prop:eb6`, which showed only DFQuAD's (Fig 6). Exact in Lean
+  (`prop_eb6_strong_examples`, L8); found by a search (best margins about 0.059 and 0.057). An insertion in Claude's
+  own text; nothing removed.
+* **P44**, Claude's sentence after KC's TO CHECK sentence: `prop:qe-fig4`, `prop:mt-shape`, `prop:eb6` (with the new
+  examples) and `prop:depth-bounds` move to the checked list (L7, L8). Still not in Lean: the QE examples after
+  `prop:depth2`, the lower bounds in `rem:nm-min-size`, the DFQuAD criterion after the proof of `prop:eb6`, and
+  Table `table:depths`. R4's sentence was never in Overleaf, so it gets no OLD comment; `% OLD (P44, R4)` still holds
+  the R3 sentence, which is the one in Overleaf.
+
+**Result.** 50 blocks, 83 parts; 39 pages (38 before: the longer proof of (iii)); only the draft's own Table 1 error; no
+undefined or multiply defined labels; 55 probed orange spans found, 0 missing. Marking check (`r2_checks.check_marking`,
+base 2026-10-01 vs preview): 0 unmarked insertions, 0 deletions without an OLD comment (143 OLD comment lines). Against
+the uploaded R3 `preview/main.tex` (commit `e7075b6`), the preview differs in six of its lines (P24, now three lines; P44; `rem:kinks`
+from R4, `prop:mt-shape`, the sentence after `prop:eb6`, the proof of `prop:depth-bounds`), plus five OLD comment lines.
+
 ## R4 (2026-10-07): the Lean sentence in KC's TO CHECK note, after L3–L6
 
 **Amended after L6, before KC's upload (2026-10-07).** KC: "Put them in" (the SD-DFQuAD example) and "Yes" (move

@@ -721,3 +721,15 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   - **Statements:** 49, standard axioms only (`#print axioms` on all 49); full build and regression tests 224/224.
   - **Not done:** the sentence after the proof of `prop:eb6` (DFQuAD criterion, best margin 0.02); the lower bounds
     in `rem:nm-min-size`, Table `table:depths`, the QE examples after `prop:depth2`; the bridge to Tim's semantics.
+- 2026-10-07 (R5; orchestrator only, no agent; Opus; same Claude Code session as L8). KC: "Add those to proposals. Also
+  those held back - everything is I think in the appendix so we'll select what we don't need. Also update what's
+  needed." R4 was never uploaded, so R5 contains it (upload R5 instead).
+  - O1 and O2 moved from `proposals/pending.tex` (removed) into `proposals.tex`: `prop:mt-shape` for every
+    multitree-like QBAG (P38; its summary in P24) and a full proof of `prop:depth-bounds`(iii) (P39). After the proof of
+    `prop:eb6` (P38): the strong-effect examples under SD-DFQuAD and QE found in L8; P24 cites them. P44: Claude's Lean
+    sentence after L7 and L8 (still not in Lean: the QE examples after `prop:depth2`, the lower bounds in
+    `rem:nm-min-size`, the DFQuAD criterion after `prop:eb6`, Table `table:depths`). Replaced Claude text already in
+    Overleaf kept as `% OLD (P<k>, R5)`.
+  - 39 pages, only the draft's own Table 1 error, 55/55 orange spans; marking check clean (143 OLD comment lines).
+    Against the uploaded R3 preview (`e7075b6`; KC: Overleaf unchanged) six of its lines change, plus five OLD comment
+    lines. Log: `proposals/CHANGELOG.md`, R5; `proposals/INDEX.md`, "Revision R5".
