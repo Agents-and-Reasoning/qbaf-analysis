@@ -34,6 +34,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | R4 | Claude's orange Lean sentence in KC's TO CHECK note (P44) brought up to date after L3–L5 (KC's go-ahead 2026-10-07; Overleaf unchanged since the R3 upload, KC); amended after L6 (KC: "Put them in", "Yes"): `rem:kinks` on the checked list, and an SD-DFQuAD example in `rem:kinks` (P33) | done 2026-10-07 (50 blocks, 38-page preview; differs from the uploaded R3 in the P44 line and the `rem:kinks` line only; the R3 sentence kept as `% OLD (P44, R4)`; marking check clean; `proposals/CHANGELOG.md`, R4); not yet in Overleaf |
 | L6 | Lean: Remark `rem:kinks` (KC: "Then `rem:kinks`: a small step, since its example values come from the existing calculations", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `Kinks.lean`; `rem:kinks` as stated with its values (DFQuAD in closed form; EBT: tie point by the intermediate value theorem, signs by the chain rule, the two one-sided contributions by the L4 interval evaluation run over an interval of IS values); for SD-DFQuAD, which the remark names without an example, the QBAG of `fig:tree-like-dfquad`; 41 statements, standard axioms only; report and overview updated |
 | L7 | Lean: the next step of the analytic phase (KC: "proceed with the next lean step", 2026-10-07): `prop:mt-shape` and `prop:depth-bounds`(ii)–(iii) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `MtShape.lean` (`prop:mt-shape` by the paper's proof: along a path final strengths are 1-Lipschitz functions of each other, Lipschitz bounds for the five aggregation and influence functions; also the polarity version for every multitree-like QBAG), `DepthEbt.lean` (`D < 0.33` under EBT, polynomial certificate), `DepthAmp.lean` (QE, EB: depth arbitrarily close to 1, via copies of two topics with a strong effect, no sources); 46 statements, standard axioms only; report and overview updated |
+| L8 | Lean: `prop:qe-fig4` and `prop:eb6` (KC: "continue on open: prop:qe-fig4, prop:eb6", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `AnalyticTools.lean` (p-Max's `h` and its derivatives, `h' ≤ 3√3/8`; derivative signs on pieces of a curve, end points included), `QeFig4.lean` (`prop:qe-fig4` as stated, arbitrary IS, `m`, `M` as inf and sup), `Eb6.lean` (`prop:eb6` (i) and (ii) as stated, arbitrary IS; strong-effect examples under SD-DFQuAD and QE on that topology); 49 statements, standard axioms only; report and overview updated |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -697,3 +698,26 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   - **Statements:** 46, standard axioms only (`#print axioms` on all 46); full build and regression tests 224/224.
   - **Not done:** `prop:qe-fig4`, `prop:eb6`, the lower bounds in `rem:nm-min-size`, Table `table:depths`, the QE examples
     after `prop:depth2`; the bridge to Tim's semantics.
+- 2026-10-07 (O1, O2 and L8; orchestrator only, no agent; Opus; new Claude Code session after L7). KC: "Make note on
+  the previous sessions two optional proposals, we may add them later to the paper. (Eventually we will move out many
+  of the results into the appendix, w/o publishing, but good to have them if ready.) And then continue on open:
+  prop:qe-fig4, prop:eb6."
+  - **Held-back proposals** `proposals/pending.tex` (not read by `apply_proposals.py`; preview and Overleaf unchanged),
+    listed in `proposals/INDEX.md` ("Held back"): O1, `prop:mt-shape` for every multitree-like QBAG (the two paths have
+    the same polarity; attack-only parity as an instance; statement in P38 and its summary in P24); O2, a full proof
+    of `prop:depth-bounds`(iii) instead of the sketch (P39), the variant Lean uses. Both ready to paste, with the old
+    text quoted, both checked in Lean (L7).
+  - **`AnalyticTools.lean`**, **`QeFig4.lean`**, **`Eb6.lean`** (1,256 lines, each file 15–35 s): both propositions as
+    stated, for `G.withIS τ'` with `G` the QBAG of the figure and `τ'` any IS in 𝕀, by the paper's proofs (closed forms of
+    the curves; monotone iff a derivative keeps its sign; one-sided derivatives on the pieces between kinks, end points
+    included). Details in `QBAFs/NME/README.md`, "Session L8".
+  - **Found:** no false statement. One gap: the main text after Figure 6 (P24) says that on its topology strong effects
+    occur for some IS under DFQuAD, SD-DFQuAD and QE, citing `prop:eb6`, but the proposition gives only weak effects for
+    these three and the sentence after its proof covers DFQuAD only. True: under SD-DFQuAD with
+    `(w, w', p, q) = (0.7, 0.3, 1, 0)`, `f_t - f_t'` is `1/20, -1/15, 1/20` at `τ(x) = 0, 1/2, 1`; under QE with
+    `(0.4, 0.6, 0.2, 0.8)` about `0.019, -0.101, 0.019` (search: best margins about 0.059 and 0.057). Lean:
+    `prop_eb6_strong_examples`. A clause in the sentence after the proof could give them (for KC; not in the
+    proposals). R4's P44 sentence (not yet uploaded) also lists `prop:qe-fig4` and `prop:eb6` as not in Lean.
+  - **Statements:** 49, standard axioms only (`#print axioms` on all 49); full build and regression tests 224/224.
+  - **Not done:** the sentence after the proof of `prop:eb6` (DFQuAD criterion, best margin 0.02); the lower bounds
+    in `rem:nm-min-size`, Table `table:depths`, the QE examples after `prop:depth2`; the bridge to Tim's semantics.

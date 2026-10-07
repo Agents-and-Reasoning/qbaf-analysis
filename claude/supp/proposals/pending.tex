@@ -1,0 +1,40 @@
+% =====================================================================================================
+% Optional proposals, ready but held back. Written by Claude, 2026-10-07, from the Lean session L7
+% (Lean-QBAFs, branch claude/lean, QBAFs/NME/README.md, "Findings for the paper", L7).
+%
+% KC (2026-10-07): note them; they may be added to the paper later (many results will eventually move to an
+% appendix that is not published, so it is good to have these ready). They are NOT in proposals.tex, and
+% apply_proposals.py does not read this file: preview/main.tex and Overleaf are unchanged.
+%
+% Both change Claude's own text, which is already in Overleaf (R2): O1 the statement of prop:mt-shape (block P38)
+% and its summary in Sec. 4.2 (block P24), O2 the sketch in the proof of prop:depth-bounds(iii) (block P39). To
+% adopt one, edit those blocks in proposals.tex and keep the replaced text as "% OLD (P<k>, R<n>): ..." comments,
+% as R3 did for P39. The "Old" text below is quoted from preview/main.tex (R4).
+% Both are checked in Lean (status PROVED): O1 is prop_mt_shape_polarity, O2 is prop_depth_bounds_iii
+% (QBAFs/NME/Statements.lean; DepthAmp.lean has the construction).
+% =====================================================================================================
+
+
+%% ---- O1: prop:mt-shape for all multitree-like QBAGs: the two paths have the same polarity  [status: PROVED, Lean prop_mt_shape_polarity]
+%% Why: the proof already shows it ("If the two parts contain numbers of attacks of different parity (in attack-only
+%% QBAGs: if their lengths have different parity) ..."), but the statement claims it only for attack-only QBAGs.
+%% The attack-only case becomes an instance. The proof needs no change.
+%%
+%% Part 1. Location: block P38, statement of prop:mt-shape.
+%% Old: Then $\argx$ reaches $\argt$ and $\argtt$, neither topic lies on the path from $\argx$ to the other, and, if $G$ is attack-only, the parts of the two paths after their last common argument have lengths of the same parity.
+Then $\argx$ reaches $\argt$ and $\argtt$, neither topic lies on the path from $\argx$ to the other, and the two paths have the same polarity, i.e.\ the parts of the two paths after their last common argument contain numbers of attacks of the same parity; in particular, if $G$ is attack-only, these parts have lengths of the same parity.
+%%
+%% Part 2. Location: block P24, Sec. 4.2, the sentence after Figure 6 that summarises prop:mt-shape.
+%% Old: in attack-only multitree-like QBAGs, the two paths must moreover continue with parts of equal length parity after they split (Proposition~\ref{prop:mt-shape} in the appendix; all five semantics).
+moreover, the two paths must have the same polarity, so in attack-only multitree-like QBAGs they continue with parts of equal length parity after they split (Proposition~\ref{prop:mt-shape} in the appendix; all five semantics).
+
+
+%% ---- O2: prop:depth-bounds(iii): a full proof instead of the sketch  [status: PROVED, Lean prop_depth_bounds_iii]
+%% Why: the sketch starts from a turn of f_u - f_v and needs sources that shift the aggregate of the new topic; its
+%% two gadgets (QE: IS(u) = 0.96, IS(v) = 0; EB: 0.13, 0.64) are not checked anywhere. Starting from a strong
+%% pseudo-nonmonotonic effect instead needs no sources, and the paper's own figures provide one under QE and EB.
+%% The statement is unchanged; "Sketch:" goes.
+%%
+%% Location: block P39, proof of prop:depth-bounds, item (iii).
+%% Old: (iii) Sketch: take arguments $\argu$, $\mathsf{v}$ such that $f_{\argu} - f_{\mathsf{v}}$ has a turn of margin $\mu > 0$ at $s_1 < s_2 < s_3$, say a peak (for a valley, exchange $\argu$ and $\mathsf{v}$; e.g.\ under QE: $\argx$ attacks $\argu$ and $\mathsf{v}$, $\argu$ supports $\mathsf{v}$, $\is(\argu) = 0.96$, $\is(\mathsf{v}) = 0$; under EB: $\argx$ supports $\argu$ and $\mathsf{v}$, $\is(\argu) = 0.13$, $\is(\mathsf{v}) = 0.64$). Add $k - 1$ copies of $\argu$ and of $\mathsf{v}$ (same IS and parents), a topic $T$ supported by $\argu$ and its copies and attacked by $\mathsf{v}$ and its copies, and sources that shift the aggregate of $T$ by a constant, so that, with sum aggregation, the aggregate of $T$ is at least $k\mu/2$ at $s_2$ and at most $-k\mu/2$ at $s_1$ and $s_3$. With $\is(T) = 0$, QE gives $f_T(s_2) \geq h(k\mu/2)$ and $f_T(s_1) = f_T(s_3) = 0$, a depth tending to $1$ as $k$ grows; under EB with $\is(T) = w > 0$ the depth tends to $1 - w^2$, and then let $w \to 0$.
+(iii) Let a strong pseudo-nonmonotonic effect occur for $\argx, \argt, \argtt$ with $\argt, \argtt \neq \argx$, so that $g := f_{\argtt} - f_{\argt}$ is negative at $s_1$, positive at $s_2$ and negative at $s_3$ for some $s_1 < s_2 < s_3$, and let $\delta > 0$ be the smallest of $|g(s_1)|$, $|g(s_2)|$, $|g(s_3)|$. Under QE and under EB, Figures~\ref{fig:support-only-qe} and~\ref{fig:support-only-eb} give such QBAGs (exchanging the topics where needed). For $k \geq 1$, add $k$ copies of $\argt$ and $k$ copies of $\argtt$, each with the IS and the attackers and supporters of its original, and a topic $T$ with $\is(T) = w$ that is attacked by the copies of $\argt$ and supported by the copies of $\argtt$. The new arguments are parents of no old argument, so the old final strengths do not change; and as $\argt, \argtt \neq \argx$, each copy has the IS of its original for every $s$, so, the semantics being modular, the same FS. With sum aggregation, the aggregate of $T$ is therefore $k\,g(s)$: at most $-k\delta$ at $s_1$ and $s_3$, and at least $k\delta$ at $s_2$. The influence function is non-decreasing in the aggregate, so $f_T$ rises by at least $\iota_w(k\delta) - \iota_w(-k\delta)$ from $s_1$ to $s_2$ and falls by as much from $s_2$ to $s_3$, and $D(f_T) \geq \iota_w(k\delta) - \iota_w(-k\delta)$. Under QE with $w = 0$, this is $h(k\delta) = (k\delta)^2/(1 + (k\delta)^2)$, which tends to $1$ as $k$ grows. Under EB with $w > 0$, $\iota_w(\alpha) = 1 - (1 - w^2)/(1 + we^{\alpha})$ tends to $1$ as $\alpha \to \infty$ and to $w^2$ as $\alpha \to -\infty$, so the bound tends to $1 - w^2$, which exceeds $1 - \varepsilon$ for small $w > 0$.

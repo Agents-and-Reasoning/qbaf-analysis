@@ -23,6 +23,16 @@ Snapshot: `nme-supp/overleaf-snapshot/` (checked identical to a fresh Overleaf d
 `main.tex` is the authors' draft of 2026-10-01, the base of every block. The Overleaf download after KC's upload is
 `overleaf-snapshot/2026-10-05/main.tex`.
 
+## Held back: optional proposals O1, O2 (2026-10-07, `pending.tex`)
+
+Ready to paste, but not in `proposals.tex` and not applied (KC: they may be added later, e.g. to an appendix that is not
+published). Both come from the Lean session L7, are checked in Lean, and change Claude's own text already in Overleaf.
+
+| id | where | change | Lean |
+|---|---|---|---|
+| O1 | P38, statement of `prop:mt-shape`; P24, its summary in §4.2 | the two paths have the same polarity in every multitree-like QBAG (the proof already shows it); the attack-only parity of lengths becomes an instance | `prop_mt_shape_polarity` |
+| O2 | P39, proof of `prop:depth-bounds`(iii) | a full proof instead of the sketch: start from a strong pseudo-nonmonotonic effect (Figs `fig:support-only-qe`, `fig:support-only-eb`), add `k` copies of each topic and a new topic; no sources, no unchecked gadgets | `prop_depth_bounds_iii` |
+
 ## Revision R4 (2026-10-07, the Lean sentence after L3–L6)
 
 At KC's go-ahead, Claude's orange sentence after KC's TO CHECK sentence (P44) now says what the Lean formalisation

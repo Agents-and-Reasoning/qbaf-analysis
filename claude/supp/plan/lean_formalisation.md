@@ -1,8 +1,8 @@
 # Lean formalisation of the NME paper
 
-2026-10-05 (plan), updated 2026-10-07 (pilot done; follow-up sessions L3 to L7) · written by Claude (Anthropic) for KC, to discuss with Tim · paper version: R3 as uploaded to Overleaf on 2026-10-06
+2026-10-05 (plan), updated 2026-10-07 (pilot done; follow-up sessions L3 to L8) · written by Claude (Anthropic) for KC, to discuss with Tim · paper version: R3 as uploaded to Overleaf on 2026-10-06
 
-The pilot is done, with its stretch goal, and five follow-up sessions (L3 to L7) went further: 46 statements, naming the paper's results by their LaTeX labels, are proved in Lean, using only Lean's standard axioms. Since L4 the examples' effects are proved as the paper defines them, with contributions, under all five semantics, and since L5 `prop:df-equivalence` holds as stated for all five; L6 added Remark `rem:kinks`, and L7 `prop:mt-shape` and `prop:depth-bounds`(ii) and (iii). It is a prototype on the branch `claude/lean` of Lean-QBAFs, not yet reviewed by Tim, and the design decisions below are still Tim's. Formalising found no false statement, but a few gaps in the paper's proofs, which are now fixed in the paper (revision R3). The first section is the status; the rest of this page is the plan as written on 2026-10-05, before the pilot.
+The pilot is done, with its stretch goal, and six follow-up sessions (L3 to L8) went further: 49 statements, naming the paper's results by their LaTeX labels, are proved in Lean, using only Lean's standard axioms. Since L4 the examples' effects are proved as the paper defines them, with contributions, under all five semantics, and since L5 `prop:df-equivalence` holds as stated for all five; L6 added Remark `rem:kinks`, L7 `prop:mt-shape` and `prop:depth-bounds`(ii) and (iii), and L8 `prop:qe-fig4` and `prop:eb6`. It is a prototype on the branch `claude/lean` of Lean-QBAFs, not yet reviewed by Tim, and the design decisions below are still Tim's. Formalising found no false statement, but a few gaps in the paper's proofs, which are now fixed in the paper (revision R3). The first section is the status; the rest of this page is the plan as written on 2026-10-05, before the pilot.
 
 ## Status after the pilot (2026-10-07)
 
@@ -34,6 +34,7 @@ The pilot is done, with its stretch goal, and five follow-up sessions (L3 to L7)
 | L5 (2026-10-07) | The regularity in `prop:df-equivalence` for all five semantics: every curve is piecewise analytic, so it has finitely many kinks; hence `prop:df-equivalence` and `prop:nonmon-psnonmon`(ii) as stated |
 | L6 (2026-10-07) | Remark `rem:kinks` with its examples and values: the DFQuAD one in closed form; the EBT one with the tie point found by the intermediate value theorem and the two one-sided contributions bounded by the interval evaluation of L4, run over an interval of IS values; for SD-DFQuAD, which the remark names without an example, the QBAG of `fig:tree-like-dfquad` |
 | L7 (2026-10-07) | `prop:mt-shape` (by the paper's proof: along a path, final strengths are 1-Lipschitz functions of each other), and a strengthening its proof gives; `prop:depth-bounds`(ii) (a polynomial certificate for the bound 0.33 under EBT) and (iii) (copies of two topics with a strong effect amplify it, under QE and EB) |
+| L8 (2026-10-07) | `prop:qe-fig4` and `prop:eb6`, each on the topology of a figure with arbitrary IS, by the paper's proofs (closed forms of the curves; monotonicity from the sign of a derivative, also one-sided at kinks); examples of strong effects on the topology of `fig:tree-like-dfquad` under SD-DFQuAD and QE |
 
 The regression tests use exact rationals (DFQuAD, QE, SD-DFQuAD) and certified intervals (EB, EBT), proved to agree with the real-valued semantics, instead of the Floats the plan had in mind.
 
@@ -51,13 +52,13 @@ The regression tests use exact rationals (DFQuAD, QE, SD-DFQuAD) and certified i
 - The proof of `prop:depth2` says why u ≥ 0.
 - `prop:depth-bounds` uses sup and inf instead of max and min (which need continuity), and its proof now treats t = x, which the bounds (i) and (ii) skipped.
 - The corollary in Section 4.2 has a label, `cor:pnm-attackonly`, as Lean cites results by label.
-- KC's red TO CHECK note at the start of the appendix still says that KC has not checked these results. An orange sentence after it lists what the Lean pilot checks and what it does not yet. Revision R4 of the proposals (2026-10-07, not yet in Overleaf) brought that sentence up to date after L3 to L6 (amended after L6, before the upload); it still lists `prop:mt-shape` and `prop:depth-bounds`(ii) and (iii), done since L7, as not in Lean.
+- KC's red TO CHECK note at the start of the appendix still says that KC has not checked these results. An orange sentence after it lists what the Lean pilot checks and what it does not yet. Revision R4 of the proposals (2026-10-07, not yet in Overleaf) brought that sentence up to date after L3 to L6 (amended after L6, before the upload); it still lists `prop:mt-shape` and `prop:depth-bounds`(ii) and (iii), done since L7, and `prop:qe-fig4` and `prop:eb6`, done since L8, as not in Lean.
 
-L3 to L6 found no false statement either. L6 found one gap: `rem:kinks` says that sign changes at kinks occur under DFQuAD, SD-DFQuAD and EBT, but gives examples only for DFQuAD and EBT. The QBAG of `fig:tree-like-dfquad` works under SD-DFQuAD too; R4 adds this to the remark. L7 found no gap. The proof of `prop:mt-shape` gives more than its statement: in every multitree-like QBAG, not only in attack-only ones, the two paths must have the same polarity. Lean proves `prop:depth-bounds`(iii), which the paper only sketches, by a variant of the sketch that needs no sources.
+L3 to L6 found no false statement either. L6 found one gap: `rem:kinks` says that sign changes at kinks occur under DFQuAD, SD-DFQuAD and EBT, but gives examples only for DFQuAD and EBT. The QBAG of `fig:tree-like-dfquad` works under SD-DFQuAD too; R4 adds this to the remark. L7 found no gap. The proof of `prop:mt-shape` gives more than its statement: in every multitree-like QBAG, not only in attack-only ones, the two paths must have the same polarity. Lean proves `prop:depth-bounds`(iii), which the paper only sketches, by a variant of the sketch that needs no sources. L8 found one gap: the main text after Figure 6 says that on its topology strong effects occur for some IS under DFQuAD, SD-DFQuAD and QE, citing `prop:eb6`, which shows such an effect only for DFQuAD; they do occur under the other two, and Lean checks an example for each.
 
 **Open.**
 
-- Not yet in Lean: `prop:qe-fig4`, `prop:eb6`, the QE examples after `prop:depth2` (the paper gives no IS values), the size lower bounds in `rem:nm-min-size`, and Table `table:depths`.
+- Not yet in Lean: the QE examples after `prop:depth2` (the paper gives no IS values), the size lower bounds in `rem:nm-min-size`, and Table `table:depths`.
 - A bridge theorem to Tim's `QBAFs/Semantics.lean`, and porting Tim's tests.
 
 **For Tim.**
