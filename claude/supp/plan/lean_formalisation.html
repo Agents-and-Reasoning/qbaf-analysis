@@ -48,9 +48,9 @@ nav a { margin-right: 14px; white-space: nowrap; }
 <main>
 
 <h1>Lean formalisation of the NME paper</h1>
-<p class="byline">2026-10-05 (plan), updated 2026-10-07 (pilot done; follow-up sessions L3 to L6) · written by Claude (Anthropic) for KC, to discuss with Tim · paper version: R3 as uploaded to Overleaf on 2026-10-06</p>
+<p class="byline">2026-10-05 (plan), updated 2026-10-07 (pilot done; follow-up sessions L3 to L7) · written by Claude (Anthropic) for KC, to discuss with Tim · paper version: R3 as uploaded to Overleaf on 2026-10-06</p>
 
-<p class="lead">The pilot is done, with its stretch goal, and four follow-up sessions (L3 to L6) went further: 41 statements, naming the paper's results by their LaTeX labels, are proved in Lean, using only Lean's standard axioms. Since L4 the examples' effects are proved as the paper defines them, with contributions, under all five semantics, and since L5 <code>prop:df-equivalence</code> holds as stated for all five; L6 added Remark <code>rem:kinks</code>. It is a prototype on the branch <code>claude/lean</code> of Lean-QBAFs, not yet reviewed by Tim, and the design decisions below are still Tim's. Formalising found no false statement, but a few gaps in the paper's proofs, which are now fixed in the paper (revision R3). The first section is the status; the rest of this page is the plan as written on 2026-10-05, before the pilot.</p>
+<p class="lead">The pilot is done, with its stretch goal, and five follow-up sessions (L3 to L7) went further: 46 statements, naming the paper's results by their LaTeX labels, are proved in Lean, using only Lean's standard axioms. Since L4 the examples' effects are proved as the paper defines them, with contributions, under all five semantics, and since L5 <code>prop:df-equivalence</code> holds as stated for all five; L6 added Remark <code>rem:kinks</code>, and L7 <code>prop:mt-shape</code> and <code>prop:depth-bounds</code>(ii) and (iii). It is a prototype on the branch <code>claude/lean</code> of Lean-QBAFs, not yet reviewed by Tim, and the design decisions below are still Tim's. Formalising found no false statement, but a few gaps in the paper's proofs, which are now fixed in the paper (revision R3). The first section is the status; the rest of this page is the plan as written on 2026-10-05, before the pilot.</p>
 
 <nav>
 <a href="#status">Status after the pilot</a>
@@ -63,12 +63,12 @@ nav a { margin-right: 14px; white-space: nowrap; }
 </nav>
 
 <h2 id="status">Status after the pilot (2026-10-07)</h2>
-<p><strong>Where it is.</strong> Branch <code>claude/lean</code> of <code>Agents-and-Reasoning/Lean-QBAFs</code> (pushed, not merged; <code>main</code> is untouched). The new layer <code>QBAFs/NME/</code> has 22 files with about 7,800 hand-written lines, plus generated files for 24 figure QBAGs and for the contributions in 14 of them, and does not import Tim's files. The full report is <code>QBAFs/NME/README.md</code>; the file to review is <code>QBAFs/NME/Statements.lean</code>. Build: <code>lake build QBAFs.NME</code> (Lean and Mathlib v4.34.1).</p>
+<p><strong>Where it is.</strong> Branch <code>claude/lean</code> of <code>Agents-and-Reasoning/Lean-QBAFs</code> (pushed, not merged; <code>main</code> is untouched). The new layer <code>QBAFs/NME/</code> has 25 files with about 8,900 hand-written lines, plus generated files for 24 figure QBAGs and for the contributions in 14 of them, and does not import Tim's files. The full report is <code>QBAFs/NME/README.md</code>; the file to review is <code>QBAFs/NME/Statements.lean</code>. Build: <code>lake build QBAFs.NME</code> (Lean and Mathlib v4.34.1).</p>
 
 <p><strong>What it consists of.</strong></p>
 <ul>
 <li><strong>Definitions</strong> that mirror Sections 2 and 3: QBAGs with a real τ separate from the graph; paths, polarity and the topology predicates; modular semantics and the five semantics of Tables 2 and 3; final strengths (the iteration, which on acyclic QBAGs reaches the unique fixed point); contributions as one-sided derivatives within [0, 1]; the three effects and their derivative-free (turn) forms; Principle 1; the depth D(f).</li>
-<li><strong>No new axioms.</strong> For each of the 41 statements, <code>#print axioms</code> shows only Lean's standard <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, which all of Mathlib uses. There is no <code>sorry</code> and no <code>native_decide</code>.</li>
+<li><strong>No new axioms.</strong> For each of the 46 statements, <code>#print axioms</code> shows only Lean's standard <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, which all of Mathlib uses. There is no <code>sorry</code> and no <code>native_decide</code>.</li>
 <li><strong>Hypotheses instead of hidden assumptions.</strong> Where a proof in the paper uses a fact that its statement does not list, such as “final strengths lie in 𝕀”, the Lean theorem takes it as an explicit hypothesis (<code>FSInI</code>). The hypothesis is then proved for each semantics the theorem is applied to.</li>
 <li><strong>Examples.</strong> The 24 figure QBAGs are generated from the paper's TikZ code. Under DFQuAD, QE and SD-DFQuAD, Lean computes the exact rational final strengths and proves that they are the fixed point, that each printed value is the exact one rounded, the topology claims, and the claimed effects. Under EB and EBT the strengths are irrational, so Lean proves rational bounds about 10⁻¹² wide, from Taylor bounds on exp that the kernel checks itself. Since L3, under DFQuAD and SD-DFQuAD the effects are also proved with contributions: an evaluation on pairs (value, derivative), proved sound, gives exact derivatives at two points, which the kernel checks. Since L4, the same holds under EBT, with certified rational bounds on the derivatives instead of exact values; the evaluation refuses points where a maximum in EBT's aggregation could switch (a kink).</li>
 <li><strong>Regression tests</strong> (tests, not proofs). On the 194 certified witnesses of T3 and the 30 figure effects, Lean's values agree with QBAF-py, 224 of 224. This is evidence that the definitions compute what the notebooks compute.</li>
@@ -87,12 +87,13 @@ nav a { margin-right: 14px; white-space: nowrap; }
 <tr><td>L4 (2026-10-07)</td><td>The effects of the 4 EBT figures with contributions; with them, all existence results of Section 4 hold with contributions under all five semantics</td></tr>
 <tr><td>L5 (2026-10-07)</td><td>The regularity in <code>prop:df-equivalence</code> for all five semantics: every curve is piecewise analytic, so it has finitely many kinks; hence <code>prop:df-equivalence</code> and <code>prop:nonmon-psnonmon</code>(ii) as stated</td></tr>
 <tr><td>L6 (2026-10-07)</td><td>Remark <code>rem:kinks</code> with its examples and values: the DFQuAD one in closed form; the EBT one with the tie point found by the intermediate value theorem and the two one-sided contributions bounded by the interval evaluation of L4, run over an interval of IS values; for SD-DFQuAD, which the remark names without an example, the QBAG of <code>fig:tree-like-dfquad</code></td></tr>
+<tr><td>L7 (2026-10-07)</td><td><code>prop:mt-shape</code> (by the paper's proof: along a path, final strengths are 1-Lipschitz functions of each other), and a strengthening its proof gives; <code>prop:depth-bounds</code>(ii) (a polynomial certificate for the bound 0.33 under EBT) and (iii) (copies of two topics with a strong effect amplify it, under QE and EB)</td></tr>
 </tbody></table></div>
 <p>The regression tests use exact rationals (DFQuAD, QE, SD-DFQuAD) and certified intervals (EB, EBT), proved to agree with the real-valued semantics, instead of the Floats the plan had in mind.</p>
 
 <p><strong>What “proved in Lean” certifies.</strong> Lean's kernel has checked a proof of each Lean statement, so an error in the proof scripts cannot get through. There are four limits:</p>
 <ol>
-<li><strong>Fidelity.</strong> What is certified is the Lean statement, not the English one. Whether the definitions and the 41 statements say what the paper says needs a human reader. This is the review we ask of Tim; <code>Statements.lean</code> opens with a table from the paper's notions to the Lean names.</li>
+<li><strong>Fidelity.</strong> What is certified is the Lean statement, not the English one. Whether the definitions and the 46 statements say what the paper says needs a human reader. This is the review we ask of Tim; <code>Statements.lean</code> opens with a table from the paper's notions to the Lean names.</li>
 <li><strong>Form.</strong> Since L4, nonmonotonic and weak effects in the examples are proved as the paper defines them, by derivatives, under all five semantics. Since L5, <code>prop:df-equivalence</code> and <code>prop:nonmon-psnonmon</code>(ii) are proved as stated for all five semantics. Strong effects are proved as defined, and the “no effect” results (<code>prop:no-nmn-consistent-polarity</code>, <code>lemma:no-nmn-multitree</code>, <code>prop:dfquad-onepolarity-multitree</code>) hold in the paper's derivative form.</li>
 <li><strong>Coverage.</strong> See “Open” below.</li>
 <li><strong>Trust base.</strong> Lean's kernel and Mathlib's definitions (derivatives, exp), as for any Lean proof.</li>
@@ -105,19 +106,19 @@ nav a { margin-right: 14px; white-space: nowrap; }
 <li>The proof of <code>prop:depth2</code> says why u ≥ 0.</li>
 <li><code>prop:depth-bounds</code> uses sup and inf instead of max and min (which need continuity), and its proof now treats t = x, which the bounds (i) and (ii) skipped.</li>
 <li>The corollary in Section 4.2 has a label, <code>cor:pnm-attackonly</code>, as Lean cites results by label.</li>
-<li>KC's red TO CHECK note at the start of the appendix still says that KC has not checked these results. An orange sentence after it lists what the Lean pilot checks and what it does not yet. Revision R4 of the proposals (2026-10-07, not yet in Overleaf) brought that sentence up to date after L3 to L5; it still lists <code>rem:kinks</code>, done since L6, as not in Lean.</li>
+<li>KC's red TO CHECK note at the start of the appendix still says that KC has not checked these results. An orange sentence after it lists what the Lean pilot checks and what it does not yet. Revision R4 of the proposals (2026-10-07, not yet in Overleaf) brought that sentence up to date after L3 to L6 (amended after L6, before the upload); it still lists <code>prop:mt-shape</code> and <code>prop:depth-bounds</code>(ii) and (iii), done since L7, as not in Lean.</li>
 </ul>
-<p>L3 to L6 found no false statement either. L6 found one gap: <code>rem:kinks</code> says that sign changes at kinks occur under DFQuAD, SD-DFQuAD and EBT, but gives examples only for DFQuAD and EBT. The QBAG of <code>fig:tree-like-dfquad</code> works under SD-DFQuAD too.</p>
+<p>L3 to L6 found no false statement either. L6 found one gap: <code>rem:kinks</code> says that sign changes at kinks occur under DFQuAD, SD-DFQuAD and EBT, but gives examples only for DFQuAD and EBT. The QBAG of <code>fig:tree-like-dfquad</code> works under SD-DFQuAD too; R4 adds this to the remark. L7 found no gap. The proof of <code>prop:mt-shape</code> gives more than its statement: in every multitree-like QBAG, not only in attack-only ones, the two paths must have the same polarity. Lean proves <code>prop:depth-bounds</code>(iii), which the paper only sketches, by a variant of the sketch that needs no sources.</p>
 
 <p><strong>Open.</strong></p>
 <ul>
-<li>Not yet in Lean: <code>prop:qe-fig4</code>, <code>prop:mt-shape</code>, <code>prop:eb6</code>, the QE examples after <code>prop:depth2</code> (the paper gives no IS values), the size lower bounds in <code>rem:nm-min-size</code>, <code>prop:depth-bounds</code>(ii)–(iii), and Table <code>table:depths</code>.</li>
+<li>Not yet in Lean: <code>prop:qe-fig4</code>, <code>prop:eb6</code>, the QE examples after <code>prop:depth2</code> (the paper gives no IS values), the size lower bounds in <code>rem:nm-min-size</code>, and Table <code>table:depths</code>.</li>
 <li>A bridge theorem to Tim's <code>QBAFs/Semantics.lean</code>, and porting Tim's tests.</li>
 </ul>
 
 <p><strong>For Tim.</strong></p>
 <ol>
-<li>Review the definitions and <code>Statements.lean</code> (666 lines) against the paper.</li>
+<li>Review the definitions and <code>Statements.lean</code> (740 lines) against the paper.</li>
 <li>The design decisions below, now with a prototype to look at. The prototype follows every proposal. One has a consequence: it uses Lean and Mathlib v4.34.1 (the Lean MCP server refuses versions below 4.24), and Tim's files do not build there (8 errors in <code>QBAF.lean</code>, a renamed import in <code>Semantics.lean</code>). Should Tim's files be ported, or the layer stay separate?</li>
 <li>Merge <code>claude/lean</code> into <code>main</code> by a PR, or keep it as a branch for now.</li>
 </ol>

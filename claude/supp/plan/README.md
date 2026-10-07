@@ -33,6 +33,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | L5 | Lean: the regularity in `prop:df-equivalence` (finitely many kinks) for DFQuAD, SD-DFQuAD and EBT (suggestion 2 at the end of L4; KC: "Do 2 now", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `PiecewiseAnalytic.lean` (analytic germs on each side of a point, closed under the operations of the five semantics incl. `max` via isolated zeros; induction along a topological order; compactness of 𝕀); `prop:df-equivalence` and `prop:nonmon-psnonmon`(ii) as stated for all five semantics; 40 statements, standard axioms only; report and overview updated |
 | R4 | Claude's orange Lean sentence in KC's TO CHECK note (P44) brought up to date after L3–L5 (KC's go-ahead 2026-10-07; Overleaf unchanged since the R3 upload, KC); amended after L6 (KC: "Put them in", "Yes"): `rem:kinks` on the checked list, and an SD-DFQuAD example in `rem:kinks` (P33) | done 2026-10-07 (50 blocks, 38-page preview; differs from the uploaded R3 in the P44 line and the `rem:kinks` line only; the R3 sentence kept as `% OLD (P44, R4)`; marking check clean; `proposals/CHANGELOG.md`, R4); not yet in Overleaf |
 | L6 | Lean: Remark `rem:kinks` (KC: "Then `rem:kinks`: a small step, since its example values come from the existing calculations", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `Kinks.lean`; `rem:kinks` as stated with its values (DFQuAD in closed form; EBT: tie point by the intermediate value theorem, signs by the chain rule, the two one-sided contributions by the L4 interval evaluation run over an interval of IS values); for SD-DFQuAD, which the remark names without an example, the QBAG of `fig:tree-like-dfquad`; 41 statements, standard axioms only; report and overview updated |
+| L7 | Lean: the next step of the analytic phase (KC: "proceed with the next lean step", 2026-10-07): `prop:mt-shape` and `prop:depth-bounds`(ii)–(iii) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `MtShape.lean` (`prop:mt-shape` by the paper's proof: along a path final strengths are 1-Lipschitz functions of each other, Lipschitz bounds for the five aggregation and influence functions; also the polarity version for every multitree-like QBAG), `DepthEbt.lean` (`D < 0.33` under EBT, polynomial certificate), `DepthAmp.lean` (QE, EB: depth arbitrarily close to 1, via copies of two topics with a strong effect, no sources); 46 statements, standard axioms only; report and overview updated |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -675,3 +676,24 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   SD-DFQuAD (the QBAG of `fig:tree-like-dfquad`; about −0.039 just before 0.8 and +0.76 just after). Against the uploaded
   R3 the preview differs in these two lines plus the OLD comment line. 38 pages, 55/55 orange spans, marking check clean.
   Log: `proposals/CHANGELOG.md`, R4 (amended).
+- 2026-10-07 (L7; orchestrator only, no agent; Opus; same Claude Code session as R4 amended). KC: "proceed with the
+  next lean step". Chosen from the open analytic results: `prop:mt-shape` and `prop:depth-bounds`(ii) and (iii).
+  - **`MtShape.lean`** (566 lines): `prop:mt-shape` as stated, by the paper's proof. Each failing condition makes
+    `f_t - f_t'` monotone. If `t` lies on the path to `t'`, `f_t' = Φ ∘ f_t` with `Φ` 1-Lipschitz on 𝕀 (`chain`): every
+    argument on the path has one parent that depends on `τ(x)`, and each aggregation and influence function is
+    1-Lipschitz (`LipHyp`, all five; the Euler-based one without calculus). The attack-only parity claim is stated for
+    every common argument of the two paths.
+  - **`DepthEbt.lean`** (95 lines): `prop:depth-bounds`(ii), `D(f_t) < 0.33` under EBT. The bound on
+    `ι_w(1) - ι_w(-1)` reduces, with Mathlib's bounds on e, to a cubic with minimum about 4·10⁻⁴ on 𝕀, certified by
+    `nlinarith` with two hint terms.
+  - **`DepthAmp.lean`** (352 lines): `prop:depth-bounds`(iii) under QE and EB. The construction differs from the
+    sketch: `k` copies of `t'` support and `k` copies of `t` attack a new topic `T`, where `x, t, t'` have a strong
+    effect (`fig:support-only-qe`, `fig:support-only-eb`). The aggregate of `T` is `k (f_t' - f_t)`, and no sources are
+    needed.
+  - **Found:** no false statement. `prop:mt-shape`'s proof gives more than its statement: in every multitree-like QBAG
+    the two paths have the same polarity (`prop_mt_shape_polarity`). The sketch of `prop:depth-bounds`(iii) could become a
+    short full proof with the variant above; its two gadgets are not checked. R4's P44 sentence (not yet uploaded) now
+    lists `prop:mt-shape` and `prop:depth-bounds`(ii), (iii) as not in Lean, which is out of date (for KC).
+  - **Statements:** 46, standard axioms only (`#print axioms` on all 46); full build and regression tests 224/224.
+  - **Not done:** `prop:qe-fig4`, `prop:eb6`, the lower bounds in `rem:nm-min-size`, Table `table:depths`, the QE examples
+    after `prop:depth2`; the bridge to Tim's semantics.
