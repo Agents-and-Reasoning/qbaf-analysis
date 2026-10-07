@@ -98,5 +98,9 @@
  "86f8698a-beae-4ce2-8882-d0ea9b525867": {
   "task": "L4-L5",
   "label": "Lean L4 and L5 on claude/lean: EBT figures with contributions (interval value-derivative pairs, decide +kernel); regularity of prop:df-equivalence for all five semantics (analytic germs, isolated zeros, compactness); 40 statements; pushed (orchestrator only)"
+ },
+ "db4a9d2d-d3fb-42c4-a4ed-9a5b9e70d449": {
+  "task": "R4-L6",
+  "label": "R4: P44's Lean sentence brought up to date after L3-L5 (proposals, preview); Lean L6 on claude/lean: rem:kinks (closed forms for DFQuAD/SD-DFQuAD, EBT tie point by IVT, interval evaluation over an interval of IS values); 41 statements; pushed (orchestrator only)"
  }
 }

@@ -32,6 +32,7 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | L4 | Lean: the EBT figures with contributions (suggestion 1 at the end of L3; KC: "do the next step", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `IntervalDerivatives.lean` (interval value–derivative pairs with a validity flag, proved sound; EBT's top aggregation valid only where a single parent can be the largest); the effects of the 4 EBT figures as defined, checked by `decide +kernel` in about 15 s; six statements now state their EBT parts with contributions, so every existence result of Sec. 4 holds with contributions under all five semantics; still 38 statements, standard axioms only; report and overview updated |
 | L5 | Lean: the regularity in `prop:df-equivalence` (finitely many kinks) for DFQuAD, SD-DFQuAD and EBT (suggestion 2 at the end of L4; KC: "Do 2 now", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `PiecewiseAnalytic.lean` (analytic germs on each side of a point, closed under the operations of the five semantics incl. `max` via isolated zeros; induction along a topological order; compactness of 𝕀); `prop:df-equivalence` and `prop:nonmon-psnonmon`(ii) as stated for all five semantics; 40 statements, standard axioms only; report and overview updated |
 | R4 | Claude's orange Lean sentence in KC's TO CHECK note (P44) brought up to date after L3–L5 (KC's go-ahead 2026-10-07; Overleaf unchanged since the R3 upload, KC) | done 2026-10-07 (50 blocks, 38-page preview; differs from the uploaded R3 in the P44 line only; the R3 sentence kept as `% OLD (P44, R4)`; marking check clean; `proposals/CHANGELOG.md`, R4); not yet in Overleaf |
+| L6 | Lean: Remark `rem:kinks` (KC: "Then `rem:kinks`: a small step, since its example values come from the existing calculations", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `Kinks.lean`; `rem:kinks` as stated with its values (DFQuAD in closed form; EBT: tie point by the intermediate value theorem, signs by the chain rule, the two one-sided contributions by the L4 interval evaluation run over an interval of IS values); for SD-DFQuAD, which the remark names without an example, the QBAG of `fig:tree-like-dfquad`; 41 statements, standard axioms only; report and overview updated |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -647,3 +648,23 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   sentence of the appendix) as checked. The R3 sentence is kept as `% OLD (P44, R4)`. No fresh download (KC: unchanged), so
   the preview was compared with the uploaded R3 `preview/main.tex` (commit `e7075b6`): one line differs, plus the comment
   line. 38 pages, 55/55 orange spans, marking check clean. Log: `proposals/CHANGELOG.md`, R4.
+- 2026-10-07 (L6; orchestrator only, no agent; Opus; same Claude Code session as R4). KC: "Then `rem:kinks`: a small
+  step, since its example values come from the existing calculations."
+  - **`Kinks.lean`** (825 lines, about 20 s to check): `SignChangeAtKink f s₀` states the remark's claim. At `s₀ ∈ (0, 1)`
+    `f` has no derivative within 𝕀, and wherever it has one, the derivative is non-zero, with one strict sign before `s₀` and
+    the other after it.
+    - DFQuAD (`fig:tree-like-dfquad`): closed-form curves; the contributions to `t` and `t'` are 1/10 and 1/5 on [0, 0.8)
+      and 9/10 and 1/5 on (0.8, 1], and the one to `t` does not exist at 0.8, as the remark says.
+    - EBT (`fig:attack-only-ebt`): the FS of `x` reaches that of `b` at a single `z ∈ (0.47965, 0.47966)`, found by the
+      intermediate value theorem with Taylor bounds on exp. The contribution to `t` is positive before `z` and negative
+      after it, wherever it exists. The signs come from the chain rule. At the second kink (`s ≈ 0.0563`, where `σ(b)` and
+      `σ(c)` tie), a lemma on minima shows the contribution is still positive. The one-sided contributions at `z` lie in
+      [3.033, 3.034]·10⁻⁴ and [−2.296, −2.295]·10⁻³; they come from the L4 interval evaluation, run over τ(x) ∈
+      [0.47965, 0.47966] on the two branches of the QBAG.
+  - **Found:** no false statement. One gap: the remark names SD-DFQuAD but gives no example. The QBAG of
+    `fig:tree-like-dfquad` works under SD-DFQuAD too: the difference of the contributions is −0.039 just before 0.8 and
+    +0.76 just after it, and non-zero everywhere else. Lean proves this. A clause in the remark could say so (for KC; not in
+    the proposals). R4's P44 sentence still lists `rem:kinks` as not in Lean (next revision, at KC's go-ahead).
+  - **Statements:** 41, standard axioms only (`#print axioms` on all 41); full build and regression tests 224/224.
+  - **Not done:** the analytic results (`prop:qe-fig4`, `prop:mt-shape`, `prop:eb6`, lower bounds in `rem:nm-min-size`,
+    `prop:depth-bounds`(ii)–(iii), Table `table:depths`); the QE examples after `prop:depth2`; the bridge to Tim's semantics.
