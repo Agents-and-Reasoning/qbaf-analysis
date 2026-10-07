@@ -70,4 +70,7 @@ c605c1cf-a404-4d19-9784-77f110b4ca60,T6,(not in transcripts),side calls not in t
 4411c55a-d428-4347-8140-413c6a474afe,R3,main,orchestrator,claude-opus-5-5,xhigh,119,242,254615,22094255,119429,0,8.8453
 4411c55a-d428-4347-8140-413c6a474afe,R3,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,925,0,0,15,0,0.001
 4411c55a-d428-4347-8140-413c6a474afe,R3,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.3198
-c8030554-5c37-4dbf-b1f3-46064c5ffbcf,L3,main,orchestrator,claude-opus-5-5,xhigh,74,148,389304,19164104,217919,0,11.3062
+c8030554-5c37-4dbf-b1f3-46064c5ffbcf,L3,main,orchestrator,claude-opus-5-5,xhigh,84,168,411958,23517336,231285,0,12.6255
+c8030554-5c37-4dbf-b1f3-46064c5ffbcf,L3,(background),Claude Code background calls,claude-haiku-4-5-20251001,,,1804,0,0,26,0,0.0019
+c8030554-5c37-4dbf-b1f3-46064c5ffbcf,L3,(not in transcripts),side calls not in the transcripts,,,,,,,,0,0.1611
+86f8698a-beae-4ce2-8882-d0ea9b525867,L4,main,orchestrator,claude-opus-5-5,xhigh,64,128,276438,13844449,124972,0,7.4803

@@ -94,5 +94,9 @@
  "c8030554-5c37-4dbf-b1f3-46064c5ffbcf": {
   "task": "L3",
   "label": "Lean L3 on claude/lean: prop:df-equivalence for QE and EB, contributions at single points for the DFQuAD/SD-DFQuAD figures (dual numbers, decide +kernel), prop:incoming-R; 38 statements; pushed (orchestrator only)"
+ },
+ "86f8698a-beae-4ce2-8882-d0ea9b525867": {
+  "task": "L4",
+  "label": "Lean L4 on claude/lean: EBT figures with contributions (interval value-derivative pairs, proved sound, decide +kernel); six statements with EBT as defined; pushed (orchestrator only)"
  }
 }
