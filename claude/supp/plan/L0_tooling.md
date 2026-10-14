@@ -1,6 +1,6 @@
 # L0: Lean tooling (written by Claude, 2026-10-05)
 
-Step 0 of the pilot in `lean_formalisation.html` (same folder). Goal: a working, measured Lean 4 + Mathlib setup on
+Step 0 of the pilot planned in `lean_formalisation.md` (same folder; since 2026-10-14 a summary of the finished work). Goal: a working, measured Lean 4 + Mathlib setup on
 KC's laptop, so that the next session can start on the formalisation straight away. No Lean proofs in this task.
 
 ## Session prompt

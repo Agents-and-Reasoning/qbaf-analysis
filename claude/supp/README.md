@@ -14,6 +14,8 @@ and write, so that this repository is self-contained:
 * `overleaf-snapshot/`: the authors' draft of 2026-10-01 (`main.tex`, the base of all blocks, read by the notebooks)
   and KC's Overleaf download after the upload (`2026-10-05/main.tex`).
 * `plan/`: the plan, conventions, the numbering map between the drafts, and a log of every Claude session.
+  `plan/lean_formalisation.md` summarises the Lean formalisation of the paper (branch `claude/lean` of
+  `Agents-and-Reasoning/Lean-QBAFs`).
 * `costs/`: the compute cost of every Claude session (the Disclaimer's figure comes from `COSTS.md`).
 * The files at this level: Claude's supplementary write-up of 20 September 2026 (`nonmonotonic_semantics.tex/.pdf`)
   and its scripts. The T4 notebooks generalise and correct it. Its original README follows below.

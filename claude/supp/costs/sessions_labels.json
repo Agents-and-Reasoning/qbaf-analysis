@@ -110,5 +110,9 @@
  "b9fea91f-291a-4b31-8405-ca0bd829eb67": {
   "task": "O1O2-L8-R5-L9",
   "label": "Held-back optional proposals O1/O2; Lean L8 (prop:qe-fig4, prop:eb6 with arbitrary IS, strong-effect examples) and L9 (rem:nm-min-size lower bounds via difference quotients, DFQuAD criterion after prop:eb6) on claude/lean, 51 statements, pushed; R5 of the proposals (O1, O2, examples, P44's Lean sentence; amended after L9) (orchestrator only)"
+ },
+ "961c4066-20a7-4f62-90b0-11ce219811d5": {
+  "task": "Lean-wrapup",
+  "label": "Lean wrap-up after KC and Tim decided to keep Lean as is: lean_formalisation.md and QBAFs/NME/README.md rewritten as short summaries (Tim questions, pre-pilot plan, HTML copy removed); plan README Lean parts condensed; stackdump files removed (orchestrator only)"
  }
 }

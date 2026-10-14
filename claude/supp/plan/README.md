@@ -24,18 +24,21 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | R2 | clean version after KC's decisions on T6 (in place, R outgoing, TO CHECKs merged, small fixes) | done 2026-10-05 (47 blocks, 38-page preview; `proposals/CHANGELOG.md`, R2; see session log) |
 | Sync | R2 preview uploaded to Overleaf by KC; KC's Overleaf edits mirrored (P51) | done 2026-10-05 (48 blocks; preview = Overleaf download; `proposals/CHANGELOG.md`, Overleaf sync) |
 | Copy | nme-supp copied into the co-authors' repo as `claude/supp/`; notebooks self-contained | done 2026-10-05 (from `17861fa`; all notebooks re-executed in a standalone clone; see session log) |
-| L0 | Lean tooling: elan, Mathlib cache, Tim's tests, Lean MCP server, version trial (`L0_tooling.md`; pilot plan in `lean_formalisation.html` / `.md`) | done 2026-10-05/06 (step 5 Mathlib v4.34.1 trial run on 2026-10-06 after KC allowed worktree creation: 8 errors in QBAF.lean, Semantics.lean blocked by a renamed module; trial: .lake 7.2 GB, smoke check cold 102 s / warm 12 s, peak RSS 1.5 GB; `findings/L0_tooling.md`) |
-| L1 | Lean pilot, prototype before Tim's design decision (KC's go-ahead 2026-10-06): steps 1 and 2 and most of step 3 of `lean_formalisation.md` | done 2026-10-06 on the **local** branch `claude/lean` of Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`, Lean/Mathlib v4.34.1; nothing pushed): 22 statements by `\label` in `QBAFs/NME/Statements.lean`, incl. both DFQuAD propositions of KC's TO CHECK note; 15 figure QBAGs; report `QBAFs/NME/README.md` in that worktree (branch pushed on 2026-10-06, see L2) |
-| L2 | Lean pilot: rest of step 3, EB/EBT figures (stretch goal), regression tests against QBAF-py (KC's request 2026-10-06) | done 2026-10-06 on `claude/lean` of Lean-QBAFs, **pushed** to `origin/claude/lean` at KC's request (not `main`): 32 statements by `\label`, standard axioms only; `prop:principle-based`, `prop:monotonicity-counterexamples` (as stated), `prop:depth2` with the same-h example, `prop:depth-bounds` (claims before (i), and (i)); `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` as stated for any modular semantics; 9 EB/EBT figure QBAGs with certified bounds on exp; 224 regression cases (194 T3 witnesses, 30 figure effects) agree with QBAF-py; report `QBAFs/NME/README.md` |
-| R3 | fixes from the Lean pilot in the proposals; a label for the corollary of Sec. 4.2; what Lean checks, in KC's TO CHECK note (KC's go-ahead 2026-10-06) | done 2026-10-06 (50 blocks, 38-page preview; `proposals/CHANGELOG.md`, R3); KC uploaded `preview/main.tex` to Overleaf on 2026-10-06 (the next revision needs a fresh download in `overleaf-snapshot/<date>/`); `lean_formalisation.html`/`.md` now open with the pilot's status, for Tim |
-| L3 | Lean, after the pilot (KC's go-ahead 2026-10-06; KC talks to Tim on 2026-10-07): `prop:incoming-R`, derivative forms of the example effects | done 2026-10-06 on `claude/lean` of Lean-QBAFs, pushed (not `main`): 38 statements, standard axioms only; `prop:df-equivalence` for QE and EB as stated (their curves are differentiable everywhere) and its equivalence part for any curve with finitely many kinks; the effects of the 10 DFQuAD and SD-DFQuAD figures with contributions (dual numbers over ℚ, proved sound, checked by `decide +kernel`); hence all existence results of Sec. 4 with contributions except under EBT; `prop:incoming-R` (i)–(iii), its values and the remark after it; report `QBAFs/NME/README.md`, overview `lean_formalisation.html`/`.md` updated |
-| L4 | Lean: the EBT figures with contributions (suggestion 1 at the end of L3; KC: "do the next step", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `IntervalDerivatives.lean` (interval value–derivative pairs with a validity flag, proved sound; EBT's top aggregation valid only where a single parent can be the largest); the effects of the 4 EBT figures as defined, checked by `decide +kernel` in about 15 s; six statements now state their EBT parts with contributions, so every existence result of Sec. 4 holds with contributions under all five semantics; still 38 statements, standard axioms only; report and overview updated |
-| L5 | Lean: the regularity in `prop:df-equivalence` (finitely many kinks) for DFQuAD, SD-DFQuAD and EBT (suggestion 2 at the end of L4; KC: "Do 2 now", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `PiecewiseAnalytic.lean` (analytic germs on each side of a point, closed under the operations of the five semantics incl. `max` via isolated zeros; induction along a topological order; compactness of 𝕀); `prop:df-equivalence` and `prop:nonmon-psnonmon`(ii) as stated for all five semantics; 40 statements, standard axioms only; report and overview updated |
+| L0 | Lean tooling (`L0_tooling.md`) | done 2026-10-05/06: elan, Mathlib cache, Lean MCP server, Tim's tests; version trial on Mathlib v4.34.1, where Tim's files do not build; `findings/L0_tooling.md` |
+| L1 | Lean: foundations, 15 DFQuAD/QE/SD-DFQuAD figure QBAGs, first structural results (prototype, KC's go-ahead) | done 2026-10-06 on the branch `claude/lean` of Lean-QBAFs (Lean/Mathlib v4.34.1, layer `QBAFs/NME/`): 22 statements |
+| L2 | Lean: rest of the structural results, 9 EB/EBT figure QBAGs, regression tests against QBAF-py | done 2026-10-06, branch pushed (not `main`): 32 statements, 224/224 regression cases |
+| R3 | fixes from the Lean pilot in the proposals; a label for the corollary of Sec. 4.2; what Lean checks, in KC's TO CHECK note (KC's go-ahead 2026-10-06) | done 2026-10-06 (50 blocks, 38-page preview; `proposals/CHANGELOG.md`, R3); KC uploaded `preview/main.tex` to Overleaf on 2026-10-06 (the next revision needs a fresh download in `overleaf-snapshot/<date>/`); `lean_formalisation.md` opened with the pilot's status |
+| L3 | Lean: `prop:incoming-R`, `prop:df-equivalence` for QE and EB, DFQuAD/SD-DFQuAD figure effects with contributions | done 2026-10-06: 38 statements |
+| L4 | Lean: EBT figure effects with contributions | done 2026-10-07: 38 statements |
+| L5 | Lean: regularity of `prop:df-equivalence` for all five semantics, hence `prop:nonmon-psnonmon`(ii) as stated | done 2026-10-07: 40 statements |
 | R4 | Claude's orange Lean sentence in KC's TO CHECK note (P44) brought up to date after L3–L5 (KC's go-ahead 2026-10-07; Overleaf unchanged since the R3 upload, KC); amended after L6 (KC: "Put them in", "Yes"): `rem:kinks` on the checked list, and an SD-DFQuAD example in `rem:kinks` (P33) | done 2026-10-07 (50 blocks, 38-page preview; differs from the uploaded R3 in the P44 line and the `rem:kinks` line only; the R3 sentence kept as `% OLD (P44, R4)`; marking check clean; `proposals/CHANGELOG.md`, R4); not yet in Overleaf |
-| L6 | Lean: Remark `rem:kinks` (KC: "Then `rem:kinks`: a small step, since its example values come from the existing calculations", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `Kinks.lean`; `rem:kinks` as stated with its values (DFQuAD in closed form; EBT: tie point by the intermediate value theorem, signs by the chain rule, the two one-sided contributions by the L4 interval evaluation run over an interval of IS values); for SD-DFQuAD, which the remark names without an example, the QBAG of `fig:tree-like-dfquad`; 41 statements, standard axioms only; report and overview updated |
-| L7 | Lean: the next step of the analytic phase (KC: "proceed with the next lean step", 2026-10-07): `prop:mt-shape` and `prop:depth-bounds`(ii)–(iii) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `MtShape.lean` (`prop:mt-shape` by the paper's proof: along a path final strengths are 1-Lipschitz functions of each other, Lipschitz bounds for the five aggregation and influence functions; also the polarity version for every multitree-like QBAG), `DepthEbt.lean` (`D < 0.33` under EBT, polynomial certificate), `DepthAmp.lean` (QE, EB: depth arbitrarily close to 1, via copies of two topics with a strong effect, no sources); 46 statements, standard axioms only; report and overview updated |
-| L8 | Lean: `prop:qe-fig4` and `prop:eb6` (KC: "continue on open: prop:qe-fig4, prop:eb6", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `AnalyticTools.lean` (p-Max's `h` and its derivatives, `h' ≤ 3√3/8`; derivative signs on pieces of a curve, end points included), `QeFig4.lean` (`prop:qe-fig4` as stated, arbitrary IS, `m`, `M` as inf and sup), `Eb6.lean` (`prop:eb6` (i) and (ii) as stated, arbitrary IS; strong-effect examples under SD-DFQuAD and QE on that topology); 49 statements, standard axioms only; report and overview updated |
-| L9 | Lean: the lower bounds of `rem:nm-min-size` and the DFQuAD criterion after the proof of `prop:eb6` (KC: "Do 1 and 2 then", 2026-10-07) | done 2026-10-07 on `claude/lean` of Lean-QBAFs, pushed (not `main`): `NmMinSize.lean` (≤ 2 arguments: unique paths; the remark's difference quotients for sum aggregation, `λ ≤ 3√3/8` (QE), `≤ 1/4` (EB); every QBAG with 3 arguments (QE, EB) and every attack-only one with 4 (EB) has monotone curves), `Eb6Dfquad.lean` (three affine pieces, valley/peak; the figure's best margin 1/50); 51 statements, standard axioms only; report and overview updated |
+| L6 | Lean: `rem:kinks` | done 2026-10-07: 41 statements |
+| L7 | Lean: `prop:mt-shape`, `prop:depth-bounds`(ii)–(iii) | done 2026-10-07: 46 statements |
+| L8 | Lean: `prop:qe-fig4`, `prop:eb6`, strong-effect examples on the topology of `prop:eb6` | done 2026-10-07: 49 statements |
+| R5 | O1 and O2 adopted (`prop:mt-shape` for every multitree-like QBAG, full proof of `prop:depth-bounds`(iii)), strong-effect examples after `prop:eb6`, P44's Lean sentence after L7–L9; contains the never-uploaded R4 | done 2026-10-07 (`proposals/CHANGELOG.md`, R5); not uploaded to Overleaf as of 2026-10-07 |
+| L9 | Lean: lower bounds of `rem:nm-min-size`, DFQuAD criterion after `prop:eb6` | done 2026-10-07: 51 statements, standard axioms only |
+| Lean wrap-up | KC and Tim: Lean is kept as it is, no further Lean work | done 2026-10-14: `lean_formalisation.md` and `QBAFs/NME/README.md` (on `claude/lean`) rewritten as short summaries of what was done |
+| Next | after the authors' Overleaf revision and selection: a version of the paper with the narrative and all statements but no proofs, for the authors to prove the results themselves (possibly with hints) | planned (KC, 2026-10-14); not started |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -73,13 +76,10 @@ written when it closes, so the next run completes it. Claude Code deletes transc
   `overleaf-snapshot/`, `costs/` (cost log).
 - `nme-nb` (remote `Agents-and-Reasoning/qbaf-nonmonotonic-effects`, **co-authors' repo: never push `main`, never rename the remote**): `non_monotonic_effects.ipynb`. New: `claude/` with `nmelib.py` and one executed
   notebook per task.
-- `Lean-QBAFs` (remote `Agents-and-Reasoning/Lean-QBAFs`, **co-authors' repo, Tim's code**): Lean formalisation of
-  the paper, planned in `plan/lean_formalisation.html` (same content in `.md`; since 2026-10-06 it opens with the pilot's
-  status), first task `L0_tooling.md`. Claude's pilot is on the branch `claude/lean` (pushed at KC's request on
-  2026-10-06; never `main`). Local folders: `Research/Lean-QBAFs` = checkout of `main` (Tim's code, v4.13.0-rc3);
-  `Research/Lean-QBAFs-nme` = git worktree of `claude/lean` (v4.34.1, the pilot); both are one repository. The L0
-  version-trial worktree `Research/Lean-QBAFs-bump` (local branch `claude/lean-bump-trial`) was removed on 2026-10-06 at
-  KC's request; its results are in `findings/L0_tooling.md`.
+- `Lean-QBAFs` (remote `Agents-and-Reasoning/Lean-QBAFs`, **co-authors' repo, Tim's code**): Claude's Lean
+  formalisation of the paper is on the branch `claude/lean` (pushed; never `main`), summarised in
+  `plan/lean_formalisation.md`. Local folders: `Research/Lean-QBAFs` = checkout of `main` (Tim's code, v4.13.0-rc3);
+  `Research/Lean-QBAFs-nme` = git worktree of `claude/lean` (v4.34.1); both are one repository.
 - Both repos have a branch `claude/research` (pushed to origin as a backup). Commit there and
   push that branch at the end of each session. **Never push or merge into `main`.**
 
@@ -528,62 +528,17 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   - **Next:** PR `claude/research` → `main` in Agents-and-Reasoning/qbaf-nonmonotonic-effects (#2). nme-supp is
     history from now on: edit `claude/supp/`, not nme-supp.
 
-- **2026-10-05, L0 (Lean tooling, overnight, orchestrator only).** elan 4.2.4, uv 0.12.23, lean-lsp-mcp 0.31.0 installed at
-  user level; MCP `lean-lsp` registered at local scope for the Research root (Connected). Pinned Lean-QBAFs (Lean
-  4.13.0-rc3): Mathlib cache served (5167 files, 313 s), `lake build` 61 s, `.lake` 5.0 GB, `~/.elan` 1.2 GB, peak lean RSS ~1 GB,
-  smoke check ~5 s. Tim's 6 `.lean` tests pass; his pytest errors on Windows (bash not on PATH in PowerShell, backslash path
-  stripped by bash): an adapted copy passes 75/75. Step 5 (version trial) was first blocked by the permission classifier; after KC added `Bash(git worktree add:*)` on 2026-10-06 it ran: Mathlib v4.34.1, cache served, `lake build` fails (8 errors in QBAF.lean, Semantics.lean blocked by the removed module `Mathlib.Algebra.BigOperators.Group.Finset`). Worktree `Lean-QBAFs-bump` left uncommitted; trial smoke check later measured (cold 102 s, warm 12 s, 1.5 GB RSS, .lake 7.2 GB). Lean-QBAFs untouched.
-  Report: `findings/L0_tooling.md`.
-- 2026-10-06 (L1; orchestrator only, no agent; Opus). Lean pilot as a prototype, at KC's request before Tim has settled
-  the design; KC chose "local branch only" for backup (local commits plus a git bundle in the session scratchpad). Worktree
-  `Research/Lean-QBAFs-nme`, branch `claude/lean` from Tim's `b26e32f`: one commit moves to Lean/Mathlib v4.34.1 (only
-  toolchain, lakefile, manifest; `.lake/packages` copied from the trial worktree), then a self-contained layer
-  `QBAFs/NME/` that does not import Tim's files: QBAG with τ separate from the arguments, modular semantics on multisets
-  iterated |Args| times (unique fixed point on acyclic QBAGs), the five semantics, one-sided-derivative contributions, the
-  three effects and their turn forms, paths/polarity/multitree-like/consistent polarity with `decide`-able criteria.
-  - **Proved** (axioms only propext, Classical.choice, Quot.sound): `lem:turn`; `prop:nonmon-psnonmon`(i) (any modular
-    semantics keeping isolated IS, FS in 𝕀) and (ii) (turn form); `prop:polarity-monotone`; `lem:five-semantics`;
-    `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` (five semantics, derivative form as stated);
-    `prop:five-monotonicity`; `lemma:dfquad-onepolarity`; `prop:dfquad-support-no-strong`;
-    `prop:dfquad-onepolarity-multitree`; the existence results of Sections 4.1–4.2 for DFQuAD, QE, SD-DFQuAD (turn form
-    for NM and weak, strong as stated); `rem:nm-min-size` upper bounds.
-  - **Figures:** 15 DFQuAD/QE/SD-DFQuAD figure QBAGs generated from the R2 TikZ (`scripts/nme/gen_figures.py`): exact
-    final strengths, printed values = exact rounded, topology by `decide`, effects at grid points.
-  - **Found:** no errors in the paper; three remarks in the report (domain reading of the hypotheses of
-    `prop:polarity-monotone`, the exponent in `prop:dfquad-support-no-strong`, FS ∈ 𝕀 in `prop:nonmon-psnonmon`(i)).
-  - **Version:** v4.34.1 despite the L0 recommendation, as lean-lsp-mcp refuses Lean < 4.24 (so the MCP never worked on
-    the pinned project) and the layer does not need Tim's files. `lake`/`lean` proxies copied to `~/.local/bin` so the MCP
-    server of a session started before elan finds them. `deriving Fintype` is broken in this Mathlib (explicit instances).
-  - **Size and cost:** 2,522 hand-written + 1,903 generated lines in about 75 minutes; about $15 at API list prices
-    (the plan estimated $180–430 for steps 1–3).
-  - **Next:** Tim reviews the design and `Statements.lean`; then the rest of step 3 (`prop:principle-based`,
-    `prop:monotonicity-counterexamples`, `prop:depth2`, `prop:depth-bounds`(i)), EB/EBT figures, ℚ/Float regression
-    tests, the bridge to Tim's semantics.
-- 2026-10-06 (L2; orchestrator only, no agent; Opus). At KC's request: push `claude/lean` (done: new branch on
-  `Agents-and-Reasoning/Lean-QBAFs`, `main` untouched), then the rest of step 3, the EB/EBT figures and regression tests.
-  - **Proved** (axioms only propext, Classical.choice, Quot.sound; 32 statements in `Statements.lean`):
-    `prop:principle-based` for any modular semantics (the paper's grafted QBAG on `B ⊕ Option A`, a locality lemma for
-    final strengths); with it `prop:no-nmn-consistent-polarity` and `lemma:no-nmn-multitree` **as stated in the main
-    text** (any modular semantics with monotonicity and kept IS; all `x, t` under the own-IS hypothesis);
-    `prop:monotonicity-counterexamples` as stated, effects with contributions, plus a Lean proof that (a) is not modular;
-    `prop:depth2` (and QE is of its form), the same-h example after it; `prop:depth-bounds`: `D > 0` iff not monotone,
-    `D ≤ sup - inf`, and (i).
-  - **EB/EBT:** the 9 figure QBAGs (`fig:attack-only-eb`/`-ebt`, `fig:support-only-eb`/`-ebt`,
-    `fig:attack-only-multitree-eb`/`-ebt`, `fig:nm-min-3`(e, f), `fig:nm-min-45`(c–f)) with certified rational bounds:
-    Taylor bounds on exp checked by `decide +kernel` (no `native_decide`), one checked step per argument. Printed
-    values and effects all check (smallest margin 1.6e-4). The existence results of Sections 4.1–4.2, the multitree
-    table cells and the `rem:nm-min-size` upper bounds now cover all five semantics.
-  - **Regression tests:** `test/test_nme_regression.py` in Lean-QBAFs: exact ℚ evaluation (DFQuAD, QE, SD-DFQuAD; proved
-    equal to the real semantics) and certified intervals (EB, EBT; proved to enclose them) against QBAF-py on the 194
-    T3 witnesses and the 30 figure effects: 224/224 pass, and Lean's values confirm every claimed effect.
-  - **Found** (no false statement): `prop:principle-based` and `prop:depth2` use final strengths in 𝕀 (resp. `u ≥ 0`),
-    which their statements do not list; the proof of `prop:depth-bounds`(i) does not treat `t = x` (claim still holds,
-    as `f_x` is non-decreasing); `fig:graph-support-only-eb` labels two TikZ pictures (the old one in `% OLD (P31)`
-    comments; harmless for LaTeX).
-  - **Size and cost:** 4,948 hand-written lines in all (L1 + L2), generated files for 24 figures; L2 about $19 at
-    API list prices (`costs/COSTS.md`), so the pilot with its stretch goal cost about $35 against the planned $190–470.
-  - **Not done:** `prop:incoming-R`; the QE examples after `prop:depth2` (no IS values in the paper); derivative forms
-    of the example effects (need `prop:df-equivalence`); the bridge to Tim's semantics.
+- **2026-10-05, L0 (Lean tooling, orchestrator only).** elan, lean-lsp-mcp and the Mathlib cache for Tim's pinned
+  Lean 4.13.0-rc3 (Tim's `.lean` tests pass). Version trial on Mathlib v4.34.1: Tim's files do not build there (8
+  errors in `QBAF.lean`, a removed module in `Semantics.lean`). Report: `findings/L0_tooling.md`.
+- 2026-10-06 (L1; orchestrator only, no agent; Opus). Lean prototype at KC's request, on the branch `claude/lean` of
+  Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`), Lean/Mathlib v4.34.1 (lean-lsp-mcp refuses versions below 4.24),
+  in a layer `QBAFs/NME/` that does not import Tim's files: the definitions, 15 DFQuAD/QE/SD-DFQuAD figure QBAGs and
+  the first structural results; 22 statements.
+- 2026-10-06 (L2; orchestrator only, no agent; Opus). `claude/lean` pushed at KC's request (not `main`).
+  `prop:principle-based`, `prop:monotonicity-counterexamples`, `prop:depth2`, `prop:depth-bounds`(i); the 9 EB/EBT
+  figure QBAGs with certified bounds on exp; regression tests against QBAF-py, 224/224; 32 statements. The findings
+  (FS in 𝕀, `u ≥ 0` in `prop:depth2`, `t = x` in `prop:depth-bounds`) went into R3.
 - 2026-10-06 (R3; orchestrator only, no agent; Opus). KC asked whether the unchanged Overleaf draft should get the labels
   the Lean statements use; only the corollary of Sec. 4.2 lacked one. At KC's go-ahead: P53 (`cor:pnm-attackonly`, with
   a `% Claude:` comment; new block kind `label`, accepted by `apply_proposals.py` and `r2_checks.py`); P52 (Sec. 2: FS lie
@@ -591,114 +546,30 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
   CHECK sentence kept, an orange sentence added on what Lean checks and what not. KC: no Lean costs anywhere in the paper;
   the Disclaimer keeps the costs of the work on the paper. Lean-QBAFs `claude/lean`: `Statements.lean` and README cite
   `cor:pnm-attackonly` and the R3 fixes.
-- 2026-10-06 (L3; orchestrator only, no agent; Opus). KC asked what comes next in Lean; my answer: Tim's review first
-  (KC talks to Tim on 2026-10-07; no PR opened), then `prop:incoming-R` and the derivative forms of the example
-  effects, then the regularity of `prop:df-equivalence`. KC: "go ahead" for the first two.
-  - **`Regularity.lean`:** the equivalence part of `prop:df-equivalence` for any curve continuous on I and
-    differentiable on (0, 1) outside a finite set (mean value theorem on the pieces, by strong induction on the number
-    of kinks); `max{0, g}` and `max{0, g}²` along differentiable `g`; under QE and EB every curve is differentiable at
-    every point of I, so `prop:df-equivalence` holds for them as stated, and `prop:nonmon-psnonmon`(ii) too.
-  - **`Derivatives.lean`:** pairs (value, derivative) over ℚ for DFQuAD and SD-DFQuAD, `DualSound.tracks_curve`
-    (soundness where every aggregate is kink-free); `Examples/Contributions.lean`, generated by
-    `scripts/nme/gen_contributions.py`: NM and weak effects of the 10 DFQuAD/SD-DFQuAD figures as defined, about 15 s.
-  - **`IncomingR.lean`:** `prop:incoming-R` (i)–(iii), the consequences of (ii), the values `0.682`, `0.705`, `0.5`
-    (exp bounds by `decide +kernel`) and the remark that the semantics of (ii) violates monotonicity with outgoing edges.
-  - **Statements:** 38 (32 after L2); effects with contributions everywhere except under EBT; the corollary with
-    contributions via `weakEffectAt_addIsolated` (`x` contributes 0 to the isolated argument).
-  - **Found:** no false statement. QE's curves have no kinks (2-Max is differentiable at 0), consistent with
-    `rem:kinks`; in `fig:tree-like-dfquad` the exact derivatives give -0.1 at 1/2 and +0.7 at 7/8, as `rem:kinks` says.
-    The orange sentence after KC's TO CHECK note (P44) is out of date since L3 (for a next revision, at KC's go-ahead).
-  - **Not done:** the regularity for DFQuAD, SD-DFQuAD and EBT (finitely many kinks), so `prop:nonmon-psnonmon`(ii)
-    as stated for them; EBT figures with contributions (would need pairs with interval bounds); `rem:kinks`; the
-    analytic results; the bridge to Tim's semantics.
-- 2026-10-07 (L4; orchestrator only, no agent; Opus). KC: "Do the next step (1 from previous sessions suggestions)",
-  i.e. the EBT figures with contributions.
-  - **`IntervalDerivatives.lean`:** interval value–derivative pairs (`IDual`: bounds on a value and on its derivative in
-    τ(x), and a validity flag; `TracksI`). Sound sum, difference, product, quotient (positive denominator), `exp` (the
-    Taylor bounds of `EulerBounds.lean`), outward rounding to 1e-15. EBT's top aggregation on pairs (`topD`) is valid
-    only if exactly one of 0 and the parents can be the largest; then the maximum equals that parent near τ(x) and has
-    its derivative, so kinks are never crossed silently. `ISound.tracks_curve`: soundness along a topological order.
-  - **`Examples/ContributionsEbt.lean`**, generated by `scripts/nme/gen_contributions_ebt.py` (a Python mirror of the
-    Lean evaluation, same rounding): NM and weak effects of `fig:attack-only-ebt`, `fig:support-only-ebt`,
-    `fig:attack-only-multitree-ebt`, `fig:nm-min-3`(f) as defined; smallest margin 3.3e-4; about 15 s. Central finite
-    differences of the plain EBT semantics (mpmath) agree with the certified bounds to 8 digits.
-  - **Statements:** `prop_nonmon_attackonly`, `rem_nm_min_size`, `corollary_pnm_attackonly`,
-    `prop_pnonmon_supportonly`, `prop_pnonmon_multitree`, `table_multitree_one_polarity` now state EBT with
-    contributions; 38 statements, standard axioms only; regression tests 224/224.
-  - **Found:** no false statement. Under EBT a contribution is often exactly 0 (in `fig:support-only-ebt` at τ(x) = 1/4
-    and 1/2, `b` is the strongest supporter of `t`); the weak effect there is 0 < 0.034. The orange sentence of P44 is
-    now out of date on EBT too (for a next revision, at KC's go-ahead).
-  - **Not done:** the regularity for DFQuAD, SD-DFQuAD and EBT (finitely many kinks), so `prop:nonmon-psnonmon`(ii)
-    as stated for them; `rem:kinks`; the analytic results; the bridge to Tim's semantics.
-- 2026-10-07 (L5; orchestrator only, no agent; Opus; same Claude Code session as L4). KC: "Do 2 now", i.e. the
-  regularity in `prop:df-equivalence` (finitely many kinks), which the plan had rated the riskiest part.
-  - **`PiecewiseAnalytic.lean`:** a local form of the paper's "piecewise analytic": `AnGerm S s f` (on the side `S` of
-    `s`, `f` agrees with a function analytic at `s`). Closed under sums, products, powers, quotients (non-zero
-    denominator), `exp`, `max{0, .}` and `max`; for `max{0, g}`, Mathlib's isolated zeros theorem gives `g = 0` near `s`
-    or `g = (t - s)^n h` with `h(s) != 0`, hence a constant sign on each side (the identity-theorem step). Every curve
-    under the five semantics has such germs at every point of I (`five_anGerm`, induction along a topological order;
-    EB/EBT need tau in I for the denominator), and by compactness of I such a function is continuous with finitely
-    many points of non-differentiability (`regularOn_of_anGerm`). About 330 lines, compiled after one round of name
-    fixes.
-  - **Statements:** `prop_df_equivalence` (all five, as stated) and `prop_nonmon_psnonmon_ii_five` (as stated); 40
-    statements, standard axioms only; full build and regression tests 224/224.
-  - **Found:** no false statement; the paper's proof is the one formalised. The P44 sentence is now out of date on
-    `prop:df-equivalence` and `prop:nonmon-psnonmon`(ii) too (next revision, at KC's go-ahead).
-  - **Not done:** `rem:kinks` (sign changes at kinks, its values); the analytic results; the bridge to Tim's semantics.
+- 2026-10-06 (L3; orchestrator only, no agent; Opus). `prop:incoming-R`; `prop:df-equivalence` for QE and EB; the
+  effects of the DFQuAD and SD-DFQuAD figures with contributions; 38 statements.
+- 2026-10-07 (L4; orchestrator only, no agent; Opus). The effects of the EBT figures with contributions (interval
+  value–derivative pairs); 38 statements.
+- 2026-10-07 (L5; orchestrator only, no agent; Opus; same Claude Code session as L4). The regularity of
+  `prop:df-equivalence` for all five semantics (curves are piecewise analytic), hence `prop:df-equivalence` and
+  `prop:nonmon-psnonmon`(ii) as stated; 40 statements.
 - 2026-10-07 (R4; orchestrator only, no agent; Opus). KC: "A revision of the paper proposals that rewrites the P44
   sentence for L3 to L5. The overleaf has not changed." P44's orange sentence now says "as stated" instead of "in their
   derivative-free form" and lists `prop:df-equivalence` and `prop:incoming-R` (with the values in its proof and the last
   sentence of the appendix) as checked. The R3 sentence is kept as `% OLD (P44, R4)`. No fresh download (KC: unchanged), so
   the preview was compared with the uploaded R3 `preview/main.tex` (commit `e7075b6`): one line differs, plus the comment
   line. 38 pages, 55/55 orange spans, marking check clean. Log: `proposals/CHANGELOG.md`, R4.
-- 2026-10-07 (L6; orchestrator only, no agent; Opus; same Claude Code session as R4). KC: "Then `rem:kinks`: a small
-  step, since its example values come from the existing calculations."
-  - **`Kinks.lean`** (825 lines, about 20 s to check): `SignChangeAtKink f s₀` states the remark's claim. At `s₀ ∈ (0, 1)`
-    `f` has no derivative within 𝕀, and wherever it has one, the derivative is non-zero, with one strict sign before `s₀` and
-    the other after it.
-    - DFQuAD (`fig:tree-like-dfquad`): closed-form curves; the contributions to `t` and `t'` are 1/10 and 1/5 on [0, 0.8)
-      and 9/10 and 1/5 on (0.8, 1], and the one to `t` does not exist at 0.8, as the remark says.
-    - EBT (`fig:attack-only-ebt`): the FS of `x` reaches that of `b` at a single `z ∈ (0.47965, 0.47966)`, found by the
-      intermediate value theorem with Taylor bounds on exp. The contribution to `t` is positive before `z` and negative
-      after it, wherever it exists. The signs come from the chain rule. At the second kink (`s ≈ 0.0563`, where `σ(b)` and
-      `σ(c)` tie), a lemma on minima shows the contribution is still positive. The one-sided contributions at `z` lie in
-      [3.033, 3.034]·10⁻⁴ and [−2.296, −2.295]·10⁻³; they come from the L4 interval evaluation, run over τ(x) ∈
-      [0.47965, 0.47966] on the two branches of the QBAG.
-  - **Found:** no false statement. One gap: the remark names SD-DFQuAD but gives no example. The QBAG of
-    `fig:tree-like-dfquad` works under SD-DFQuAD too: the difference of the contributions is −0.039 just before 0.8 and
-    +0.76 just after it, and non-zero everywhere else. Lean proves this. A clause in the remark could say so (for KC; not in
-    the proposals). R4's P44 sentence still lists `rem:kinks` as not in Lean (next revision, at KC's go-ahead).
-    Both done in the next session (R4 amended, below).
-  - **Statements:** 41, standard axioms only (`#print axioms` on all 41); full build and regression tests 224/224.
-  - **Not done:** the analytic results (`prop:qe-fig4`, `prop:mt-shape`, `prop:eb6`, lower bounds in `rem:nm-min-size`,
-    `prop:depth-bounds`(ii)–(iii), Table `table:depths`); the QE examples after `prop:depth2`; the bridge to Tim's semantics.
+- 2026-10-07 (L6; orchestrator only, no agent; Opus; same Claude Code session as R4). `rem:kinks` with its values.
+  Found: the remark names SD-DFQuAD without an example; `fig:tree-like-dfquad` serves (into R4). 41 statements.
 - 2026-10-07 (R4 amended; orchestrator only, no agent; Opus; new Claude Code session after L6). KC on the two L6 points:
   "Put them in" (the SD-DFQuAD example) and "Yes" (`rem:kinks` onto P44's checked list). R4 was not yet uploaded,
   so both went into R4: P44's orange sentence lists `rem:kinks` as checked; `rem:kinks` (P33) gained a clause for
   SD-DFQuAD (the QBAG of `fig:tree-like-dfquad`; about −0.039 just before 0.8 and +0.76 just after). Against the uploaded
   R3 the preview differs in these two lines plus the OLD comment line. 38 pages, 55/55 orange spans, marking check clean.
   Log: `proposals/CHANGELOG.md`, R4 (amended).
-- 2026-10-07 (L7; orchestrator only, no agent; Opus; same Claude Code session as R4 amended). KC: "proceed with the
-  next lean step". Chosen from the open analytic results: `prop:mt-shape` and `prop:depth-bounds`(ii) and (iii).
-  - **`MtShape.lean`** (566 lines): `prop:mt-shape` as stated, by the paper's proof. Each failing condition makes
-    `f_t - f_t'` monotone. If `t` lies on the path to `t'`, `f_t' = Φ ∘ f_t` with `Φ` 1-Lipschitz on 𝕀 (`chain`): every
-    argument on the path has one parent that depends on `τ(x)`, and each aggregation and influence function is
-    1-Lipschitz (`LipHyp`, all five; the Euler-based one without calculus). The attack-only parity claim is stated for
-    every common argument of the two paths.
-  - **`DepthEbt.lean`** (95 lines): `prop:depth-bounds`(ii), `D(f_t) < 0.33` under EBT. The bound on
-    `ι_w(1) - ι_w(-1)` reduces, with Mathlib's bounds on e, to a cubic with minimum about 4·10⁻⁴ on 𝕀, certified by
-    `nlinarith` with two hint terms.
-  - **`DepthAmp.lean`** (352 lines): `prop:depth-bounds`(iii) under QE and EB. The construction differs from the
-    sketch: `k` copies of `t'` support and `k` copies of `t` attack a new topic `T`, where `x, t, t'` have a strong
-    effect (`fig:support-only-qe`, `fig:support-only-eb`). The aggregate of `T` is `k (f_t' - f_t)`, and no sources are
-    needed.
-  - **Found:** no false statement. `prop:mt-shape`'s proof gives more than its statement: in every multitree-like QBAG
-    the two paths have the same polarity (`prop_mt_shape_polarity`). The sketch of `prop:depth-bounds`(iii) could become a
-    short full proof with the variant above; its two gadgets are not checked. R4's P44 sentence (not yet uploaded) now
-    lists `prop:mt-shape` and `prop:depth-bounds`(ii), (iii) as not in Lean, which is out of date (for KC).
-  - **Statements:** 46, standard axioms only (`#print axioms` on all 46); full build and regression tests 224/224.
-  - **Not done:** `prop:qe-fig4`, `prop:eb6`, the lower bounds in `rem:nm-min-size`, Table `table:depths`, the QE examples
-    after `prop:depth2`; the bridge to Tim's semantics.
+- 2026-10-07 (L7; orchestrator only, no agent; Opus; same Claude Code session as R4 amended). `prop:mt-shape`, with
+  the stronger polarity statement its proof gives, and `prop:depth-bounds`(ii) and (iii) (a variant of the sketch
+  without sources). Both findings became O1 and O2. 46 statements.
 - 2026-10-07 (O1, O2 and L8; orchestrator only, no agent; Opus; new Claude Code session after L7). KC: "Make note on
   the previous sessions two optional proposals, we may add them later to the paper. (Eventually we will move out many
   of the results into the appendix, w/o publishing, but good to have them if ready.) And then continue on open:
@@ -708,20 +579,9 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
     the same polarity; attack-only parity as an instance; statement in P38 and its summary in P24); O2, a full proof
     of `prop:depth-bounds`(iii) instead of the sketch (P39), the variant Lean uses. Both ready to paste, with the old
     text quoted, both checked in Lean (L7).
-  - **`AnalyticTools.lean`**, **`QeFig4.lean`**, **`Eb6.lean`** (1,256 lines, each file 15–35 s): both propositions as
-    stated, for `G.withIS τ'` with `G` the QBAG of the figure and `τ'` any IS in 𝕀, by the paper's proofs (closed forms of
-    the curves; monotone iff a derivative keeps its sign; one-sided derivatives on the pieces between kinks, end points
-    included). Details in `QBAFs/NME/README.md`, "Session L8".
-  - **Found:** no false statement. One gap: the main text after Figure 6 (P24) says that on its topology strong effects
-    occur for some IS under DFQuAD, SD-DFQuAD and QE, citing `prop:eb6`, but the proposition gives only weak effects for
-    these three and the sentence after its proof covers DFQuAD only. True: under SD-DFQuAD with
-    `(w, w', p, q) = (0.7, 0.3, 1, 0)`, `f_t - f_t'` is `1/20, -1/15, 1/20` at `τ(x) = 0, 1/2, 1`; under QE with
-    `(0.4, 0.6, 0.2, 0.8)` about `0.019, -0.101, 0.019` (search: best margins about 0.059 and 0.057). Lean:
-    `prop_eb6_strong_examples`. A clause in the sentence after the proof could give them (for KC; not in the
-    proposals). R4's P44 sentence (not yet uploaded) also lists `prop:qe-fig4` and `prop:eb6` as not in Lean.
-  - **Statements:** 49, standard axioms only (`#print axioms` on all 49); full build and regression tests 224/224.
-  - **Not done:** the sentence after the proof of `prop:eb6` (DFQuAD criterion, best margin 0.02); the lower bounds
-    in `rem:nm-min-size`, Table `table:depths`, the QE examples after `prop:depth2`; the bridge to Tim's semantics.
+  - **L8:** `prop:qe-fig4` and `prop:eb6` as stated, with arbitrary IS on the figures' topologies. Found: the main
+    text after Figure 6 (P24) cites `prop:eb6` for strong effects under SD-DFQuAD and QE, which it does not show;
+    Lean checks an example for each (into R5). 49 statements.
 - 2026-10-07 (R5; orchestrator only, no agent; Opus; same Claude Code session as L8). KC: "Add those to proposals. Also
   those held back - everything is I think in the appendix so we'll select what we don't need. Also update what's
   needed." R4 was never uploaded, so R5 contains it (upload R5 instead).
@@ -736,14 +596,17 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
     lines. Log: `proposals/CHANGELOG.md`, R5; `proposals/INDEX.md`, "Revision R5".
 - 2026-10-07 (L9 and R5 amended; orchestrator only, no agent; Opus; same Claude Code session as L8 and R5). KC: "Do 1 and 2
   then", i.e. the lower bounds of `rem:nm-min-size` and the DFQuAD criterion after the proof of `prop:eb6`.
-  - **`NmMinSize.lean`** (546 lines): at most two arguments, paths are unique, so `lemma:no-nmn-multitree` applies (all
-    five semantics). Sum aggregation: the remark's difference quotients, `Δ_z = λ_z Σ_u ε(u, z) Δ_u` with
-    `λ_z ∈ [0, L]`, `L = 3√3/8` (QE) and `1/4` (EB). Three arguments (QE, EB) and four in attack-only QBAGs (EB): the
-    sign of `Δ_t` depends only on the edges, so every curve is monotone. This covers all QBAGs of these sizes.
-  - **`Eb6Dfquad.lean`** (252 lines): `f_t - f_t'` under DFQuAD has slopes `k`, `μ`, `-k` on three pieces; it rises then
-    falls (no strong effect) or falls then rises (the criterion); the figure's best margin is `1/50`, at `(0, 4/5, 1)`.
-  - **Found:** no false statement; one detail in the remark's proof (the difference quotient where the two aggregates
-    coincide; any `λ ∈ [0, 1/4]` works), not worth a proposal.
+  - **L9:** the lower bounds of `rem:nm-min-size`, for all QBAGs of those sizes, and the DFQuAD criterion after
+    `prop:eb6`. No gap worth a proposal.
   - **R5 amended** (not yet uploaded): P44's orange sentence now lists `rem:nm-min-size` and the sentences after
     `prop:eb6` as checked; still not in Lean: the QE examples after `prop:depth2`, Table `table:depths`.
-  - **Statements:** 51, standard axioms only; full build and regression tests 224/224.
+  - **Statements:** 51, standard axioms only.
+- 2026-10-14 (Lean wrap-up; orchestrator only, no agent; Opus). KC discussed with Tim: Lean is kept as it is. The
+  authors cannot easily check the Lean statements, but trust their fidelity as they agree with the Python numerics;
+  they will verify the paper's results and proofs themselves. `lean_formalisation.md` rewritten as a short summary
+  of what was done (the pre-pilot plan, the questions for Tim and the HTML copy removed); `QBAFs/NME/README.md` on
+  `claude/lean` condensed likewise (its per-session notes stay in git history, `63b656d`); the L rows and Lean
+  entries of this file condensed; stray `bash.exe.stackdump` files removed.
+  - **Next (KC):** the authors revise Overleaf and select what to keep. Then Claude prepares a version of the paper
+    with the whole narrative and all statements but no proofs, for the authors to prove the results themselves
+    (possibly with hints).
