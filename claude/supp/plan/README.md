@@ -24,6 +24,21 @@ of the agent definition, whose live copy is `Research/.claude/agents/nme-researc
 | R2 | clean version after KC's decisions on T6 (in place, R outgoing, TO CHECKs merged, small fixes) | done 2026-10-05 (47 blocks, 38-page preview; `proposals/CHANGELOG.md`, R2; see session log) |
 | Sync | R2 preview uploaded to Overleaf by KC; KC's Overleaf edits mirrored (P51) | done 2026-10-05 (48 blocks; preview = Overleaf download; `proposals/CHANGELOG.md`, Overleaf sync) |
 | Copy | nme-supp copied into the co-authors' repo as `claude/supp/`; notebooks self-contained | done 2026-10-05 (from `17861fa`; all notebooks re-executed in a standalone clone; see session log) |
+| L0 | Lean tooling (`L0_tooling.md`) | done 2026-10-05/06: elan, Mathlib cache, Lean MCP server, Tim's tests; version trial on Mathlib v4.34.1, where Tim's files do not build; `findings/L0_tooling.md` |
+| L1 | Lean: foundations, 15 DFQuAD/QE/SD-DFQuAD figure QBAGs, first structural results (prototype, KC's go-ahead) | done 2026-10-06 on the branch `claude/lean` of Lean-QBAFs (Lean/Mathlib v4.34.1, layer `QBAFs/NME/`): 22 statements |
+| L2 | Lean: rest of the structural results, 9 EB/EBT figure QBAGs, regression tests against QBAF-py | done 2026-10-06, branch pushed (not `main`): 32 statements, 224/224 regression cases |
+| R3 | fixes from the Lean pilot in the proposals; a label for the corollary of Sec. 4.2; what Lean checks, in KC's TO CHECK note (KC's go-ahead 2026-10-06) | done 2026-10-06 (50 blocks, 38-page preview; `proposals/CHANGELOG.md`, R3); KC uploaded `preview/main.tex` to Overleaf on 2026-10-06 (the next revision needs a fresh download in `overleaf-snapshot/<date>/`); `lean_formalisation.md` opened with the pilot's status |
+| L3 | Lean: `prop:incoming-R`, `prop:df-equivalence` for QE and EB, DFQuAD/SD-DFQuAD figure effects with contributions | done 2026-10-06: 38 statements |
+| L4 | Lean: EBT figure effects with contributions | done 2026-10-07: 38 statements |
+| L5 | Lean: regularity of `prop:df-equivalence` for all five semantics, hence `prop:nonmon-psnonmon`(ii) as stated | done 2026-10-07: 40 statements |
+| R4 | Claude's orange Lean sentence in KC's TO CHECK note (P44) brought up to date after L3–L5 (KC's go-ahead 2026-10-07; Overleaf unchanged since the R3 upload, KC); amended after L6 (KC: "Put them in", "Yes"): `rem:kinks` on the checked list, and an SD-DFQuAD example in `rem:kinks` (P33) | done 2026-10-07 (50 blocks, 38-page preview; differs from the uploaded R3 in the P44 line and the `rem:kinks` line only; the R3 sentence kept as `% OLD (P44, R4)`; marking check clean; `proposals/CHANGELOG.md`, R4); not yet in Overleaf |
+| L6 | Lean: `rem:kinks` | done 2026-10-07: 41 statements |
+| L7 | Lean: `prop:mt-shape`, `prop:depth-bounds`(ii)–(iii) | done 2026-10-07: 46 statements |
+| L8 | Lean: `prop:qe-fig4`, `prop:eb6`, strong-effect examples on the topology of `prop:eb6` | done 2026-10-07: 49 statements |
+| R5 | O1 and O2 adopted (`prop:mt-shape` for every multitree-like QBAG, full proof of `prop:depth-bounds`(iii)), strong-effect examples after `prop:eb6`, P44's Lean sentence after L7–L9; contains the never-uploaded R4 | done 2026-10-07 (`proposals/CHANGELOG.md`, R5); not uploaded to Overleaf as of 2026-10-07 |
+| L9 | Lean: lower bounds of `rem:nm-min-size`, DFQuAD criterion after `prop:eb6` | done 2026-10-07: 51 statements, standard axioms only |
+| Lean wrap-up | KC and Tim: Lean is kept as it is, no further Lean work | done 2026-10-14: `lean_formalisation.md` and `QBAFs/NME/README.md` (on `claude/lean`) rewritten as short summaries of what was done |
+| Next | after the authors' Overleaf revision and selection: a version of the paper with the narrative and all statements but no proofs, for the authors to prove the results themselves (possibly with hints) | planned (KC, 2026-10-14); not started |
 
 T1 and T2 are independent and can share a session. T3 and T4 can each take a full session.
 Update this table at the end of every session.
@@ -54,13 +69,17 @@ written when it closes, so the next run completes it. Claude Code deletes transc
 (`cleanupPeriodDays`); the CSVs keep the numbers.
 
 ## Repos (local names)
-- `nme-supp` (remote `kcyras/qbag-nonmonotonic-effects`): first draft PDF (human only),
+- `nme-supp` (remote `kcyras/qbag-nonmonotonic-effects`; **deleted by KC on 2026-10-06, local and GitHub**; its
+  content lives on in `claude/supp/`, copied at `17861fa`): first draft PDF (human only),
   earlier Claude write-up `nonmonotonic_semantics.tex` plus scripts.
   New: `findings/` (per-task findings md + witness json), `proposals/` (T5),
   `overleaf-snapshot/`, `costs/` (cost log).
 - `nme-nb` (remote `Agents-and-Reasoning/qbaf-nonmonotonic-effects`, **co-authors' repo: never push `main`, never rename the remote**): `non_monotonic_effects.ipynb`. New: `claude/` with `nmelib.py` and one executed
   notebook per task.
-- `Lean-QBAFs`: later.
+- `Lean-QBAFs` (remote `Agents-and-Reasoning/Lean-QBAFs`, **co-authors' repo, Tim's code**): Claude's Lean
+  formalisation of the paper is on the branch `claude/lean` (pushed; never `main`), summarised in
+  `plan/lean_formalisation.md`. Local folders: `Research/Lean-QBAFs` = checkout of `main` (Tim's code, v4.13.0-rc3);
+  `Research/Lean-QBAFs-nme` = git worktree of `claude/lean` (v4.34.1); both are one repository.
 - Both repos have a branch `claude/research` (pushed to origin as a backup). Commit there and
   push that branch at the end of each session. **Never push or merge into `main`.**
 
@@ -508,3 +527,86 @@ Since the Overleaf sync (2026-10-05), Overleaf holds the R2 preview plus KC's ed
     their original outputs. The first attempt was stopped by Claude Code when memory ran low; it resumed after T2_C2.
   - **Next:** PR `claude/research` → `main` in Agents-and-Reasoning/qbaf-nonmonotonic-effects (#2). nme-supp is
     history from now on: edit `claude/supp/`, not nme-supp.
+
+- **2026-10-05, L0 (Lean tooling, orchestrator only).** elan, lean-lsp-mcp and the Mathlib cache for Tim's pinned
+  Lean 4.13.0-rc3 (Tim's `.lean` tests pass). Version trial on Mathlib v4.34.1: Tim's files do not build there (8
+  errors in `QBAF.lean`, a removed module in `Semantics.lean`). Report: `findings/L0_tooling.md`.
+- 2026-10-06 (L1; orchestrator only, no agent; Opus). Lean prototype at KC's request, on the branch `claude/lean` of
+  Lean-QBAFs (worktree `Research/Lean-QBAFs-nme`), Lean/Mathlib v4.34.1 (lean-lsp-mcp refuses versions below 4.24),
+  in a layer `QBAFs/NME/` that does not import Tim's files: the definitions, 15 DFQuAD/QE/SD-DFQuAD figure QBAGs and
+  the first structural results; 22 statements.
+- 2026-10-06 (L2; orchestrator only, no agent; Opus). `claude/lean` pushed at KC's request (not `main`).
+  `prop:principle-based`, `prop:monotonicity-counterexamples`, `prop:depth2`, `prop:depth-bounds`(i); the 9 EB/EBT
+  figure QBAGs with certified bounds on exp; regression tests against QBAF-py, 224/224; 32 statements. The findings
+  (FS in 𝕀, `u ≥ 0` in `prop:depth2`, `t = x` in `prop:depth-bounds`) went into R3.
+- 2026-10-06 (R3; orchestrator only, no agent; Opus). KC asked whether the unchanged Overleaf draft should get the labels
+  the Lean statements use; only the corollary of Sec. 4.2 lacked one. At KC's go-ahead: P53 (`cor:pnm-attackonly`, with
+  a `% Claude:` comment; new block kind `label`, accepted by `apply_proposals.py` and `r2_checks.py`); P52 (Sec. 2: FS lie
+  in I); P34, P36, P39 (the Lean findings on `prop:polarity-monotone`, `prop:depth2`, `prop:depth-bounds`); P44: KC's TO
+  CHECK sentence kept, an orange sentence added on what Lean checks and what not. KC: no Lean costs anywhere in the paper;
+  the Disclaimer keeps the costs of the work on the paper. Lean-QBAFs `claude/lean`: `Statements.lean` and README cite
+  `cor:pnm-attackonly` and the R3 fixes.
+- 2026-10-06 (L3; orchestrator only, no agent; Opus). `prop:incoming-R`; `prop:df-equivalence` for QE and EB; the
+  effects of the DFQuAD and SD-DFQuAD figures with contributions; 38 statements.
+- 2026-10-07 (L4; orchestrator only, no agent; Opus). The effects of the EBT figures with contributions (interval
+  value–derivative pairs); 38 statements.
+- 2026-10-07 (L5; orchestrator only, no agent; Opus; same Claude Code session as L4). The regularity of
+  `prop:df-equivalence` for all five semantics (curves are piecewise analytic), hence `prop:df-equivalence` and
+  `prop:nonmon-psnonmon`(ii) as stated; 40 statements.
+- 2026-10-07 (R4; orchestrator only, no agent; Opus). KC: "A revision of the paper proposals that rewrites the P44
+  sentence for L3 to L5. The overleaf has not changed." P44's orange sentence now says "as stated" instead of "in their
+  derivative-free form" and lists `prop:df-equivalence` and `prop:incoming-R` (with the values in its proof and the last
+  sentence of the appendix) as checked. The R3 sentence is kept as `% OLD (P44, R4)`. No fresh download (KC: unchanged), so
+  the preview was compared with the uploaded R3 `preview/main.tex` (commit `e7075b6`): one line differs, plus the comment
+  line. 38 pages, 55/55 orange spans, marking check clean. Log: `proposals/CHANGELOG.md`, R4.
+- 2026-10-07 (L6; orchestrator only, no agent; Opus; same Claude Code session as R4). `rem:kinks` with its values.
+  Found: the remark names SD-DFQuAD without an example; `fig:tree-like-dfquad` serves (into R4). 41 statements.
+- 2026-10-07 (R4 amended; orchestrator only, no agent; Opus; new Claude Code session after L6). KC on the two L6 points:
+  "Put them in" (the SD-DFQuAD example) and "Yes" (`rem:kinks` onto P44's checked list). R4 was not yet uploaded,
+  so both went into R4: P44's orange sentence lists `rem:kinks` as checked; `rem:kinks` (P33) gained a clause for
+  SD-DFQuAD (the QBAG of `fig:tree-like-dfquad`; about −0.039 just before 0.8 and +0.76 just after). Against the uploaded
+  R3 the preview differs in these two lines plus the OLD comment line. 38 pages, 55/55 orange spans, marking check clean.
+  Log: `proposals/CHANGELOG.md`, R4 (amended).
+- 2026-10-07 (L7; orchestrator only, no agent; Opus; same Claude Code session as R4 amended). `prop:mt-shape`, with
+  the stronger polarity statement its proof gives, and `prop:depth-bounds`(ii) and (iii) (a variant of the sketch
+  without sources). Both findings became O1 and O2. 46 statements.
+- 2026-10-07 (O1, O2 and L8; orchestrator only, no agent; Opus; new Claude Code session after L7). KC: "Make note on
+  the previous sessions two optional proposals, we may add them later to the paper. (Eventually we will move out many
+  of the results into the appendix, w/o publishing, but good to have them if ready.) And then continue on open:
+  prop:qe-fig4, prop:eb6."
+  - **Held-back proposals** `proposals/pending.tex` (not read by `apply_proposals.py`; preview and Overleaf unchanged),
+    listed in `proposals/INDEX.md` ("Held back"): O1, `prop:mt-shape` for every multitree-like QBAG (the two paths have
+    the same polarity; attack-only parity as an instance; statement in P38 and its summary in P24); O2, a full proof
+    of `prop:depth-bounds`(iii) instead of the sketch (P39), the variant Lean uses. Both ready to paste, with the old
+    text quoted, both checked in Lean (L7).
+  - **L8:** `prop:qe-fig4` and `prop:eb6` as stated, with arbitrary IS on the figures' topologies. Found: the main
+    text after Figure 6 (P24) cites `prop:eb6` for strong effects under SD-DFQuAD and QE, which it does not show;
+    Lean checks an example for each (into R5). 49 statements.
+- 2026-10-07 (R5; orchestrator only, no agent; Opus; same Claude Code session as L8). KC: "Add those to proposals. Also
+  those held back - everything is I think in the appendix so we'll select what we don't need. Also update what's
+  needed." R4 was never uploaded, so R5 contains it (upload R5 instead).
+  - O1 and O2 moved from `proposals/pending.tex` (removed) into `proposals.tex`: `prop:mt-shape` for every
+    multitree-like QBAG (P38; its summary in P24) and a full proof of `prop:depth-bounds`(iii) (P39). After the proof of
+    `prop:eb6` (P38): the strong-effect examples under SD-DFQuAD and QE found in L8; P24 cites them. P44: Claude's Lean
+    sentence after L7 and L8 (still not in Lean: the QE examples after `prop:depth2`, the lower bounds in
+    `rem:nm-min-size`, the DFQuAD criterion after `prop:eb6`, Table `table:depths`). Replaced Claude text already in
+    Overleaf kept as `% OLD (P<k>, R5)`.
+  - 39 pages, only the draft's own Table 1 error, 55/55 orange spans; marking check clean (143 OLD comment lines).
+    Against the uploaded R3 preview (`e7075b6`; KC: Overleaf unchanged) six of its lines change, plus five OLD comment
+    lines. Log: `proposals/CHANGELOG.md`, R5; `proposals/INDEX.md`, "Revision R5".
+- 2026-10-07 (L9 and R5 amended; orchestrator only, no agent; Opus; same Claude Code session as L8 and R5). KC: "Do 1 and 2
+  then", i.e. the lower bounds of `rem:nm-min-size` and the DFQuAD criterion after the proof of `prop:eb6`.
+  - **L9:** the lower bounds of `rem:nm-min-size`, for all QBAGs of those sizes, and the DFQuAD criterion after
+    `prop:eb6`. No gap worth a proposal.
+  - **R5 amended** (not yet uploaded): P44's orange sentence now lists `rem:nm-min-size` and the sentences after
+    `prop:eb6` as checked; still not in Lean: the QE examples after `prop:depth2`, Table `table:depths`.
+  - **Statements:** 51, standard axioms only.
+- 2026-10-14 (Lean wrap-up; orchestrator only, no agent; Opus). KC discussed with Tim: Lean is kept as it is. The
+  authors cannot easily check the Lean statements, but trust their fidelity as they agree with the Python numerics;
+  they will verify the paper's results and proofs themselves. `lean_formalisation.md` rewritten as a short summary
+  of what was done (the pre-pilot plan, the questions for Tim and the HTML copy removed); `QBAFs/NME/README.md` on
+  `claude/lean` condensed likewise (its per-session notes stay in git history, `63b656d`); the L rows and Lean
+  entries of this file condensed; stray `bash.exe.stackdump` files removed.
+  - **Next (KC):** the authors revise Overleaf and select what to keep. Then Claude prepares a version of the paper
+    with the whole narrative and all statements but no proofs, for the authors to prove the results themselves
+    (possibly with hints).

@@ -2,6 +2,131 @@
 
 Written by Claude. One section per revision; the newest first.
 
+## R5 (2026-10-07): from the Lean sessions L7 and L8; the held-back O1 and O2 adopted
+
+**Amended after L9, before KC's upload (2026-10-07).** KC: "Do 1 and 2 then" (the lower bounds of `rem:nm-min-size`
+and the DFQuAD criterion after the proof of `prop:eb6`, in Lean). R5 was not yet in Overleaf, so P44's orange sentence
+is amended in place: `prop:eb6` is checked "with the sentences after its proof", and "Remarks `rem:kinks` and
+`rem:nm-min-size`" replaces "Remark `rem:kinks`, and the upper bounds in Remark `rem:nm-min-size`". Still not in Lean:
+the QE examples after `prop:depth2`, and Table `table:depths`. Result as below (39 pages, same six changed lines
+against the uploaded R3), marking check: 0 unmarked insertions, 0 deletions without an OLD comment (143 OLD comment lines); 55/55 orange
+spans; only the draft's own Table 1 error.
+
+
+KC: "Add those to proposals. Also those held back - everything is I think in the appendix so we'll select what we don't
+need. Also update what's needed." R4 was never uploaded, so R5 contains it: upload R5 instead. Overleaf: KC said that it
+had not changed since the R3 upload, so no fresh download; the preview is compared with the uploaded R3
+`preview/main.tex` (commit `e7075b6`).
+
+* **P38**, statement of `prop:mt-shape` (O1, held back earlier the same day in `pending.tex`, now removed): "and the two
+  paths have the same polarity, i.e. the parts of the two paths after their last common argument contain numbers of
+  attacks of the same parity; in particular, if G is attack-only, these parts have lengths of the same parity". The
+  proof already shows this ("numbers of attacks of different parity"); Lean: `prop_mt_shape_polarity` (L7). The old
+  sentence is kept as `% OLD (P38, R5)`.
+* **P24**, its summary in §4.2: "moreover, the two paths must have the same polarity, so in attack-only multitree-like
+  QBAGs they continue with parts of equal length parity after they split"; and the strong effects on the topology of
+  Fig 6 cite "Proposition `prop:eb6` and the examples after it". Two `% OLD (P24, R5)` comments.
+* **P39**, proof of `prop:depth-bounds`(iii) (O2): the sketch is replaced by a full proof, the variant that Lean proves
+  (`prop_depth_bounds_iii`, L7): from a strong effect for x, t, t' (Figs `fig:support-only-qe`, `fig:support-only-eb`),
+  k copies of t attack and k copies of t' support a new topic T; its aggregate is k (f_t' - f_t), so
+  D(f_T) >= ι_w(kδ) - ι_w(-kδ), which tends to 1 under QE (w = 0) and to 1 - w² under EB. No sources, and the sketch's
+  gadgets (IS 0.96, 0 and 0.13, 0.64), which nothing had checked, are gone. Old text as `% OLD (P39, R5)`; the
+  block's status is now PROVED for (iii) too.
+* **P38**, after the proof of `prop:eb6`: strong effects on the topology of Fig 6 under SD-DFQuAD,
+  (w, w', p, q) = (0.7, 0.3, 1, 0), f_t - f_t' = 1/20, -1/15, 1/20 at τ(x) = 0, 1/2, 1, and under QE,
+  (0.4, 0.6, 0.2, 0.8), about 0.019, -0.101, 0.019. The main text (P24) claimed strong effects for some IS under
+  DFQuAD, SD-DFQuAD and QE, citing `prop:eb6`, which showed only DFQuAD's (Fig 6). Exact in Lean
+  (`prop_eb6_strong_examples`, L8); found by a search (best margins about 0.059 and 0.057). An insertion in Claude's
+  own text; nothing removed.
+* **P44**, Claude's sentence after KC's TO CHECK sentence: `prop:qe-fig4`, `prop:mt-shape`, `prop:eb6` (with the new
+  examples) and `prop:depth-bounds` move to the checked list (L7, L8). Still not in Lean: the QE examples after
+  `prop:depth2`, the lower bounds in `rem:nm-min-size`, the DFQuAD criterion after the proof of `prop:eb6`, and
+  Table `table:depths`. R4's sentence was never in Overleaf, so it gets no OLD comment; `% OLD (P44, R4)` still holds
+  the R3 sentence, which is the one in Overleaf.
+
+**Result.** 50 blocks, 83 parts; 39 pages (38 before: the longer proof of (iii)); only the draft's own Table 1 error; no
+undefined or multiply defined labels; 55 probed orange spans found, 0 missing. Marking check (`r2_checks.check_marking`,
+base 2026-10-01 vs preview): 0 unmarked insertions, 0 deletions without an OLD comment (143 OLD comment lines). Against
+the uploaded R3 `preview/main.tex` (commit `e7075b6`), the preview differs in six of its lines (P24, now three lines; P44; `rem:kinks`
+from R4, `prop:mt-shape`, the sentence after `prop:eb6`, the proof of `prop:depth-bounds`), plus five OLD comment lines.
+
+## R4 (2026-10-07): the Lean sentence in KC's TO CHECK note, after L3–L6
+
+**Amended after L6, before KC's upload (2026-10-07).** KC: "Put them in" (the SD-DFQuAD example) and "Yes" (move
+`rem:kinks` to the checked list). R4 was not yet in Overleaf, so both go into R4 rather than a new revision.
+
+* **P44**, orange sentence: `rem:kinks` moves from "Not yet in Lean" to the checked list, after `prop:incoming-R`
+  (L6, `QBAFs/NME/Kinks.lean`). The `% OLD (P44, R4)` comment is unchanged: it holds the R3 sentence, which is the one
+  in Overleaf.
+* **P33**, `rem:kinks`: the remark names SD-DFQuAD but gave examples only for DFQuAD and EBT. New clause after the
+  DFQuAD sentence: under SD-DFQuAD, the QBAG of `fig:tree-like-dfquad` gives a difference of the contributions of x to t
+  and t' that is negative on [0, 0.8) and positive on (0.8, 1], about −0.039 just before 0.8 and +0.76 just after.
+  Lean (`TreeLikeDfquad.rem_kinks_sdDfquad`): the contributions are 1/(10 (9/5 − s)²) and 1/(5 (2 − s)²) on [0, 0.8),
+  9/(10 (s + 1/5)²) and 1/(5 (2 − s)²) on (0.8, 1]; the limits at 0.8 are 0.1 − 1/7.2 ≈ −0.0389 and 0.9 − 1/7.2 ≈ 0.7611.
+  The insertion is inside Claude's own orange appendix text (as P36 in R3); nothing is removed, so no OLD comment.
+
+**Result (amended).** 50 blocks, 83 parts; 38 pages; only the draft's own Table 1 error; no undefined or multiply
+defined labels; 55 probed orange spans found, 0 missing. Marking check: 0 unmarked insertions, 0 deletions without an OLD
+comment (139 OLD comment lines). Against the uploaded R3 `preview/main.tex` (commit `e7075b6`), the preview differs in
+two lines, the P44 note and the remark, plus the comment line holding the R3 sentence.
+
+### R4 as first committed (commit `6091844`)
+
+**Overleaf:** KC says that Overleaf has not changed since KC uploaded the R3 preview on 2026-10-06, so no fresh download
+was taken. `apply_proposals.py` still compares against the 2026-10-05 download and reports a difference. Against the R3
+`preview/main.tex` that KC uploaded (commit `e7075b6`), the R4 preview differs in one line, the P44 note, plus the
+comment line holding the R3 sentence.
+
+KC's go-ahead (2026-10-07): bring Claude's orange sentence after KC's TO CHECK sentence (P44, R3) up to date with the
+Lean sessions L3–L5 (branch `claude/lean` of Lean-QBAFs, `QBAFs/NME/README.md`). KC's sentence is unchanged.
+
+* **P44**, orange sentence:
+  * "with nonmonotonic and weak pseudo-nonmonotonic effects in their derivative-free form" becomes "as stated". Since L4
+    the figure effects are proved as Definition `def:nonmonotonic-effect` states them, with contributions, under all
+    five semantics. Since L5, part (ii) of `prop:nonmon-psnonmon` and `prop:df-equivalence` hold as stated.
+  * Now on the checked list: `prop:df-equivalence` (L3 for QE and EB, L5 for all five), and `prop:incoming-R`, with the
+    values in its proof and the last sentence of the appendix (L3).
+  * Still not in Lean: `rem:kinks`; the QE examples after `prop:depth2`; `prop:qe-fig4`, `prop:mt-shape` and `prop:eb6`;
+    the lower bounds in `rem:nm-min-size`; `prop:depth-bounds`(ii) and (iii); Table `table:depths`.
+  * The R3 sentence is kept in the block as `% OLD (P44, R4): ...`, because it is already in Overleaf (as for P39 in R3).
+
+**Result.** 50 blocks, 83 parts; 38 pages; only the draft's own Table 1 error; no undefined or multiply defined labels;
+55 probed orange spans found, 0 missing. Marking check (`r2_checks.check_marking`, base 2026-10-01 vs preview): 0 unmarked
+insertions, 0 deletions without an OLD comment (139 OLD comment lines).
+
+## R3 (2026-10-06): fixes from the Lean pilot
+
+**In Overleaf:** KC uploaded `preview/main.tex` (R3) to Overleaf as `main.tex` on 2026-10-06. `apply_proposals.py`
+compares the preview with the newest download in `overleaf-snapshot/`, which is still that of 2026-10-05, so it reports
+a difference until a fresh download is saved as `overleaf-snapshot/2026-10-06/main.tex`.
+
+KC asked (2026-10-06) to bring the Lean pilot's findings into the paper, to keep KC's TO CHECK note but add what Lean
+checks, and not to mention Lean costs anywhere in the paper (the Disclaimer's costs stay those of Claude's work on the
+paper). The Lean pilot is on branch `claude/lean` of Lean-QBAFs; its findings are in `QBAFs/NME/README.md`.
+
+* **P52** (new): §2, "A gradual semantics σ updates IS to FS \claude{in 𝕀}". Three proofs use that final strengths lie
+  in 𝕀 (Prop 3.2(i), `prop:principle-based`, `prop:depth2`), but no statement listed it; Lean takes it as `FSInI`.
+* **P53** (new): `\label{cor:pnm-attackonly}` on the corollary of §4.2, the one result that Lean cites and that had no
+  label. A label cannot be orange, so it carries a `% Claude:` comment; `apply_proposals.py` (kind `label`) and
+  `r2_checks.py` (check_marking) accept exactly that.
+* **P44**: the red TO CHECK note keeps KC's sentence and adds, in orange, what the Lean pilot checks (with nonmonotonic
+  and weak effects in their derivative-free form) and what it does not yet: the turns-to-derivatives direction of
+  `prop:df-equivalence` with its regularity, `rem:kinks`, the QE examples after `prop:depth2`, `prop:qe-fig4`,
+  `prop:mt-shape`, `prop:eb6`, `prop:incoming-R`, the lower bounds in `rem:nm-min-size`, `prop:depth-bounds`(ii), (iii),
+  Table `table:depths`.
+* **P34**: `prop:polarity-monotone` reads its hypotheses on strengths in 𝕀 and the aggregates of such strengths. Read
+  globally, "non-decreasing in the initial strength" fails for DFQuAD (Linear(1) only for aggregates in [-1, 1]).
+* **P36**: the proof of `prop:depth2` says why u ≥ 0 (final strengths lie in 𝕀). The listed hypotheses alone do not give
+  it (B(w) = 1, h(z) = z gives negative strengths).
+* **P39**: `prop:depth-bounds` says sup f − inf f instead of max f − min f (max and min need continuity, which the
+  proposition does not assume); the proof treats t = x (f_x is non-decreasing, so D(f_x) = 0), which the bounds (i) and
+  (ii) skipped. The replaced text is kept as `% OLD (P39, R3)` comments, as this text is already in Overleaf.
+
+**Result.** 50 blocks, 83 parts; 38 pages; only the draft's own Table 1 error; no undefined or multiply defined labels;
+55 probed orange spans found, 0 missing. Against the Overleaf download of 2026-10-05, `preview/main.tex` differs in exactly
+the seven places above. Marking check (`r2_checks.check_marking`, base 2026-10-01 vs preview): 0 unmarked insertions,
+0 deletions without an OLD comment, 1 label with a `% Claude:` comment. Not changed: the Disclaimer (no Lean costs in the paper, KC's decision).
+
 ## Overleaf sync (2026-10-05): the R2 preview is in Overleaf
 
 KC uploaded `preview/main.tex` (R2) to Overleaf as `main.tex` and then made two edits there: KC was added as an author

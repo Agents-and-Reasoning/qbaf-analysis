@@ -1,21 +1,118 @@
 {
-  "c08d568b-81dc-40da-b783-3ef5df631a5a": {"task": "S0", "label": "Earlier supplementary results: QBAG semantics beyond DFQuAD, nonmonotonic_semantics.tex and scripts"},
-  "4011015a-8bfc-49f6-83b7-96dcfe6f8899": {"task": "S0", "label": "GitHub repo for the supplementary results"},
-  "c709b1e4-31d2-47bf-ba0c-1b43f6eaa320": {"task": "T0", "label": "Environment, nmelib, agent definition, research plan"},
-  "98ba05ea-d121-4aab-a1cc-8238cb09eeb4": {"task": "T1", "label": "Notebook audit, journal figures reproduced (orchestrator + 1 agent)"},
-  "f2eadf49-4ab2-403c-8be2-183242cce5ff": {"task": "T2", "label": "Proofs: Def 3.1, Prop 3.2, Prop 4.1 / Lemma 4.2 (orchestrator + agents C1, C2)"},
-  "2df0b42d-8e39-4737-8e39-5af94fc1c92c": {"task": "T3", "label": "Delayed-launch script for T3"},
-  "daa31210-10e1-4031-ac76-482901b5e1e6": {"task": "T3", "label": "Missing results (orchestrator + agents B1, B2a, B2b); stopped at the spend limit"},
-  "0a9fe2aa-6631-445d-a182-af721c00092a": {"task": "T3", "label": "Status check after T1-T3, cost log"},
-  "663d7f1c-e95f-4d8d-814a-67b4e0335082": {"task": "T3", "label": "B2a wrap-up: findings md assembled, notebook rebuilt and executed, proofs and witnesses checked (orchestrator only)"},
-  "bedc9872-a6c0-46c8-8d9e-ad35065f1124": {"task": "T3", "label": "B3: Table 1 completed, appendix figures, TikZ and proof text (orchestrator + agent B3); witnesses checked independently"},
-  "e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d": {"task": "T4", "label": "Generalisations and magnitudes (orchestrator + agents D1, D2, D3); two spend-limit stops; all results checked independently"},
-  "03dfd703-78e1-4edd-8236-916ae5ef8368": {"task": "T5", "label": "T5 prep: cloud vs local, fresh Overleaf snapshot checked (unchanged), delayed launch"},
-  "6dd29eb7-917a-461a-8269-f7c8d04df5c6": {"task": "T5", "label": "T5: orange LaTeX proposals (39 blocks), preview build, re-certification of all 732 witnesses, re-runs of all T* notebooks (orchestrator only)"},
-  "7fb22f9d-7945-4bd1-a245-8fb99dbe5d0a": {"task": "R1", "label": "Revision R1 of the proposals after KC's feedback (12 items): disclaimer and costs, TO CHECK notes, P12/P16/P18 explanations, new appendix figures"},
-  "33ff4f34-99c0-47bc-b950-62ba6f7ae00f": {"task": "T6", "label": "After R1: Overleaf snapshot re-checked, T6 before Overleaf, draft PRs in both repos, launcher -Section, T6 prompts updated for R1 markings"},
-  "8490f5d3-9b5f-4c26-8e26-f56042457dcf": {"task": "T6", "label": "T6 critic: REVIEW.md, verdicts on the 44 proposal blocks, independent checks (T6_critic.ipynb)"},
-  "c605c1cf-a404-4d19-9784-77f110b4ca60": {"task": "T6", "label": "T6 worker: revise items addressed, P19/P20/P29 dropped, CHANGELOG.md, re-certification (T6_worker.ipynb), preview rebuilt"},
-  "4b550fe4-9621-4141-9419-4a6de2691777": {"task": "R2", "label": "Revision R2 after KC's decisions on T6: clean version (in place, old text as comments), R outgoing with footnotes and appendix part, TO CHECKs merged, small fixes (R2_checks.ipynb)"},
-  "45dd4703-7068-4368-8cd6-949e4ea6e23a": {"task": "Sync", "label": "Overleaf sync: what to upload; KC uploaded the R2 preview and edited it in Overleaf; KC's edits mirrored as P51 (preview = Overleaf); R2 checks re-run; PRs updated and marked ready; nme-supp copied into the co-authors repo as claude/supp, notebooks repointed and re-run standalone"}
+ "c08d568b-81dc-40da-b783-3ef5df631a5a": {
+  "task": "S0",
+  "label": "Earlier supplementary results: QBAG semantics beyond DFQuAD, nonmonotonic_semantics.tex and scripts"
+ },
+ "4011015a-8bfc-49f6-83b7-96dcfe6f8899": {
+  "task": "S0",
+  "label": "GitHub repo for the supplementary results"
+ },
+ "c709b1e4-31d2-47bf-ba0c-1b43f6eaa320": {
+  "task": "T0",
+  "label": "Environment, nmelib, agent definition, research plan"
+ },
+ "98ba05ea-d121-4aab-a1cc-8238cb09eeb4": {
+  "task": "T1",
+  "label": "Notebook audit, journal figures reproduced (orchestrator + 1 agent)"
+ },
+ "f2eadf49-4ab2-403c-8be2-183242cce5ff": {
+  "task": "T2",
+  "label": "Proofs: Def 3.1, Prop 3.2, Prop 4.1 / Lemma 4.2 (orchestrator + agents C1, C2)"
+ },
+ "2df0b42d-8e39-4737-8e39-5af94fc1c92c": {
+  "task": "T3",
+  "label": "Delayed-launch script for T3"
+ },
+ "daa31210-10e1-4031-ac76-482901b5e1e6": {
+  "task": "T3",
+  "label": "Missing results (orchestrator + agents B1, B2a, B2b); stopped at the spend limit"
+ },
+ "0a9fe2aa-6631-445d-a182-af721c00092a": {
+  "task": "T3",
+  "label": "Status check after T1-T3, cost log"
+ },
+ "663d7f1c-e95f-4d8d-814a-67b4e0335082": {
+  "task": "T3",
+  "label": "B2a wrap-up: findings md assembled, notebook rebuilt and executed, proofs and witnesses checked (orchestrator only)"
+ },
+ "bedc9872-a6c0-46c8-8d9e-ad35065f1124": {
+  "task": "T3",
+  "label": "B3: Table 1 completed, appendix figures, TikZ and proof text (orchestrator + agent B3); witnesses checked independently"
+ },
+ "e6d428e8-c4b5-4dfb-a6b2-76232b1cfa0d": {
+  "task": "T4",
+  "label": "Generalisations and magnitudes (orchestrator + agents D1, D2, D3); two spend-limit stops; all results checked independently"
+ },
+ "03dfd703-78e1-4edd-8236-916ae5ef8368": {
+  "task": "T5",
+  "label": "T5 prep: cloud vs local, fresh Overleaf snapshot checked (unchanged), delayed launch"
+ },
+ "6dd29eb7-917a-461a-8269-f7c8d04df5c6": {
+  "task": "T5",
+  "label": "T5: orange LaTeX proposals (39 blocks), preview build, re-certification of all 732 witnesses, re-runs of all T* notebooks (orchestrator only)"
+ },
+ "7fb22f9d-7945-4bd1-a245-8fb99dbe5d0a": {
+  "task": "R1",
+  "label": "Revision R1 of the proposals after KC's feedback (12 items): disclaimer and costs, TO CHECK notes, P12/P16/P18 explanations, new appendix figures"
+ },
+ "33ff4f34-99c0-47bc-b950-62ba6f7ae00f": {
+  "task": "T6",
+  "label": "After R1: Overleaf snapshot re-checked, T6 before Overleaf, draft PRs in both repos, launcher -Section, T6 prompts updated for R1 markings"
+ },
+ "8490f5d3-9b5f-4c26-8e26-f56042457dcf": {
+  "task": "T6",
+  "label": "T6 critic: REVIEW.md, verdicts on the 44 proposal blocks, independent checks (T6_critic.ipynb)"
+ },
+ "c605c1cf-a404-4d19-9784-77f110b4ca60": {
+  "task": "T6",
+  "label": "T6 worker: revise items addressed, P19/P20/P29 dropped, CHANGELOG.md, re-certification (T6_worker.ipynb), preview rebuilt"
+ },
+ "4b550fe4-9621-4141-9419-4a6de2691777": {
+  "task": "R2",
+  "label": "Revision R2 after KC's decisions on T6: clean version (in place, old text as comments), R outgoing with footnotes and appendix part, TO CHECKs merged, small fixes (R2_checks.ipynb)"
+ },
+ "45dd4703-7068-4368-8cd6-949e4ea6e23a": {
+  "task": "Sync",
+  "label": "Overleaf sync: what to upload; KC uploaded the R2 preview and edited it in Overleaf; KC's edits mirrored as P51 (preview = Overleaf); R2 checks re-run; PRs updated and marked ready; nme-supp copied into the co-authors repo as claude/supp, notebooks repointed and re-run standalone"
+ },
+ "4209f1f3-25fb-4742-a37d-eda5ce9c21f3": {
+  "task": "L0",
+  "label": "L0 Lean tooling: elan, Mathlib cache, Tim's tests, lean-lsp-mcp; version trial blocked (orchestrator only)"
+ },
+ "2a22ee1d-0990-4270-803a-0f4ecc96012f": {
+  "task": "L1",
+  "label": "Lean pilot prototype on local branch claude/lean (v4.34.1): foundations, 15 figure QBAGs, 22 statements incl. both DFQuAD TO CHECK propositions (orchestrator only)"
+ },
+ "97bbca15-aa12-46d0-9cfc-6f01b0027bc5": {
+  "task": "L2",
+  "label": "Lean pilot, rest of step 3 (principle-based, monotonicity counterexamples, depth2, depth-bounds(i)), 9 EB/EBT figures with certified exp bounds, regression tests vs QBAF-py (224 cases); claude/lean pushed (orchestrator only)"
+ },
+ "4411c55a-d428-4347-8140-413c6a474afe": {
+  "task": "R3",
+  "label": "R3: Lean findings and a label into the proposals; what Lean checks in KC's TO CHECK note (orchestrator only)"
+ },
+ "c8030554-5c37-4dbf-b1f3-46064c5ffbcf": {
+  "task": "L3",
+  "label": "Lean L3 on claude/lean: prop:df-equivalence for QE and EB, contributions at single points for the DFQuAD/SD-DFQuAD figures (dual numbers, decide +kernel), prop:incoming-R; 38 statements; pushed (orchestrator only)"
+ },
+ "86f8698a-beae-4ce2-8882-d0ea9b525867": {
+  "task": "L4-L5",
+  "label": "Lean L4 and L5 on claude/lean: EBT figures with contributions (interval value-derivative pairs, decide +kernel); regularity of prop:df-equivalence for all five semantics (analytic germs, isolated zeros, compactness); 40 statements; pushed (orchestrator only)"
+ },
+ "db4a9d2d-d3fb-42c4-a4ed-9a5b9e70d449": {
+  "task": "R4-L6",
+  "label": "R4: P44's Lean sentence brought up to date after L3-L5 (proposals, preview); Lean L6 on claude/lean: rem:kinks (closed forms for DFQuAD/SD-DFQuAD, EBT tie point by IVT, interval evaluation over an interval of IS values); 41 statements; pushed (orchestrator only)"
+ },
+ "9dfc9116-5ecc-4599-9d5d-90c4bc7c08c2": {
+  "task": "R4b-L7",
+  "label": "R4 amended before upload (rem:kinks onto P44's checked list; SD-DFQuAD example in rem:kinks); Lean L7 on claude/lean: prop:mt-shape (Lipschitz chain along paths), prop:depth-bounds(ii) (polynomial certificate) and (iii) (amplifier QBAG from a strong effect); 46 statements; pushed (orchestrator only)"
+ },
+ "b9fea91f-291a-4b31-8405-ca0bd829eb67": {
+  "task": "O1O2-L8-R5-L9",
+  "label": "Held-back optional proposals O1/O2; Lean L8 (prop:qe-fig4, prop:eb6 with arbitrary IS, strong-effect examples) and L9 (rem:nm-min-size lower bounds via difference quotients, DFQuAD criterion after prop:eb6) on claude/lean, 51 statements, pushed; R5 of the proposals (O1, O2, examples, P44's Lean sentence; amended after L9) (orchestrator only)"
+ },
+ "961c4066-20a7-4f62-90b0-11ce219811d5": {
+  "task": "Lean-wrapup",
+  "label": "Lean wrap-up after KC and Tim decided to keep Lean as is: lean_formalisation.md and QBAFs/NME/README.md rewritten as short summaries (Tim questions, pre-pilot plan, HTML copy removed); plan README Lean parts condensed; stackdump files removed (orchestrator only)"
+ }
 }

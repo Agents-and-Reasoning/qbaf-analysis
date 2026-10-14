@@ -3,15 +3,15 @@
 Written by Claude (task T5), 2026-10-03. Proposals only: the authors decide. On 2026-10-05 KC uploaded the R2 preview to
 Overleaf as `main.tex` (see "Overleaf sync" below).
 
-* `proposals.tex`: 48 blocks (P1 to P51; P40–P44 added in revision R1; P19, P20 and P29 removed in T6; P45–P50 added in
-  R2; P51, KC's own edits in Overleaf, at the Overleaf sync), one per change, in `main.tex` order. Each block gives its status, source findings, location (anchor in the snapshot's
+* `proposals.tex`: 50 blocks (P1 to P53; P40–P44 added in revision R1; P19, P20 and P29 removed in T6; P45–P50 added in
+  R2; P51, KC's own edits in Overleaf, at the Overleaf sync; P52, P53 added in R3), one per change, in `main.tex` order. Each block gives its status, source findings, location (anchor in the snapshot's
   `main.tex`), kind, and the witnesses it relies on.
 * `REVIEW.md`: the T6 critic's review (2026-10-04); `CHANGELOG.md`: what the T6 worker changed in response (2026-10-05),
   and the clean version R2 (2026-10-05).
 * `apply_proposals.py`: applies all blocks to a copy of the snapshot (`preview/main.tex`) and, with `--compile`,
   builds `preview/main.pdf` (MiKTeX) and checks it. It fails if an anchor is missing or not unique, if two edits
   overlap, if a block is out of order, or if a part has no marking (orange, `\KC`, or a red TO CHECK).
-* `preview/main.pdf`: the draft with all proposals applied, 38 pages after R2 (the snapshot builds to 19). Every addition is
+* `preview/main.pdf`: the draft with all proposals applied, 38 pages after R2, 39 after R5 (the snapshot builds to 19). Every addition is
   orange, KC's own changes are OrangeRed (`\KC`), and the one open point is red (TO CHECK, start of the appendix). Since R2,
   replacements are applied in place; `preview/main.tex` keeps each replaced piece of the draft as a comment
   `% OLD (P<k>): ...`.
@@ -22,6 +22,58 @@ Overleaf as `main.tex` (see "Overleaf sync" below).
 Snapshot: `nme-supp/overleaf-snapshot/` (checked identical to a fresh Overleaf download on 2026-10-02, 21:17). Its
 `main.tex` is the authors' draft of 2026-10-01, the base of every block. The Overleaf download after KC's upload is
 `overleaf-snapshot/2026-10-05/main.tex`.
+
+## Revision R5 (2026-10-07, from the Lean sessions L7 and L8)
+
+KC: "Add those to proposals. Also those held back - everything is I think in the appendix so we'll select what we don't
+need." R4 was never uploaded, so R5 contains it; upload R5 instead. The held-back proposals O1 and O2 (`pending.tex`,
+now removed) are in `proposals.tex`. All four changes are checked in Lean (branch `claude/lean` of Lean-QBAFs). Where
+R5 replaces Claude's text that is already in Overleaf, the old text stays as `% OLD (P<k>, R5): ...`.
+
+| block | where | change | Lean |
+|---|---|---|---|
+| P38, P24 | statement of `prop:mt-shape`; its summary in §4.2 | (O1) in every multitree-like QBAG the two paths have the same polarity (the proof already shows it); the attack-only parity of lengths is an instance | `prop_mt_shape_polarity` (L7) |
+| P39 | proof of `prop:depth-bounds`(iii) | (O2) a full proof instead of the sketch: start from a strong effect (Figs `fig:support-only-qe`, `fig:support-only-eb`), add `k` copies of each topic and a new topic; no sources, no unchecked gadgets | `prop_depth_bounds_iii` (L7) |
+| P38, P24 | after the proof of `prop:eb6`; the citation in §4.2 | strong effects on the topology of Fig 6 under SD-DFQuAD, (w, w', p, q) = (0.7, 0.3, 1, 0), and QE, (0.4, 0.6, 0.2, 0.8); the main text claimed them citing `prop:eb6`, which showed only DFQuAD's | `prop_eb6_strong_examples` (L8) |
+| P44 | KC's red TO CHECK note | Claude's sentence after KC's: `prop:qe-fig4`, `prop:mt-shape`, `prop:eb6` (with the sentences after its proof), `prop:depth-bounds` and `rem:nm-min-size` (lower bounds too, since the amendment after L9) move to the checked list; still not in Lean: the QE examples after `prop:depth2` and Table `table:depths` | L7, L8, L9 |
+
+Against the R3 `preview/main.tex` that KC uploaded (commit `e7075b6`; KC said that Overleaf had not changed since),
+the preview differs in six of its lines (P24, now three lines; P44; `rem:kinks` from R4; `prop:mt-shape`; the sentence after
+`prop:eb6`; the proof of `prop:depth-bounds`), plus five OLD comment lines. 39 pages (the longer proof of (iii)). Log:
+`CHANGELOG.md`, R5.
+
+## Revision R4 (2026-10-07, the Lean sentence after L3–L6)
+
+At KC's go-ahead, Claude's orange sentence after KC's TO CHECK sentence (P44) now says what the Lean formalisation
+checks after the sessions L3–L6: everything listed holds as stated (effects with contributions under all five
+semantics), and `prop:df-equivalence`, `prop:incoming-R` (with the values in its proof and the last sentence of the
+appendix) and `rem:kinks` move to the checked list. Still not in Lean: the QE examples after `prop:depth2`,
+`prop:qe-fig4`, `prop:mt-shape`, `prop:eb6`, the lower bounds in `rem:nm-min-size`, `prop:depth-bounds`(ii), (iii),
+Table `table:depths`. KC's sentence is unchanged; the R3 sentence stays in the block as `% OLD (P44, R4)`. After L6, and
+before KC's upload, `rem:kinks` (P33) also gained an example for SD-DFQuAD, which it names but did not illustrate (the
+QBAG of `fig:tree-like-dfquad`, proved in Lean). Overleaf had not changed since the R3 upload (KC), and the R4 preview
+differs from the uploaded R3 in these two lines only. Log: `CHANGELOG.md`, R4.
+
+## Revision R3 (2026-10-06, fixes from the Lean pilot)
+
+At KC's go-ahead, the findings of the Lean pilot (Lean-QBAFs, branch `claude/lean`, `QBAFs/NME/README.md`, "Findings
+for the paper") go into the proposals, and the red TO CHECK note says what Lean checks. KC's sentence in the note is
+unchanged (KC has still not checked these results); Claude's sentence after it is orange. The Disclaimer is unchanged:
+Lean costs are not mentioned in the paper (KC's decision). Seven places change against Overleaf (2026-10-05 download):
+
+| block | where | change |
+|---|---|---|
+| P52 (new) | §2, "A gradual semantics σ updates IS to FS" | adds "[in 𝕀]"; the proofs of Prop 3.2(i), `prop:principle-based` and `prop:depth2` use it |
+| P53 (new) | §4.2, the corollary | `\label{cor:pnm-attackonly}`, with a `% Claude:` comment (a label cannot be orange); the Lean statements cite results by label |
+| P44 | appendix, red TO CHECK note | after KC's sentence: what the Lean pilot checks, and what it does not yet |
+| P34 | `prop:polarity-monotone` | its hypotheses hold for strengths in 𝕀 and the aggregates of such strengths (for DFQuAD, Linear(1) is non-decreasing in the IS only for aggregates in [-1, 1]) |
+| P36 | proof of `prop:depth2` | why u ≥ 0: final strengths lie in 𝕀 |
+| P39 | `prop:depth-bounds`, statement and proof | sup and inf instead of max and min (no continuity needed); the proof treats t = x (f_x is non-decreasing, so D = 0); the replaced text is kept as `% OLD (P39, R3)` comments |
+
+`apply_proposals.py` and `nme-nb/claude/r2_checks.py` accept a block of kind `label` whose part is only
+`\label{...} % Claude: ...`. The preview builds as before (38 pages, only the draft's own Table 1 error, no undefined or
+multiply defined labels, 55/55 probed orange spans in the PDF); `preview/main.tex` now differs from the Overleaf download
+in exactly these seven places, until they are made in Overleaf.
 
 ## Overleaf sync (2026-10-05)
 
@@ -149,6 +201,7 @@ old text kept); *replace* (old text quoted in a `%% Old:` comment; used for floa
 | P4 | §1, l.282 | insert | One sentence: the DFQuAD exceptions of Table 1 | PROVED | T1_audit §4, T3_B1 §1 | B | – |
 | P5 | §2, l.301 (def. of 𝓡) | in place + footnote | R2 (KC's decision): 𝓡(x) is the set of outgoing edges, as in [20]. Footnote: the earlier draft had incoming edges, with which Principle 1 is vacuous; Prop `incoming-R` (P48) says what that would mean. The TO CHECK and the critic's note are gone | PROVED | T2_C2 §6.1–6.2 | A | – |
 | P6 | §2, l.304 | in place | Misplaced brace in the definition of G ∖ {(x,y)}; R2: with P40's name for it | EDITORIAL | found in T5 | A | – |
+| P52 | §2, l.308 (R3) | insert | "updates IS to FS [in 𝕀]": final strengths lie in 𝕀 (the Lean pilot's `FSInI`, used by the proofs of Prop 3.2(i), `prop:principle-based`, `prop:depth2`) | EDITORIAL | Lean pilot README | A | – |
 | P7 | §2, Principle 1 (l.359–369) | in place | R2: the principle corrected in place ("semantics", τ(y) ≤ τ′(y), G ∖ {(y,x)}, G instead of 𝒢), and one sentence: the precondition says that x is the only argument that y attacks or supports | PROVED / EDITORIAL | T2_C2 §6.6, REVIEW §3.7 | A | – |
 | P8 | §2, l.374 ("TODO: expand?") | replaces the TODO | All five semantics satisfy monotonicity; [20] covers DFQuAD and QE; proof P34 | PROVED | T2_C2 §6.5 | A | – |
 | P9 | §2, l.382 (Ctrb) | in place | Set braces {x₁, …, xₙ}; "f is a composition …" → what f_t is (composition along all paths into t); contribution 0 without a path | EDITORIAL | T2_C1 §1, REVIEW §3.8 | B | – |
@@ -161,25 +214,26 @@ old text kept); *replace* (old text quoted in a `%% Old:` comment; used for floa
 | P16 | §4.1, Prop 4.1 (`prop:no-nmn-consistent-polarity`, l.524–527) | in place + footnote + replaces TODO | R2: the authors' statement with orange insertions (for x ≠ t; modular; sources keep their IS; for all x, t if the FS is non-decreasing in its own IS, as for the five semantics); footnote: what changed, and that with incoming edges it would hold for the five semantics but not as stated (Prop `incoming-R`). Proof in P35 (fills the TODO). The TO CHECK, the critic's note and the fallback sentence are gone | PROVED; statement as worded REFUTED | T2_C2 §6.4, §6.6, §3–5 | A | Whether Def 3.1 should exclude x = t (then the second sentence can go). |
 | P17 | §4.1, Lemma 4.2 (l.533) and after it | in place + insert | Lemma 4.2: "under the hypotheses of Prop 4.1 (for x ≠ t, or for all x, t under its additional hypothesis)"; Remark: a non-modular semantics (CE2) and x = t (CE3) show that monotonicity alone is not enough (R2: the incoming reading moved to P48) | PROVED / CERTIFIED | T2_C2 §6.3–6.4 | A | – |
 | P18 | §4.1, after Prop 4.3 (l.546) | insert | T6: three sentences. Minimal sizes (3 for DFQuAD/SD/EBT, 4 for QE/EB, 5 for EB attack-only); depth-2 cancellation (earlier Prop 10, corrected), hence no QE analogue of Fig 1; QE on Fig 4's topology has an effect only for some IS, 4.7·10⁻³ in the best case found. Figures in P43, proofs in P36 | PROVED / CERTIFIED; "best case found" EVIDENCE | T4_D1 §1–3, T4_D2 §1, T4_D3 §4 | C | Whether you want these at all. A proved upper bound on Fig 4's topology, 1.2·10⁻² (T4_D3 Prop F4(b)), is not proposed as text. |
+| P53 | §4.2, the corollary (l.584) (R3) | label | `\label{cor:pnm-attackonly}` with a `% Claude:` comment; Lean cites results by label | EDITORIAL | Lean pilot `Statements.lean` | A | – |
 | P21 | §4.2, l.595–596 and after Prop 4.5 (l.600) | in place + insert | Replaces "we leave this property for future research" and the tnote: under DFQuAD, no strong PNM in support-only QBAGs (the ranking reverses at most once); closed form for Fig 5 (7/27, 17/27). R2: KC's TO CHECK is in P44 | PROVED | T1_audit §4 C2, T3_B1 §1–2, T3_B3 S2 | A | The proof (P37). |
 | P22 | §4.2, l.627 | in place | Lemma 4.2 → Prop 4.1: Fig 5 is not multitree-like, but every support-only QBAG is of consistent polarity | EDITORIAL | T1_audit §1 (topology), found in T5 | A | – |
 | P23 | §4.2, after Fig 6 (l.660) | insert | The AOMT/SOMT rows: QE, SD-DFQuAD, EB, EBT via Figs 11–14 and the four new AOMT figures; DFQuAD impossible (affine FS), with "affine" defined and explained; new proposition, proof in P37. R2: KC's TO CHECK is in P44 | PROVED / CERTIFIED | T1_audit §4 C1, T3_B3 S3 | A | The proof (P37). |
-| P24 | §4.2, after Fig 6 (l.660) | insert | Shape of multitree examples (both topics reached, neither on the other's path, equal parity in AOMT); on Fig 6's topology EB = EBT have weak but never strong PNM, while DFQuAD/SD/QE have weak PNM for all IS in (0,1) with τ(t) ≠ τ(t′) (earlier Prop 14, generalised) | PROVED | T3_B1 §3, T4_D2 §3 | C | – |
+| P24 | §4.2, after Fig 6 (l.660) | insert | Shape of multitree examples (both topics reached, neither on the other's path, equal parity in AOMT); on Fig 6's topology EB = EBT have weak but never strong PNM, while DFQuAD/SD/QE have weak PNM for all IS in (0,1) with τ(t) ≠ τ(t′) (earlier Prop 14, generalised) R5: the two paths have the same polarity (all multitree-like QBAGs); the strong effects cite the examples after `prop:eb6` (Lean L7, L8). | PROVED | T3_B1 §3, T4_D2 §3 | C | – |
 | P25 | §5, after l.684 | insert | T6: three sentences on magnitudes (depth; DFQuAD 1 vs EB 0.020, attack-only 0.58 vs 3.3·10⁻⁴; bounded under SD-DFQuAD/EBT, not under QE/EB); all numbers in the new Table `table:depths` (P39) | CERTIFIED (lower bounds) / PROVED (bounds) / EVIDENCE (optimality) | T4_D3 §2–6, T4_D1 | C | Framing. Every value except DFQuAD's 1 is a lower bound from a heuristic search; on Fig 4's topology DFQuAD's 0.25 is also a proved maximum (T4_D3 Prop F4(a), not proposed as text). A sharper EBT bound (0.1324) is available (T4_D3 Prop U.4). |
-| P44 | Appendix, before l.697 | TO CHECK | R2: one red note, merged from KC's four: KC has not checked part (ii) of Prop 3.2 and its proof, Props 4.7 and 4.9 (preview numbers) and their proofs, or anything in the appendix except Lemma 5.4 (`lem:turn`); all of these would need Lean. The critic's notes (what its independent checks covered) are in REVIEW.md §1 | EDITORIAL | KC's request | A | – |
+| P44 | Appendix, before l.697 | TO CHECK | R2: one red note, merged from KC's four: KC has not checked part (ii) of Prop 3.2 and its proof, Props 4.7 and 4.9 (preview numbers) and their proofs, or anything in the appendix except Lemma 5.4 (`lem:turn`); all of these would need Lean. The critic's notes (what its independent checks covered) are in REVIEW.md §1 R3: after KC's sentence (unchanged), an orange sentence on what Claude's Lean pilot checks and what it does not yet. R4: that sentence brought up to date after L3–L5. R5: that sentence after L7 and L8 (`prop:qe-fig4`, `prop:mt-shape`, `prop:eb6`, `prop:depth-bounds` checked). | EDITORIAL | KC's request | A | – |
 | P26 | Appendix, l.697 | insert | R2: what "set …, then …" means in the appendix proofs (opposite strict signs of the contribution, or of the difference of two); the last part of the appendix (further proofs, the definition of 𝓡) | EDITORIAL | REVIEW §3.17 | A | Only if P33–P39, P48 are kept. |
 | P27 | Appendix, proof of Prop 4.5 (l.831–840) | replace TODOs | QE, SD-DFQuAD, EB, EBT items, each with a weak (Ctrb points) and a strong (three points, Δ values) part; DFQuAD item unchanged | CERTIFIED | T3_B3 S4 | A | The EB values are tiny (Δ ≈ 1e-3). Drop the "σ(t) − σ(t′) = …" tails if you prefer the terser style. |
 | P28 | Appendix, proof of Prop 4.6 (l.842–852) | replace TODOs | QE, SD-DFQuAD, EB, EBT items (support-only via Figs 11–14, attack-only via the new figures); strong part for DFQuAD/Fig 6 | CERTIFIED | T3_B3 S5 | A | EB attack-only margin 3.3e-4. |
 | P30 | Appendix, Fig 12 (l.888) | replace | Label typo "683" → 0.683 | CERTIFIED | T1_audit §1, T3_B3 S7 | A | – |
 | P31 | Appendix, Fig 13 (`fig:support-only-eb`, l.911–930) | replace | New graph and plot. The old figure showed Fig 5's graph with its DFQuAD values, and its plot came from a 23-argument QBAG; the new one is a 5-argument EB support-only multitree (minimal size). R2: the caption's note for the authors removed | CERTIFIED | T3_B3 S6, T1_audit §3.1 | A | Upload `figures/T3B3_SOMT_EB.pdf`. Margins are small (weak 2.3e-3, strong 1.1e-3). |
 | P32 | Appendix, at "%%%% Attack-only multitree-like" (l.960) | new figure ×4 | AOMT figures for QE, SD-DFQuAD, EB (also EBT), EBT: nothing in the draft backed the AOMT ticks | CERTIFIED | T3_B3 S8 | A | Upload the four `figures/T3B3_AOMT_*.pdf`. The EB figure alone also covers EBT if you want fewer figures. |
-| P33 | Appendix, end | new appendix item | Lemma (turns), regularity of the five semantics and derivative-free equivalence (for P11, P12); T6: Remark `rem:kinks` (moved from P11: sign changes at kinks, Figs 6 and 10) | PROVED (condensed) / CERTIFIED (Fig 10 kink) | T2_C1 §2–3 | B | The regularity proof is condensed (full proof in T2_C1 §2.1). |
-| P34 | Appendix, end | new appendix item | Prop `polarity-monotone` (induction on path polarities; no principle); the five semantics satisfy its hypotheses; the five semantics satisfy monotonicity (for P8, P16, P48). R2: it gives Prop 4.1 and Lemma 4.2 for the five semantics directly, x = t included | PROVED | T2_C2 §2–6 | A | – |
+| P33 | Appendix, end | new appendix item | Lemma (turns), regularity of the five semantics and derivative-free equivalence (for P11, P12); T6: Remark `rem:kinks` (moved from P11: sign changes at kinks, Figs 6 and 10); R4: an SD-DFQuAD example in `rem:kinks` (Fig 6's QBAG; Lean L6) | PROVED (condensed) / CERTIFIED (Fig 10 kink) | T2_C1 §2–3 | B | The regularity proof is condensed (full proof in T2_C1 §2.1). |
+| P34 | Appendix, end | new appendix item | Prop `polarity-monotone` (induction on path polarities; no principle); the five semantics satisfy its hypotheses; the five semantics satisfy monotonicity (for P8, P16, P48). R2: it gives Prop 4.1 and Lemma 4.2 for the five semantics directly, x = t included R3: the hypotheses of `prop:polarity-monotone` are read on strengths in 𝕀 (Lean pilot). | PROVED | T2_C2 §2–6 | A | – |
 | P35 | Appendix, end | new appendix item | Prop `principle-based` with a full proof, and the proof of Prop 4.1 as proposed (for P16); counterexamples CE2 (not modular) and CE3 (x = t) (for P17). R2: "with 𝓡 the set of outgoing edges" dropped (it is the definition now) | PROVED / CERTIFIED | T2_C2 §6.3–6.4, §6.6 | A | The proof, steps (a)–(c). |
-| P36 | Appendix, end | new appendix item | Depth-2 cancellation (corrected) with proof and necessity of each hypothesis; QE criterion on Fig 4's topology with proof; minimal sizes (for P18). T6: a short proof that EB needs five arguments for attack-only NM (no computer check); no history sentences | PROVED; earlier Prop 10's definition and remark REFUTED as stated | T4_D1 §2–3, T4_D2 §1, T3_B2a §3 | C | – |
+| P36 | Appendix, end | new appendix item | Depth-2 cancellation (corrected) with proof and necessity of each hypothesis; QE criterion on Fig 4's topology with proof; minimal sizes (for P18). T6: a short proof that EB needs five arguments for attack-only NM (no computer check); no history sentences R3: the proof of `prop:depth2` says why u ≥ 0 (Lean pilot). | PROVED; earlier Prop 10's definition and remark REFUTED as stated | T4_D1 §2–3, T4_D2 §1, T3_B2a §3 | C | – |
 | P37 | Appendix, end | new appendix item | Lemma (DFQuAD with one-polarity parents); proofs of the two DFQuAD propositions (for P21, P23) | PROVED | T1_audit §4, T3_B1 §1, T3_B3 S2–S3 | A | – |
-| P38 | Appendix, end | new appendix item | Shape of multitree examples (proof); Fig 6 topology under all five semantics (proof) (for P24; T6: no history sentence) | PROVED | T3_B1 §3, T4_D2 §3 | C | – |
-| P39 | Appendix, end | new appendix item | Depth: definition, SD ≤ 1/2, EBT < 0.33, QE/EB amplification (sketch); T6: Table `table:depths` with the numbers of P25, in Table 1's order (for P25) | PROVED ((iii) sketch); table CERTIFIED (lower bounds) / EVIDENCE (optimality) | T4_D3 §1–6, T4_D1 | C | – |
+| P38 | Appendix, end | new appendix item | Shape of multitree examples (proof); Fig 6 topology under all five semantics (proof) (for P24; T6: no history sentence) R5: `prop:mt-shape` for every multitree-like QBAG (same polarity); strong-effect examples under SD-DFQuAD and QE after `prop:eb6` (Lean L7, L8). | PROVED | T3_B1 §3, T4_D2 §3 | C | – |
+| P39 | Appendix, end | new appendix item | Depth: definition, SD ≤ 1/2, EBT < 0.33, QE/EB amplification (sketch); T6: Table `table:depths` with the numbers of P25, in Table 1's order (for P25) R3: sup/inf instead of max/min; the proof treats t = x (Lean pilot). R5: a full proof of (iii) instead of the sketch (the variant Lean proves, L7). | PROVED ((iii) in full since R5); table CERTIFIED (lower bounds) / EVIDENCE (optimality) | T4_D3 §1–6, T4_D1 | C | – |
 | P40 | §2, l.302–303 (R1) | insert (2 spans) | Names for the notations of the Preliminaries (G←τ(x)=s, G_τ′); R2: the name for G∖{(x,y)} is in P6 | EDITORIAL | KC's request | A | – |
 | P41 | §2, before Principle 1 (l.359) and l.371 (R1) | move (`\KC`) | KC's change: the "Intuitively, Conditions (i) and (ii) …" paragraph moves before the principle ("the principle" → "the principle below"). R2: "edge to a graph" → "edge [from] a graph" (orange inside your `\KC`) | EDITORIAL | KC's request, REVIEW (P41) | A | "Always" holds only under the principle's precondition (REVIEW.md). |
 | P42 | §3, before Def 3.1 (l.395) (R1) | insert | Intuition for the three notions of Def 3.1 | EDITORIAL | KC's request | A | That it matches your intended reading. |
