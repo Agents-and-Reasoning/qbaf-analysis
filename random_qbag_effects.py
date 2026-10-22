@@ -293,7 +293,7 @@ def plot_grid(summary, key, ylabel, path, log=False):
     plt.close(fig)
 
 
-def plot_per_semantics(summary, path):
+def plot_per_semantics(summary, path, log=True):
     """One panel per semantics: the largest effect size per number of arguments (over both configurations)."""
     fig, axes = plt.subplots(2, 3, figsize=(12, 7.5), sharex=True, sharey=True)
     panels = axes.flat
@@ -303,9 +303,9 @@ def plot_per_semantics(summary, path):
             y = np.array([max(e[f'{effect}_max'] for e in summary if e['semantics'] == semantics and e['n'] == n)
                           for n in sizes])
             color, marker, linestyle = EFFECT_STYLES[effect]
-            ax.plot(sizes, np.where(y > 0, y, np.nan), color=color, marker=marker, linestyle=linestyle,
+            ax.plot(sizes, np.where(y > 0, y, np.nan) if log else y, color=color, marker=marker, linestyle=linestyle,
                     markevery=max(1, len(sizes) // 6), markersize=9, linewidth=2, label=EFFECT_SHORT[effect])
-        style_axis(ax, True)
+        style_axis(ax, log)
         ax.set_title(semantics)
     # the sixth panel holds the legend
     legend_ax = axes.flat[len(SEMANTICS)]
@@ -320,6 +320,91 @@ def plot_per_semantics(summary, path):
     plt.close(fig)
 
 
+def strength_difference_job(job):
+    """Mean absolute and mean signed difference between final and initial strengths of all arguments of a QBAG."""
+    config, n, graph, seed = job
+    args, initial_strengths, atts, supps = generate_qbag(config, n, graph, seed)
+    rows = []
+    for name, semantics in SEMANTICS.items():
+        final = QBAFramework(args, initial_strengths, atts, supps, semantics=semantics).final_strengths
+        diffs = np.array([final[a] - tau for a, tau in zip(args, initial_strengths)])
+        rows.append({'config': config, 'n': n, 'graph': graph, 'semantics': name,
+                     'mean_abs_diff': float(np.abs(diffs).mean()), 'mean_diff': float(diffs.mean())})
+    return rows
+
+
+def strength_differences(rows, seed, workers, path):
+    """Regenerate the QBAGs of the results and compute their strength differences (cached in `path`)."""
+    if not os.path.exists(path):
+        graphs = sorted({(r['config'], int(r['n']), int(r['graph'])) for r in rows})
+        with Pool(workers) as pool, open(path, 'w', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=['config', 'n', 'graph', 'semantics', 'mean_abs_diff', 'mean_diff'])
+            writer.writeheader()
+            for result in pool.imap_unordered(strength_difference_job, [g + (seed,) for g in graphs], chunksize=20):
+                writer.writerows(result)
+    with open(path) as f:
+        return [{**r, 'n': int(r['n']), 'mean_abs_diff': float(r['mean_abs_diff']), 'mean_diff': float(r['mean_diff'])}
+                for r in csv.DictReader(f)]
+
+
+def plot_strength_differences(differences, path):
+    """One panel per configuration: mean |final - initial strength| per number of arguments, one line per semantics."""
+    fig, axes = plt.subplots(1, len(CONFIGS), figsize=(12, 5), sharex=True, sharey=True)
+    sizes = sorted({d['n'] for d in differences})
+    for ax, (config, config_label) in zip(axes, CONFIGS.items()):
+        for semantics in SEMANTICS:
+            y = [np.mean([d['mean_abs_diff'] for d in differences
+                          if d['config'] == config and d['semantics'] == semantics and d['n'] == n]) for n in sizes]
+            ax.plot(sizes, y, color=COLORS[semantics], marker=MARKERS[semantics], markevery=max(1, len(sizes) // 6),
+                    markersize=9, linewidth=2, label=semantics)
+        style_axis(ax, False)
+        ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4))  # the values are far below 1
+        ax.autoscale(axis='y')
+        ax.set_ylim(bottom=0)
+        ax.set_title(config_label)
+    fig.supxlabel('Number of arguments')
+    fig.supylabel('Mean |final − initial strength|')
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', ncol=len(SEMANTICS), frameon=False, bbox_to_anchor=(0.5, 1.0),
+               handlelength=1.5, columnspacing=1.2)
+    fig.tight_layout()
+    fig.savefig(path, bbox_inches='tight')
+    plt.close(fig)
+
+
+def export_qbags(rows, seed, path):
+    """
+    Write all QBAGs of the results to `path`, one row per argument: its initial strength and its attackers and
+    supporters (semicolon-separated). Initial strengths are written with full precision (repr), so `load_qbags`
+    reproduces the QBAGs exactly.
+    """
+    graphs = sorted({(r['config'], int(r['n']), int(r['graph'])) for r in rows},
+                    key=lambda g: (list(CONFIGS).index(g[0]), g[1], g[2]))
+    with open(path, 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['config', 'n', 'graph', 'argument', 'initial_strength', 'attackers', 'supporters'])
+        for config, n, graph in graphs:
+            args, initial_strengths, atts, supps = generate_qbag(config, n, graph, seed)
+            for a, tau in zip(args, initial_strengths):
+                writer.writerow([config, n, graph, a, repr(tau),
+                                 ';'.join(s for s, t in atts if t == a), ';'.join(s for s, t in supps if t == a)])
+
+
+def load_qbags(path):
+    """Read the QBAGs written by `export_qbags`: {(config, n, graph): (args, initial_strengths, atts, supps)}."""
+    qbags = {}
+    with open(path) as f:
+        for row in csv.DictReader(f):
+            args, initial_strengths, atts, supps = qbags.setdefault(
+                (row['config'], int(row['n']), int(row['graph'])), ([], [], [], []))
+            a = row['argument']
+            args.append(a)
+            initial_strengths.append(float(row['initial_strength']))
+            atts.extend((s, a) for s in row['attackers'].split(';') if s)
+            supps.extend((s, a) for s in row['supporters'].split(';') if s)
+    return qbags
+
+
 def size_bins(sizes):
     """Bins of ten sizes (5-9, 10-19, ..., 90-100) for the report tables; sizes outside are put into the nearest bin."""
     edges = list(range(10, 100, 10))
@@ -330,7 +415,7 @@ def size_bins(sizes):
     return [(f'{min(ns)}–{max(ns)}', ns) for _, ns in sorted(bins.items())]
 
 
-def write_report(rows, summary, out):
+def write_report(rows, summary, differences, out):
     sizes = sorted({int(r['n']) for r in rows})
     bins = size_bins(sizes)
     graphs = {c: len({(r['n'], r['graph']) for r in rows if r['config'] == c}) for c in CONFIGS}
@@ -387,7 +472,26 @@ def write_report(rows, summary, out):
             lines += table(effect, 'max', lambda v: f'{v:.2g}' if v > 0 else '0') + ['']
     lines += ['Figure: [max_effect_size.pdf](max_effect_size.pdf)', '',
               'Per semantics, over both configurations (nonmonotonic effects only occur in general acyclic QBAGs):', '',
-              'Figure: [max_effect_size_per_semantics.pdf](max_effect_size_per_semantics.pdf)', '',
+              'Figure: [max_effect_size_per_semantics.pdf](max_effect_size_per_semantics.pdf) '
+              '(linear scale: [max_effect_size_per_semantics_linear.pdf](max_effect_size_per_semantics_linear.pdf))', '',
+              '## Initial vs. Final Strengths', '',
+              'Mean absolute difference between the final and initial strength of an argument, over all arguments '
+              'of a QBAG (including those without attackers and supporters, whose final strength equals their '
+              'initial strength), averaged over the QBAGs of each size. Per-QBAG values (also the signed mean '
+              'difference) are in `strength_differences.csv`.', '',
+              '| Configuration | Semantics | ' + ' | '.join(label for label, _ in bins) + ' |',
+              '|---|---|' + '---:|' * len(bins)]
+    for config, config_label in CONFIGS.items():
+        for semantics in SEMANTICS:
+            cells = [np.mean([d['mean_abs_diff'] for d in differences
+                              if d['config'] == config and d['semantics'] == semantics and d['n'] in ns])
+                     for _, ns in bins]
+            lines.append(f'| {config_label} | {semantics} | ' + ' | '.join(f'{v:.3f}' for v in cells) + ' |')
+    lines += ['', 'Figure: [strength_differences.pdf](strength_differences.pdf)', '',
+              '## QBAGs', '',
+              'All QBAGs are in `qbags.csv`, one row per argument (configuration, size, graph number, argument, '
+              'initial strength, and the semicolon-separated attackers and supporters of the argument); '
+              '`load_qbags` reads them back.', '',
               '## Largest Effects Found', '',
               'Witness format: contributor->topic (nonmonotonic) or contributor->topic,topic\' (pseudo-nonmonotonic); '
               'the QBAG can be regenerated with `generate_qbag(config, n, graph, seed)`.', '',
@@ -406,7 +510,7 @@ def write_report(rows, summary, out):
         f.write('\n'.join(lines) + '\n')
 
 
-def report(out):
+def report(out, seed, workers):
     rows = load(os.path.join(out, 'results.csv'))
     summary = summarize(rows)
     with open(os.path.join(out, 'summary.csv'), 'w', newline='') as f:
@@ -418,7 +522,12 @@ def report(out):
               log=True)
     plot_grid(summary, 'max', 'Largest effect size', os.path.join(out, 'max_effect_size.pdf'), log=True)
     plot_per_semantics(summary, os.path.join(out, 'max_effect_size_per_semantics.pdf'))
-    write_report(rows, summary, out)
+    plot_per_semantics(summary, os.path.join(out, 'max_effect_size_per_semantics_linear.pdf'), log=False)
+    if not os.path.exists(os.path.join(out, 'qbags.csv')):
+        export_qbags(rows, seed, os.path.join(out, 'qbags.csv'))
+    differences = strength_differences(rows, seed, workers, os.path.join(out, 'strength_differences.csv'))
+    plot_strength_differences(differences, os.path.join(out, 'strength_differences.pdf'))
+    write_report(rows, summary, differences, out)
     print(f'Report written to {os.path.join(out, "README.md")}')
 
 
@@ -443,4 +552,4 @@ if __name__ == '__main__':
     if not options.report_only:
         run(parse_sizes(options.sizes), options.graphs_per_size, options.seed, options.grid, options.workers,
             os.path.join(options.out, 'results.csv'))
-    report(options.out)
+    report(options.out, options.seed, options.workers)

@@ -150,7 +150,30 @@ Figure: [max_effect_size.pdf](max_effect_size.pdf)
 
 Per semantics, over both configurations (nonmonotonic effects only occur in general acyclic QBAGs):
 
-Figure: [max_effect_size_per_semantics.pdf](max_effect_size_per_semantics.pdf)
+Figure: [max_effect_size_per_semantics.pdf](max_effect_size_per_semantics.pdf) (linear scale: [max_effect_size_per_semantics_linear.pdf](max_effect_size_per_semantics_linear.pdf))
+
+## Initial vs. Final Strengths
+
+Mean absolute difference between the final and initial strength of an argument, over all arguments of a QBAG (including those without attackers and supporters, whose final strength equals their initial strength), averaged over the QBAGs of each size. Per-QBAG values (also the signed mean difference) are in `strength_differences.csv`.
+
+| Configuration | Semantics | 5–9 | 10–19 | 20–29 | 30–39 | 40–49 | 50–59 | 60–69 | 70–79 | 80–89 | 90–100 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| General acyclic | QE | 0.088 | 0.097 | 0.103 | 0.104 | 0.104 | 0.106 | 0.105 | 0.106 | 0.107 | 0.106 |
+| General acyclic | DFQuAD | 0.169 | 0.181 | 0.189 | 0.191 | 0.192 | 0.194 | 0.195 | 0.196 | 0.197 | 0.197 |
+| General acyclic | SD-DFQuAD | 0.100 | 0.107 | 0.111 | 0.112 | 0.112 | 0.113 | 0.113 | 0.113 | 0.114 | 0.114 |
+| General acyclic | EB | 0.044 | 0.049 | 0.052 | 0.053 | 0.053 | 0.054 | 0.054 | 0.054 | 0.054 | 0.054 |
+| General acyclic | EBT | 0.036 | 0.038 | 0.039 | 0.039 | 0.040 | 0.040 | 0.040 | 0.040 | 0.040 | 0.040 |
+| Multitree-like | QE | 0.072 | 0.090 | 0.095 | 0.100 | 0.100 | 0.103 | 0.104 | 0.103 | 0.103 | 0.105 |
+| Multitree-like | DFQuAD | 0.158 | 0.183 | 0.184 | 0.190 | 0.190 | 0.192 | 0.193 | 0.193 | 0.192 | 0.193 |
+| Multitree-like | SD-DFQuAD | 0.097 | 0.109 | 0.111 | 0.113 | 0.113 | 0.114 | 0.114 | 0.114 | 0.113 | 0.114 |
+| Multitree-like | EB | 0.038 | 0.046 | 0.048 | 0.051 | 0.051 | 0.052 | 0.052 | 0.052 | 0.053 | 0.053 |
+| Multitree-like | EBT | 0.035 | 0.039 | 0.039 | 0.040 | 0.040 | 0.040 | 0.040 | 0.040 | 0.040 | 0.040 |
+
+Figure: [strength_differences.pdf](strength_differences.pdf)
+
+## QBAGs
+
+All QBAGs are in `qbags.csv`, one row per argument (configuration, size, graph number, argument, initial strength, and the semicolon-separated attackers and supporters of the argument); `load_qbags` reads them back.
 
 ## Largest Effects Found
 
