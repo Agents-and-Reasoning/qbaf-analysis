@@ -31,9 +31,11 @@ Usage:
 
 import argparse
 import csv
+import io
 import os
 import random
 import time
+import zipfile
 from multiprocessing import Pool
 
 import numpy as np
@@ -374,27 +376,29 @@ def plot_strength_differences(differences, path):
 
 def export_qbags(rows, seed, path):
     """
-    Write all QBAGs of the results to `path`, one row per argument: its initial strength and its attackers and
-    supporters (semicolon-separated). Initial strengths are written with full precision (repr), so `load_qbags`
-    reproduces the QBAGs exactly.
+    Write all QBAGs of the results to the zip archive `path` (a single file qbags.csv; zipped, as the CSV has about
+    45 MB), one row per argument: its initial strength and its attackers and supporters (semicolon-separated).
+    Initial strengths are written with full precision (repr), so `load_qbags` reproduces the QBAGs exactly.
     """
     graphs = sorted({(r['config'], int(r['n']), int(r['graph'])) for r in rows},
                     key=lambda g: (list(CONFIGS).index(g[0]), g[1], g[2]))
-    with open(path, 'w', newline='') as f:
-        writer = csv.writer(f)
-        writer.writerow(['config', 'n', 'graph', 'argument', 'initial_strength', 'attackers', 'supporters'])
-        for config, n, graph in graphs:
-            args, initial_strengths, atts, supps = generate_qbag(config, n, graph, seed)
-            for a, tau in zip(args, initial_strengths):
-                writer.writerow([config, n, graph, a, repr(tau),
-                                 ';'.join(s for s, t in atts if t == a), ';'.join(s for s, t in supps if t == a)])
+    f = io.StringIO()
+    writer = csv.writer(f)
+    writer.writerow(['config', 'n', 'graph', 'argument', 'initial_strength', 'attackers', 'supporters'])
+    for config, n, graph in graphs:
+        args, initial_strengths, atts, supps = generate_qbag(config, n, graph, seed)
+        for a, tau in zip(args, initial_strengths):
+            writer.writerow([config, n, graph, a, repr(tau),
+                             ';'.join(s for s, t in atts if t == a), ';'.join(s for s, t in supps if t == a)])
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr('qbags.csv', f.getvalue())
 
 
 def load_qbags(path):
     """Read the QBAGs written by `export_qbags`: {(config, n, graph): (args, initial_strengths, atts, supps)}."""
     qbags = {}
-    with open(path) as f:
-        for row in csv.DictReader(f):
+    with zipfile.ZipFile(path) as archive, archive.open('qbags.csv') as raw:
+        for row in csv.DictReader(io.TextIOWrapper(raw, encoding='utf-8', newline='')):
             args, initial_strengths, atts, supps = qbags.setdefault(
                 (row['config'], int(row['n']), int(row['graph'])), ([], [], [], []))
             a = row['argument']
@@ -489,9 +493,10 @@ def write_report(rows, summary, differences, out):
             lines.append(f'| {config_label} | {semantics} | ' + ' | '.join(f'{v:.3f}' for v in cells) + ' |')
     lines += ['', 'Figure: [strength_differences.pdf](strength_differences.pdf)', '',
               '## QBAGs', '',
-              'All QBAGs are in `qbags.csv`, one row per argument (configuration, size, graph number, argument, '
-              'initial strength, and the semicolon-separated attackers and supporters of the argument); '
-              '`load_qbags` reads them back.', '',
+              'All QBAGs are in `qbags.zip`, a zipped `qbags.csv` with one row per argument (configuration, size, '
+              'graph number, argument, initial strength, and the semicolon-separated attackers and supporters of the '
+              'argument); `load_qbags` reads them back. The file can be regenerated: the QBAGs are generated from the '
+              'seed, and `--report-only` writes `qbags.zip` again if it is missing.', '',
               '## Largest Effects Found', '',
               'Witness format: contributor->topic (nonmonotonic) or contributor->topic,topic\' (pseudo-nonmonotonic); '
               'the QBAG can be regenerated with `generate_qbag(config, n, graph, seed)`.', '',
@@ -523,8 +528,8 @@ def report(out, seed, workers):
     plot_grid(summary, 'max', 'Largest effect size', os.path.join(out, 'max_effect_size.pdf'), log=True)
     plot_per_semantics(summary, os.path.join(out, 'max_effect_size_per_semantics.pdf'))
     plot_per_semantics(summary, os.path.join(out, 'max_effect_size_per_semantics_linear.pdf'), log=False)
-    if not os.path.exists(os.path.join(out, 'qbags.csv')):
-        export_qbags(rows, seed, os.path.join(out, 'qbags.csv'))
+    if not os.path.exists(os.path.join(out, 'qbags.zip')):
+        export_qbags(rows, seed, os.path.join(out, 'qbags.zip'))
     differences = strength_differences(rows, seed, workers, os.path.join(out, 'strength_differences.csv'))
     plot_strength_differences(differences, os.path.join(out, 'strength_differences.pdf'))
     write_report(rows, summary, differences, out)

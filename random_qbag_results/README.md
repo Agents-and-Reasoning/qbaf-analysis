@@ -173,7 +173,7 @@ Figure: [strength_differences.pdf](strength_differences.pdf)
 
 ## QBAGs
 
-All QBAGs are in `qbags.csv`, one row per argument (configuration, size, graph number, argument, initial strength, and the semicolon-separated attackers and supporters of the argument); `load_qbags` reads them back.
+All QBAGs are in `qbags.zip`, a zipped `qbags.csv` with one row per argument (configuration, size, graph number, argument, initial strength, and the semicolon-separated attackers and supporters of the argument); `load_qbags` reads them back. The file can be regenerated: the QBAGs are generated from the seed, and `--report-only` writes `qbags.zip` again if it is missing.
 
 ## Largest Effects Found
 
