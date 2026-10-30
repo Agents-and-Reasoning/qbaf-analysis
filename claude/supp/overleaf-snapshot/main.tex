@@ -1,3 +1,4 @@
+\PassOptionsToPackage{dvipsnames}{xcolor} % Claude: tikz-cd loads xcolor before \usepackage[dvipsnames]{xcolor} below (option clash), so OrangeRed (KC colour, \KC) was undefined
 \documentclass[twoside]{LNGAI}
 
 \usepackage{LNGAImacro}
@@ -14,7 +15,6 @@
 \usepackage{amsmath,amssymb}
 \usepackage{cleveref}
 \usepackage[dvipsnames]{xcolor}
-\newcommand{\mycomment}[1]{}
 \usepackage{multirow}
 % Boxes
 \usepackage[many]{tcolorbox}    	% for COLORED BOXES (tikz and xcolor included)
@@ -38,11 +38,22 @@
 
 \newcommand{\tnote}[1]{{\color{blue}{[T: #1]}}}
 \newcommand{\TK}[1]{{\color{blue}{#1}}}
-\newcommand{\KC}[1]{{\color{OrangeRed}{[#1]}}}
-\newcommand{\claude}[1]{{\color{orange}{[#1]}}}
+\newcommand{\KC}[1]{{\color{OrangeRed}{#1}}}
+\newcommand{\claude}[1]{{\color{orange}{#1}}}
 
 %\usepackage{thmtools}
 \usepackage{thm-restate}
+% Claude: restated propositions (\propnonmonattackonly* etc. in the appendix) now keep the number of the original; they were numbered anew (6.2--6.6).
+% Claude: thm-restate fixes the counter named after the environment (proposition), but LNGAImacro's proposition wraps prop, which counted with thm.
+% Claude: so prop now counts with proposition, an alias of thm (same counter, same numbers for all other propositions).
+\makeatletter
+\let\c@proposition\c@thm
+\def\theproposition{\thethm}
+\def\theHproposition{\theHthm}
+\def\p@proposition{}
+\def\cl@proposition{}
+\def\prop{\@thm{proposition}{Proposition}}
+\makeatother
 %\newtheorem{theorem}{Theorem}[section]
 %\newtheorem{proposition}[theorem]{Proposition}
 %\newtheorem{lemma}[theorem]{Lemma}
@@ -143,7 +154,7 @@ sxnoanode/.style={scale=0.55, circle, dotted, draw, minimum size=10mm, font=\bfs
 %The following line defines the page header consisting of the surnames of the authors.
 % Please include only the last names!
 % Separate by commas except the last two surnames which are separated by an "and".
-\def\lastname{Kampik, Ganguly, and Naudot}
+\def\lastname{Kampik, {\v{C}yras}, Ganguly, and Naudot}
 \begin{document}
 \shorttitle{Nonmonotonic and Pseudo-Nonmonotonic Effects in QBAGs}
 \begin{frontmatter}
@@ -155,47 +166,51 @@ sxnoanode/.style={scale=0.55, circle, dotted, draw, minimum size=10mm, font=\bfs
         
         \address{Umeå University \\ Sweden}
 
+        \author{Kristijonas Čyras}\footnote{\orcidID{0000-0002-4353-8121},
+        \email{kcyras@gmail.com}}
+        \address{Independent researcher\\ Belgium}
+
         \begin{abstract}
-            In quantitative bipolar argumentation, \emph{non-monotonic effects} describe that gradually increasing the initial strength of one argument may first decrease and then increase the final strength of another one, or vice versa.
-            Analogously, \emph{(weak) pseudo-nonmonotonic effects} describe non-monotonic effects on the difference between two arguments' final strengths, and \emph{strong pseudo-nonmonotonic effects} achieve a inversion of the sign of that difference and thus a reversal of the arguments' final strength-based ranking.
-            These effects may complicate dialectical reasoning, given an agent's objective to either maximize an argument's final strengths, or to achieve a desired ranking of several arguments.
-            We formalize the notions of (pseudo-)nonmonotonic effects, show how they are related, and observe their occurrence given several semantics and graph-topological settings, notably highlighting the prevalence of such effects in topologically simple graphs.
-            Our findings point to potential challenges with quantitative bipolar argumentation, in particular as a facilitator of interactive explainability.
+            Quantitative (bipolar) argumentation is a formalism of computational argumentation that represents arguments as weighted nodes in a graph featuring both a support and an attack relation.
+            Inferences are drawn by updating the weights---so-called argument \emph{initial strengths}---to \emph{final strengths} by means of a gradual semantics.
+            In quantitative argumentation, \emph{nonmonotonic effects} describe that gradually increasing the initial strength of one argument may initially decrease, but eventually increase the final strength of another argument, or vice versa.
+            Analogously, \emph{(weak) pseudo-nonmonotonic effects} describe nonmonotonic effects on the difference between two arguments' final strengths, and \emph{strong pseudo-nonmonotonic effects} achieve an inversion of the sign of that difference, i.e.,\ a reversal of the arguments' final strength-based ranking.
+            These effects may complicate dialectical reasoning, given an agent's objective to either maximize an argument's final strength, or to achieve a desired ranking of several arguments.
+            We formalize the notions of pseudo-/nonmonotonic effects, show how they are related, and observe their occurrence in different graph-topological settings under popular semantics, highlighting the prevalence of such effects in topologically simple graphs (e.g.,\ with attacks only).
+            On the positive side, we show for specific graph-topological classes that the absence of nonmonotonic effects can be guaranteed for all the studied semantics. In contrast, the absence of pseudo-nonmonotonic effects can be guaranteed only for some semantics in a subset of those graph-topological classes.
+            Our findings thus highlight the importance of considering semantics and graph topology when using quantitative argumentation, notably for dialectical explainability purposes.
         \end{abstract}
 
         \begin{keyword}
             Computational Argumentation, 
             Formal Argumentation, 
             Quantitative Bipolar Argumentation Graphs,
-            Non-monotonic Effects
+            Nonmonotonic Effects
         \end{keyword}
     \end{frontmatter}
-%%%%%%%%%%%%%%%%%%%%%%
-\section*{Preface}
-\label{sec:preface}
-%%%%%%%%%%%%%%%%%%%%%%
-\KC{This paper is written by humans for humans. The work carried out to produce this paper is human-AI collaboration. The initial draft containing [Claude to fill in] was created entirely by the first author and later complemented to [Claude to fill in as regards the draft of 2026-10-01] with minimal help from [Tim to fill in as regards copilot and what it did?]. Thereafter, Claude Opus 5.5 was used to [Claude to fill in as regards initial supplementary results] and to [Claude to fill in as to the work done on 2026-10-01/02] with guidance from the authors as to which open questions to tackle. Then ... All the results were checked by the authors for veracity and interestingness. Contents in \claude{orange} colour were produced by Claude, but the research was ideated, written up and verified by the human authors.}
-    
+
 %%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}
 \label{sec:intro}
 %%%%%%%%%%%%%%%%%%%%%%
 Quantitative Bipolar Argumentation (QBA) is a form of computational argumentation in which arguments and their relationships are represented as graphs---called Quantitative Bipolar Argumentation Graphs (QBAGs)---with nodes modeling arguments with \emph{initial strengths}, connected via (disjoint) attack and support relations.
-Considering a graph's topology, initial strengths are then updated to \emph{final strengths} by so-called \emph{gradual semantics}.
+Considering a graph's topology, initial strengths are updated to \emph{final strengths} by so-called \emph{gradual semantics}.
 Due to its somewhat ``continuous'' nature that allows bridging sub-symbolic inference with knowledge representation and reasoning, QBA is considered a potential facilitator of \emph{explainable} and \emph{contestable} artificial intelligence~\cite{DBLP:conf/kr/LeofanteADFGJP024,yin2025contestabilityquantitativeargumentation,Freedman_Dejl_Gorur_Yin_Rago_Toni_2025}.
-However, QBA itself faces some explainability challenges, i.e., dialectical reasoning in QBAGs is not always straightforward.
+However, QBA itself faces some explainability challenges, particularly in that dialectical reasoning in evolving QBAGs may exhibit undesirable behavior.
 
-One challenge that has informally been observed in recent works is the occurrence of so-called \emph{non-monotonic effects}~\cite{DBLP:journals/ijar/KampikPYCT24,yin2025contestabilityquantitativeargumentation}.
-Given a QBAG with a \emph{topic} argument $\argt$ and a \emph{contributor} argument $\argx$, non-monotonic effects describe that by changing the Initial Strength (IS) of $\argx$ monotonically, we can turn $\argx$'s marginal effect on the Final Strength (FS) of $\argt$ from positive to negative, or vice versa.
-An example of a non-monotonic effect can be observed in \Cref{fig:plot-intro}.
-Non-monotonic effects make it more difficult to reason about the effect of changes to QBAGs with respect to a specific topic argument, as affecting the IS of a contributor monotonically may lead to first increasing and then decreasing the FS of the topic---accordingly, an agent may struggle to consistently argue for or against a topic.
+One specific challenge that has informally been observed in recent works is the occurrence of  \emph{nonmonotonic effects}~\cite{DBLP:journals/ijar/KampikPYCT24,yin2025contestabilityquantitativeargumentation}.
+Given a QBAG with a \emph{topic} argument $\argt$ and a \emph{contributor} argument $\argx$, nonmonotonic effects arise with monotonic changes to the Initial Strength (IS) of $\argx$, which turn $\argx$'s marginal effect on the Final Strength (FS) of $\argt$ from positive to negative, or vice versa.
+An example of a nonmonotonic effect can be observed in \Cref{fig:plot-intro}: increasing the IS of $\argx$ initially decreases, but eventually increases the FS of $\argt$, and vice versa for the FS of $\argtt$.
+Nonmonotonic effects make it more difficult to reason about the effect of changes to QBAGs with respect to a specific topic argument
+%, as affecting the IS of a contributor monotonically may lead to first increasing and then decreasing the FS of the topic---accordingly, 
+---an agent may struggle to consistently argue for or against a topic, depending on the strengths of the contributing arguments.
 
-The notion of non-monotonic effect can be extended to the FS-based ranking of two topic arguments $\argt$ and $\argtt$.
-This yields the notion of \emph{(weak) pseudo-nonmonotonic effect}: by changing the IS of $\argx$, we can switch the marginal effect of $\argx$ on $\argt$ from greater than its marginal effect on $\argtt$ to smaller, or vice versa.
-In the \emph{strong} variant, pseudo-nonmonotonic effect describe that this change of direction in the delta between the two arguments' FS crosses zero, thus leading to an actual reversal of the FS-based ranking of the two arguments.
-Pseudo-nonmonotonic effects make it more difficult to reason about the effect of changes to QBAGs whenever we are interested in the comparison of several arguments' FS.
-Figure~\ref{fig:intro} gives examples of nonmonotonic and pseudo-nonmonotonic effects.
-As the lines intersect (i.e., difference between the final strengths of $\argt$ and $\argtt$ turns from positive to negative and then to positive again), the pseudo-nonmonotonic effect is \emph{strong}.
+The notion of nonmonotonic effect can be extended to the FS-based ranking of two topic arguments $\argt$ and $\argtt$.
+We term this a \emph{(weak) pseudo-nonmonotonic effect}: by changing the IS of $\argx$, we can switch the marginal effect of $\argx$ on $\argt$ from greater than its marginal effect on $\argtt$ to smaller, or vice versa.
+We further term a \emph{strong} variant of pseudo-nonmonotonic effects, where this change of direction in the delta between the two arguments' FS crosses zero, thus leading to a reversal of the FS-based ranking of the two arguments.
+Figure~\ref{fig:intro} gives examples of pseudo-nonmonotonic effects, too:
+as the lines intersect (i.e., the difference between the FS of $\argt$ and $\argtt$ turns from positive to negative and then to positive again), the pseudo-nonmonotonic effect is \emph{strong}.
+Pseudo-nonmonotonic effects make it more difficult to reason about the effect of changes to QBAGs whenever we are interested in comparing the FS of several arguments.
 %
 \begin{figure}[ht]
 \centering
@@ -227,63 +242,63 @@ As the lines intersect (i.e., difference between the final strengths of $\argt$ 
 \label{fig:intro}
 \end{figure}
 
-Pseudo-nonmonotonic effects have not been studied explicitly so far.
-The study of nonmonotonic effects is limited to results amounting to the observation that the effects are absent whenever all paths between a contributor and a topic have the same \emph{polarity}, i.e., when a contributor cannot (indirectly) attack and support a topic at the same time~\cite{DBLP:conf/ijcai/0007PT24}.
-In this paper, we expand the study of these effects by first \emph{(a.i)} formalizing the different notions of nonmonotonic effect to then that: \emph{(a.ii)} nonmonotonic effects exist even in attack-only QBAGs; \emph{(a.iii)} pseudo-nonmonotonic effects can typically be constructed given nonmonotonic effects; \emph{(a.iii)} pseudo-nonmonotonic effects occur in very simple multitree-like QBAGs.
-The findings highlight that dialectical reasoning with QBAGs poses challenges in even simple scenarios, as indirectly supporting an argument at one point in a dialogue may amount to attacking the same argument as the dialogue further evolves (or vice versa).
-The paper extends a previous short workshop paper, notably in that it \emph{(b.i)} provides results for several instead of just one semantics, \emph{(b.ii)} introduces a strong notion of \emph{pseudo-nonmonotonic effect}, and \emph{(b.iii)} covers more graph-topological special cases.
+Pseudo-nonmonotonic effects have so far not been explicitly studied\footnote{Except in the short workshop paper that the current work extends~\cite{kampiksome}.}.
+The study of nonmonotonic effects is limited to results amounting to the observation that the effects are absent whenever all paths between a contributor and a topic have the same \emph{polarity}, i.e., when a contributor cannot both (indirectly) attack and support a topic~\cite{DBLP:conf/ijcai/0007PT24}.
+In this paper, we expand the study of these effects by first \emph{(a.i)} formalizing the different notions of nonmonotonic effects to then show that: \emph{(a.ii)} nonmonotonic effects exist even in attack-only QBAGs; \emph{(a.iii)} pseudo-nonmonotonic effects can be constructed given nonmonotonic effects; \emph{(a.iv)} pseudo-nonmonotonic effects occur in very simple multitree-like QBAGs.
+The findings highlight that dialectical reasoning with QBAGs poses challenges even in simple scenarios, as indirectly supporting an argument at one point in a dialogue may amount to attacking the same argument as the dialogue further evolves (or vice versa).
+This paper extends a previous short workshop paper~\cite{kampiksome} in that it \emph{(b.i)} provides results for several semantics instead of just one, \emph{(b.ii)} introduces a strong notion of \emph{pseudo-nonmonotonic effect}, and \emph{(b.iii)} covers more graph-topological special cases.
 %
 
 \begin{table}
 \centering
-\caption{Occurrence of nonmonotonic and (strong and weak) pseudo-nonmonotonic effects across argumentation semantics and graph topologies (all for acyclic graphs), assuming modular semantics satisfying monotonicity.}
-\label{table:effects-overview}
 \begin{tabular}{ |c|c|c|c|c| c| }
 \hline
 \textbf{Topology / $\sigma$} & \textbf{QE}  & \textbf{DFQuAD} & \textbf{SD-DFQuAD} & \textbf{EB}  & \textbf{EBT} \\
 \hline
 \multicolumn{6}{|c|}{\textbf{Nonmonotonic Effects}} \\
 \hline
-General acyclic & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Attack-only & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Support-only & \xmark & \xmark & \xmark & \xmark & \xmark \\ \hline
-Consistent polarity & \xmark & \xmark & \xmark & \xmark & \xmark \\ \hline
-General multitree & \xmark & \xmark & \xmark & \xmark & \xmark \\ \hline
-Attack-only multitree & \xmark & \xmark & \xmark & \xmark & \xmark \\ \hline
-Support-only multitree & \xmark & \xmark & \xmark & \xmark & \xmark \\ \hline
+General acyclic & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Attack-only & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Support-only & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\ \hline
+Consistent polarity & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\ \hline
+General multitree & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\ \hline
+Attack-only multitree & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\ \hline
+Support-only multitree & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\ \hline
 \hline
 \multicolumn{6}{|c|}{\textbf{(Weak) Pseudo-Nonmonotonic Effects}} \\
 \hline
-General acyclic & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Attack-only & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Support-only & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Consistent polarity & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-General multitree & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Attack-only multitree & \cmark & ??? & \cmark & \cmark & \cmark \\ \hline
-Support-only multitree & \cmark & ??? & \cmark & \cmark & \cmark \\ \hline
+General acyclic & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Attack-only & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Support-only & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Consistent polarity & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+General multitree & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Attack-only multitree & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline 
+Support-only multitree & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline 
 \hline
 \multicolumn{6}{|c|}{\textbf{Strong Pseudo-Nonmonotonic Effects}} \\
 \hline
-General acyclic & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Attack-only & \cmark & \cmark & \cmark & \cmark & \cmark \\ \hline
-Support-only & \cmark & ??? & \cmark & \cmark & \cmark \\ \hline
-Consistent polarity & \cmark & ??? & \cmark & \cmark & \cmark \\ \hline
-General multitree & \cmark & ??? & \cmark & \cmark & \cmark \\ \hline
-Attack-only multitree & \cmark & ??? & \cmark & \cmark & \cmark \\ \hline
-Support-only multitree & \cmark & ??? & \cmark & \cmark & \cmark \\ \hline
+General acyclic & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Attack-only & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Support-only & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline 
+Consistent polarity & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline 
+General multitree & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline 
+Attack-only multitree & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+Support-only multitree & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
 \hline
-\end{tabular}
+\end{tabular}\par % Claude: \par added; LNGAI's \endtable calls \addvspace, which needs vertical mode ("missing \item" error otherwise)
+\caption{Occurrence of nonmonotonic and (strong and weak) pseudo-nonmonotonic effects across QBA semantics and graph topologies (all for acyclic graphs): $\bullet$ indicates the pseudo-/nonmonotonic effect occurs and $\circ$ that it cannot occur. We consider modular semantics $\sigma$ satisfying monotonicity, where QE stands for QuadraticEnergyModel, (SD-)DFQuAD for (Squared)DFQuADModel, EB(T) for EulerBased(Top)Model as given in Table~\ref{table:semanticsExamples}.}
+\label{table:effects-overview}
 \end{table}
 %
 
-An overview of our findings is provided in Table~\ref{table:effects-overview}, providing findings for the three nonmonotonic effect notions across five semantics and seven graph topologies (with a general restriction to acyclic QBAGs).
-Nonmonotonic effects can occur in acyclic QBAGs in general, and even in attack-only QBAGs, but cannot occur in any QBAG in which no contributor is both a (direct or indirect) supporter \emph{and} attacker of a specific topic (labeled \emph{consistent polarity} in the table).
-As multitree QBAGs (in which there is at most one path between any two arguments) are special cases of consistent polarity QBAGs, nonmonotonic effects do not occur in those QBAGs, either.
-In contrast, both strong and weak pseudo-nonmonotonic effects can occur even in such topologically intuitively very simple QBAGs, with slight differences between the two effect notions across semantics and special cases of multitree-like QBAGs.
-
-
-
-
+We give an overview of our findings in Table~\ref{table:effects-overview}, providing results for the three nonmonotonic effect notions across five semantics and seven graph topologies (all restricted to acyclic QBAGs). Notably:
+\begin{itemize}
+    \item Nonmonotonic effects occur even in attack-only QBAGs, which we see as a pessimistic result. 
+    \item On the positive side, nonmonotonic effects cannot occur in so-called \emph{consistent polarity} QBAGs, where no contributor is both a (direct or indirect) supporter \emph{and} attacker of a specific topic.
+    \item We take it as positive that in special cases of consistent polarity QBAGs, namely multitree QBAGs (with at most one path between any two arguments), nonmonotonic effects do not occur. Yet, on a pessimistic note, both strong and weak pseudo-nonmonotonic effects occur even in such topologically simple QBAGs, with slight differences between the two effect notions across semantics and special cases of multitree-like QBAGs.
+    \item In contrast, specifically positively for DFQuAD semantics, neither weak nor strong pseudo-nonmonotonic effects occur in attack-only or support-only multitree-like QBAGs. Further, no strong pseudo-nonmonotonic effects occur in support-only (and not necessarily multitree-like) QBAGs.
+\end{itemize}
+ 
 
 %%%%%%%%%%%%%%%%%%%%%%%
 \section{Preliminaries}
@@ -298,17 +313,17 @@ $G$ is of \emph{consistent polarity} iff for all $\argx, \argy \in \Args$, eithe
 For $\argx, \argy \in \Args$, $s \in \interval$, and $\is': \Args \rightarrow \interval$, we define:
 %
 \begin{itemize}
-    \item ${\cal R}(\argx) := \{(\argy, \argz) \in \Att \cup \Supp | \argz = \argx \}$;
-    \item $G_{\leftarrow \is(\argx) = s} := (\Args, \is', \Att, \Supp)$, where $\forall \argy \in \Args$ it holds that $\is'(\argy) = \is(\argy)$ if $\argy \neq \argx$ and $\is'(\argy) = s$, otherwise;
-    \item $G_{\is'} := (\Args, \is', \Att, \Supp)$;
-    \item $G \setminus \{(\argx, \argy)\} := (\Args, \tau, \Att \setminus \{(\argx, \argy), \Supp \setminus \{(\argx, \argy)\}\})$.
+    \item ${\cal R}(\argy) := \{(\argx, \argz) \in \Att \cup \Supp | \argy = \argx \}$ -- i.e., the set of outgoing edges of $\argy$;
+    \item $G_{\leftarrow \is(\argx) = s} := (\Args, \is', \Att, \Supp)$, where $\forall \argy \in \Args$, $\is'(\argy) = \is(\argy)$ if $\argy \neq \argx$ and $\is'(\argy) = s$, otherwise -- i.e., $G$, but with IS of $\argx$ set to $s$;
+    \item $G_{\is'} := (\Args, \is', \Att, \Supp)$ -- i.e., $G$ but with $\is$ replaced with $\is'$;
+    \item $G \setminus \{(\argx, \argy)\} := (\Args, \tau, \Att \setminus \{(\argx, \argy)\}, \Supp \setminus \{(\argx, \argy)\})$ -- i.e., $G$ but with the edge $(\argx, \argy)$ removed.
 \end{itemize}
 %
 
 A gradual semantics $\sigma$ updates IS to FS, considering the topology of a given QBAG.
 Here, we are interested in so-called \emph{modular semantics} that assign FS by first \emph{aggregating} final strengths of an argument's attackers and supporters and then determine the \emph{influence} of the aggregation result on the argument's IS.
 Accordingly, a modular semantics is a composition of an \emph{aggregation function}, aggregating the final strength of the attackers $\Att(\argx)$ and supporters $\Supp(\argx)$ of the argument $\argx$ at hand, and an \emph{influence function}, calculating the influence of this aggregation, given $\tau(\argx)$.
-Given acyclic graphs, which we focus on in this work, modular semantics can update IS to FS by means of a single pass through the QBAG following the direction of attack and support relations.
+For acyclic graphs, which we focus on in this work, modular semantics can update IS to FS by means of a single pass through the QBAG following the direction of attack and support relations.
 
 Our analysis focuses on five modular semantics from the QBA literature as listed in Table~\ref{table:semanticsExamples}, which are compositions of the aggregation and influence functions provided in Table~\ref{table:semantics}.
 %
@@ -320,7 +335,7 @@ Our analysis focuses on five modular semantics from the QBA literature as listed
 \multicolumn{3}{c}{\textbf{Aggregation Functions}} \\ \hline
 Sum & $\alpha^{\Sigma}_{v}: [0,1]^n \rightarrow \mathbb{R}$ & $\alpha^{\Sigma}_{v}(s) = \sum_{i = 1}^n v_i \times s_i $  \\
 Product & $\alpha^{\Pi}_{v}: [0,1]^n \rightarrow [-1, 1]$ & $\alpha^{\Pi}_{v}(s) = \prod_{i:v_i=-1} (1 - s_i) - \prod_{i:v_i=1} (1 - s_i)$  \\
-Top & $\alpha^{max}_{v}: [0,1]^n \rightarrow [-1, 1]$ & $a_v^{max}(s) = M_v(s) - M_{-v}(s),$ \\
+Top & $\alpha^{max}_{v}: [0,1]^n \rightarrow [-1, 1]$ & $ \alpha^{max}_{v}(s) = M_v(s) - M_{-v}(s),$ \\
  &  & where $M_v(s) = max\{0,v_1 \times s_1, \dots, v_n \times s_n\}$  \\
 \hline
 \multicolumn{3}{c}{\textbf{Influence Functions}} \\ \hline
@@ -333,7 +348,7 @@ for $p \in \mathbb{N}$ &  & where $h(x) = \frac{max\{0,x\}^p}{1 + max\{0,x\}^p}$
 (associating each argument with its current strength);
 $v \in \{-1,0,1\}^n$ is a relationship vector indicating
 which arguments attack ($-1$), support ($1$) or are in no 
-relationship to ($0$) the argument of interest; $w$ is an initial strength.
+relationship to ($0$) the argument of interest; $w$ is an initial strength (IS).
 }
 \label{table:semantics}
 \end{table}
@@ -349,29 +364,29 @@ SquaredDFQuADModel (SD-DFQuAD) & Product     & 1-Max(1)  \\
 EulerBasedModel (EB)   & Sum         & EulerBased  \\
 EulerBasedTopModel (EBT) & Top         & EulerBased 
 \end{tabular}
-\caption{Examples of modular (gradual) semantics.}
+\caption{Modular (gradual) QBA semantics we consider in this work.}
 \label{table:semanticsExamples}
 \end{table}
 %
 To analyze gradual semantics and properties they give rise to, \emph{argumentation principles} have been defined.
 Below, we provide the principle of monotonicity~\cite{Baroni:Rago:Toni:2019,DBLP:conf/ijcai/0007PT24}, which we assume is satisfied in parts of the principle-based analysis that follows later.
 %
+Intuitively, Conditions \emph{(i)} and \emph{(ii)} of the principle below stipulate that removing an attack/support edge from a graph always weakly increases/decreases the FS of the target; Conditions \emph{(iii)} and \emph{(iv)} state that increasing the IS of an attacker/supporter always weakly decreases/increases the FS of the target.
+%
 \begin{principle}[Monotonicity~\cite{DBLP:conf/ijcai/0007PT24}]\label{principle:monotonicity}
-A gradual semantic $\fs$ satisfies monotonicity iff for every $\argx, \argy \in \Args$ s.t. $\argx \neq \argy$ and ${\cal R}(\argy) = \{(\argy, \argx)\}$, for any $\is': \Args \rightarrow \interval$, the following holds:
+A gradual semantics $\fs$ satisfies monotonicity iff for every $\argx, \argy \in \Args$ s.t.\ $\argx \neq \argy$ and the set of outgoing edges of $\argy$ being ${\cal R}(\argy) = \{(\argy, \argx)\}$, for any $\is': \Args \rightarrow \interval$, the following holds:
 %
 \begin{enumerate}
-    \item If $(\argy, \argx) \in \Att$ then $\fs_\graph(\argx) \leq \fs_{\graph_{{\cal R} \setminus \{(\argy, \argx)\}}}(\argx)$;
-    \item If $(\argy, \argx) \in \Supp$ then $\fs_\graph(\argx) \geq \fs_{\graph_{{\cal R} \setminus \{(\argy, \argx)\}}}(\argx)$;
-    \item If $(\argy, \argx) \in \Att$, $\tau(\argy) \leq \tau(\argy)$, and $\is(\argz) = \is'(\argz)$ for every $\argz \in \Args \setminus \{\argy\}$ then $\fs_\graph(\argx) \geq \fs_{\graph_{\is'}}(\argx)$;
-    \item If $(\argy, \argx) \in \Supp$, $\tau(\argy) \leq \tau(\argy)$, and $\is(\argz) = \is'(\argz)$ for every $\argz \in \Args \setminus \{\argy\}$ then $\fs_\graph(\argx) \leq \fs_{\graph_{\is'}}(\argx)$.
+    \item If $(\argy, \argx) \in \Att$ then $\fs_{G}(\argx) \leq \fs_{G \setminus \{(\argy, \argx)\}}(\argx)$;
+    \item If $(\argy, \argx) \in \Supp$ then $\fs_{G}(\argx) \geq \fs_{G \setminus \{(\argy, \argx)\}}(\argx)$;
+    \item If $(\argy, \argx) \in \Att$, $\tau(\argy) \leq \tau'(\argy)$, and $\is(\argz) = \is'(\argz)$ for every $\argz \in \Args \setminus \{\argy\}$ then $\fs_{G}(\argx) \geq \fs_{G_{\is'}}(\argx)$;
+    \item If $(\argy, \argx) \in \Supp$, $\tau(\argy) \leq \tau'(\argy)$, and $\is(\argz) = \is'(\argz)$ for every $\argz \in \Args \setminus \{\argy\}$ then $\fs_{G}(\argx) \leq \fs_{G_{\is'}}(\argx)$.
 \end{enumerate}
 %
 \end{principle}
 %
-Intuitively, Conditions \emph{(i)} and \emph{(ii)} of the principle stipulate that removing an attack/support edge to a graph always weakly increases/decreases the final strength of the target; Conditions \emph{(iii)} and \emph{(iv)} state that increasing the initial strength of an attacker/supporter always weakly decreases/increases the final strength of the target.
-
-%
-It is well-known that gradual semantics typically considered in the literature satisfy monotonicity for acyclic QBAGs~\cite{DBLP:conf/ijcai/0007PT24}. {\color{blue}TODO: expand?}
+It is well-known that gradual semantics typically considered in the literature satisfy monotonicity for acyclic QBAGs~\cite{DBLP:conf/ijcai/0007PT24}; specifically, Proposition 1 in \cite{DBLP:conf/ijcai/0007PT24} shows this for DFQuAD and QE semantics.
+For the remaining semantics in Table~\ref{table:semanticsExamples}, see Proposition~\ref{prop:five-monotonicity} in the appendix {\color{blue}TODO: needs a human proof, do so in Appendix.}.
 
 Finally, given $\argt, \argx \in \Args$, we define the gradient-based contribution function
 $
@@ -379,7 +394,7 @@ $
 $
 as 
 $\ctrbg{\argx}{\argt}{G} := \frac{\partial f_{\argt}}{\partial \is(\argx)} \left(\is(\argx_1), \ldots, \is(\argx_n)\right)$,
-where ${\argx_1, ..., \argx_n}$ are all arguments from which there is a path to $\argt$ in $(\Args, \Att \cup \Supp)$, and $f$ is a composition of an aggregation function and an influence function.
+where $\{\argx_1, ..., \argx_n\}$ are all arguments from which there is a path to $\argt$ in $(\Args, \Att \cup \Supp)$, and $f_{\argt}$ is the FS of $\argt$ as a function of the IS of $\argx_1, \ldots, \argx_n$, obtained by composing the aggregation and influence functions along all paths into $\argt$. Whenever there is no path from $\argx$ to $\argt$, the contribution is $0$.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -389,8 +404,14 @@ where ${\argx_1, ..., \argx_n}$ are all arguments from which there is a path to 
 %
 We proceed by formalizing the notions of nonmonotonic and (\emph{weak}, as well as \emph{strong}) pseudo-nonmonotonic effects as sketched in the introduction.
 Notice that while these notions depend on the behavior of a given gradual semantics, we leave the semantics implicit.
-Also, we provide counter-examples only for DFQuAD semantics.
-All counter-examples are also provided in an executable notebook at \url{http://s.cs.umu.se/gwp785}.
+%
+Let us first recall the effect notions intuitively.
+%
+\begin{itemize}
+    \item A \emph{nonmonotonic effect} occurs whenever monotonically increasing the IS of a contributor first decreases and then increases the FS of a topic, or vice versa.
+    \item A \emph{(weak) pseudo-nonmonotonic effect} compares the effect of a contributor on two topics: monotonically increasing the IS of that contributor first decreases the  gap between two arguments' FS to then increase it again, or vice versa.
+    \item A \emph{strong pseudo-nonmonotonic effect} occurs whenever monotonically increasing the IS of a contributor achieves a double-reversal of the FS-based ranking of two topics: one topic is first weaker than the other, then stronger, and eventually weaker again.
+\end{itemize}
 %
 \begin{definition}[Nonmonotonic and Pseudo-Nonmonotonic Effects]\label{def:nonmonotonic-effect}
     Given a QBAG $G = \QBAF$, we say that a:
@@ -404,8 +425,7 @@ All counter-examples are also provided in an executable notebook at \url{http://
 \end{definition}
 %
 Notice that weak pseudo-nonmonotonic effects require merely a reversal in a contributor's marginal effect on two topics, and not a reversal in the arguments' final strength-based ordering, as required by strong pseudo-nonmonotonic effects.
-
-
+%
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=0.8]
@@ -432,40 +452,47 @@ Assuming a \emph{modular} gradual semantics under which every argument without a
     %
 \end{proposition}
 \begin{proof}
-    \begin{description}
+    \begin{description}[style=unboxed,leftmargin=.20cm]
     \item[Of (i).]
         Since a nonmonotonic effect occurs in $G$, there exist $\argt, \argx \in \Args$ s.t. for some $s, s' \in \interval$ it holds that $\ctrbg{\argx}{\argt}{G \leftarrow \is(\argx) = s} < 0$ and $\ctrbg{\argx}{\argt}{G \leftarrow \is(\argx) = s'} > 0$.
-        Accordingly, there must also exist $r, r, r'' \in \interval$ s.t. $r < r' < r''$, for which it holds that either:
+        Accordingly, there must also exist $r, r', r'' \in \interval$ s.t. $r < r' < r''$, for which it holds that either:
         %
-        \begin{enumerate}[label=(\roman*)]
+        \begin{enumerate}[label=(\alph*)]
             \item $\fs_{G \leftarrow \is(\argx)=r}(\argt) < \fs_{G \leftarrow \is(\argx)=r'}(\argt) > \fs_{G \leftarrow \is(\argx)=r''}(\argt)$ or
             \item $\fs_{G \leftarrow \is(\argx)=r}(\argt) > \fs_{G \leftarrow \is(\argx)=r'}(\argt) < \fs_{G \leftarrow \is(\argx)=r''}(\argt)$.
         \end{enumerate}
         %
         Given the assumption about semantics behavior, the same must then hold given $G'$, i.e., either:
         %
-        \begin{enumerate}[label=(\roman*)]
+        \begin{enumerate}[label=(\alph*)]
             \item $\fs_{G' \leftarrow \is(\argx)=r}(\argt) < \fs_{G' \leftarrow \is(\argx)=r'}(\argt) > \fs_{G' \leftarrow \is(\argx)=r''}(\argt)$;
             \item $\fs_{G' \leftarrow \is(\argx)=r}(\argt) > \fs_{G' \leftarrow \is(\argx)=r'}(\argt) < \fs_{G' \leftarrow \is(\argx)=r''}(\argt)$
         \end{enumerate}
         %
         Now, we set $s^* = \tau'(\argtt) := r'$.
         Clearly, the final strength of $\argtt$ equals $r'$ in $G'_{\leftarrow \is(\argx) = r}$, $G'_{\leftarrow \is(\argx) = r'}$, and $G'_{\leftarrow \is(\argx) = r''}$.
+        {\color{blue}TODO: there is some out-commented Claude stuff here. Check if this is better than what I wrote.}
+        %\claude{Now, writing $f(q)$ for $\fs_{G \leftarrow \is(\argx)=q}(\argt)$, we choose $s^* = \tau'(\argtt)$ with $\max\{f(r), f(r'')\} < s^* < f(r')$ in case (a), and with $f(r') < s^* < \min\{f(r), f(r'')\}$ in case (b); as final strengths lie in $\interval$, so does $s^*$.}
+        %Clearly, the final strength of $\argtt$ equals $s^*$ in $G'_{\leftarrow \is(\argx) = r}$, $G'_{\leftarrow \is(\argx) = r'}$, and $G'_{\leftarrow \is(\argx) = r''}$.
         Accordingly, we have either:
         %
-        \begin{enumerate}[label=(\roman*)]
-            \item $\fs_{G \leftarrow \is(\argx)=r}(\argt) < \fs_{G \leftarrow \is(\argx)=r}(\argtt)$, $\fs_{G \leftarrow \is(\argx)=r'}(\argt) > \fs_{G \leftarrow \is(\argx)=r'}(\argtt)$, and $\fs_{G \leftarrow \is(\argx)=r''}(\argt) < \fs_{G \leftarrow \is(\argx)=r''}(\argtt)$ or
-            \item $\fs_{G \leftarrow \is(\argx)=r}(\argt) > \fs_{G \leftarrow \is(\argx)=r}(\argtt)$, $\fs_{G \leftarrow \is(\argx)=r'}(\argt) < \fs_{G \leftarrow \is(\argx)=r'}(\argtt)$, and $\fs_{G \leftarrow \is(\argx)=r''}(\argt) > \fs_{G \leftarrow \is(\argx)=r''}(\argtt)$
+        \begin{enumerate}[label=(\alph*)]
+            \item $\fs_{G' \leftarrow \is(\argx)=r}(\argt) < \fs_{G' \leftarrow \is(\argx)=r}(\argtt)$, $\fs_{G' \leftarrow \is(\argx)=r'}(\argt) > \fs_{G' \leftarrow \is(\argx)=r'}(\argtt)$, and $\fs_{G' \leftarrow \is(\argx)=r''}(\argt) < \fs_{G' \leftarrow \is(\argx)=r''}(\argtt)$ or
+            \item $\fs_{G' \leftarrow \is(\argx)=r}(\argt) > \fs_{G' \leftarrow \is(\argx)=r}(\argtt)$, $\fs_{G' \leftarrow \is(\argx)=r'}(\argt) < \fs_{G' \leftarrow \is(\argx)=r'}(\argtt)$, and $\fs_{G' \leftarrow \is(\argx)=r''}(\argt) > \fs_{G' \leftarrow \is(\argx)=r''}(\argtt)$.
         \end{enumerate}
         %
         In either case, it follows by Definition~\ref{def:nonmonotonic-effect} that a strong pseudo-nonmonotonic effect occurs.
-        \item[Of (ii).] \tnote{TODO}
+        \item[Of (ii).] {\color{blue}TODO: apparently, the proof for this requires additional assumptions.}
+        \claude{Hint: this needs some regularity, e.g.\ final strengths continuous in $\is(\argx)$ and differentiable except at finitely many points (true for the five semantics); then apply the mean value theorem to $\fs(\argt) - \fs(\argtt)$ on $[s, s']$ and on $[s', s'']$.}
+        % Claude: a full proof is in main_claude_augmented.tex ("Of (ii)", with lem:turn and prop:df-equivalence in the appendix)
         \end{description}
 \end{proof}
 %
-Intuitively, adding a second topic argument without any attackers or supporters to a QBAG with nonmonotonic effects gives rise to the occurrence of a strong nonmonotonic effect when the second topic's FS equals the initial topic's FS somewhere ``in between'' two points between which the a contributor's marginal (gradient-based) effect flips from positive to negative or vise versa (cf. Figure~\ref{fig:construction}).
+Intuitively, adding a second topic argument without any attackers or supporters to a QBAG with nonmonotonic effects gives rise to the occurrence of a strong pseudo-nonmonotonic effect when the second topic's (constant) FS lies strictly between the initial topic's FS at a turning point and its FS on either side of it (cf. Figure~\ref{fig:construction}).
+
 Based on the figure, we can also develop an intuition about the relationship between strong and weak pseudo-nonmonotonic effects:
-whenever a strong pseudo-nonmonotonic effect exist, the FS of one topic must at one point increase faster than the FS of the other topic, such that the two lines in Figure~\ref{fig:plot-construction} meet; at a ``later'' point, this relationship must reverse for the lines to meet again.
+whenever a strong pseudo-nonmonotonic effect exists, the FS of one topic must at one point increase faster than the FS of the other topic, such that the two lines in Figure~\ref{fig:plot-construction} meet; at a ``later'' point, this relationship must reverse for the lines to meet again.
+
 %
 \begin{figure}[ht]
 \centering
@@ -473,12 +500,12 @@ whenever a strong pseudo-nonmonotonic effect exist, the FS of one topic must at 
 \label{fig:graph-construction}
 \begin{tikzpicture}[scale=0.8]
     \node[unanode]    (tt)    at(0,-2)  {\argnode{\argtt}{0.03}{0.03}};
-    \node[unanode]  (t)    at(4,-2)  {\argnode{\argt}{0.2}{0.15}};
+    \node[unanode]  (t)    at(4,-2)  {\argnode{\argt}{0.5}{0.05}};
     \node[unanode]    (a)    at(0,0)  {\argnode{\arga}{0.70}{0.35}};
     \node[unanode]    (b)    at(2,0)  {\argnode{\argb}{0.70}{0.35}};
     \node[unanode]    (c)    at(4,0)  {\argnode{\argc}{1.00}{0.75}};
     \node[unanode]    (x)    at(2,4)  {\argnode{\argx}{0.50}{0.50}};
-    \node[unanode]    (d)    at(4,2)  {\argnode{\argd}{0.50}{0.05}};
+    \node[unanode]    (d)    at(4,2)  {\argnode{\argd}{0.50}{0.25}};
 
     
     \path [->, line width=0.2mm]  (a) edge node[left] {-} (t);
@@ -493,9 +520,16 @@ whenever a strong pseudo-nonmonotonic effect exist, the FS of one topic must at 
 \subfloat[FS of $\argt$ and $\argtt$, given IS of $\argx$.]{
 \label{fig:plot-construction}
 \includegraphics[width=0.55\columnwidth]{construct_pnemeffect.pdf}}
-\caption{Constructing a QBAG with a strong pseudo-nonmonotonic effect from a QBAG with a nonmonotonic effect.}
+\caption{Constructing a QBAG with a strong pseudo-nonmonotonic effect from a QBAG with a nonmonotonic effect, given DFQuAD semantics.}
 \label{fig:construction}
 \end{figure}
+%
+Note that the converse of the relationships in Figure~\ref{fig:effect-relation} does not hold (as is apparent from Table~\ref{table:effects-overview}):
+%
+\begin{itemize}
+    \item Pseudo-nonmonotonic effects can occur even when the topics' FS increase monotonically when increasing the FS of an arbitrary contributor; then, no nonmonotonic effects can occur.
+    \item Weak pseudo-nonmonotonic effects can occur even when increasing the FS of a contributor cannot reverse the ranking of two topics, which is required for strong pseudo-nonmonotonic effects (cf. Figure~\ref{fig:support-only-dfquad}).
+\end{itemize}
 
 %
 \section{Analysis of Effects Across Semantics and Topologies}
@@ -504,39 +538,53 @@ whenever a strong pseudo-nonmonotonic effect exist, the FS of one topic must at 
 We analyze the occurrence of nonmonotonic and (strong as well as weak) pseudo-nonmonotonic effects across the following graph topologies:
 %
 \begin{enumerate}[label=(\roman*)]
-    \item General acyclic graphs versus multitrees, in which there is at most one path between any two arguments;
+    \item General acyclic graphs versus multitrees, in which there is at most one path between any two arguments. \textbf{Note:} in this section, we generally assume acyclic QBAGs, even when not explicitly specified.
     \item For the two cases above, attack-only versus support-only versus consistent-polarity graphs.
 \end{enumerate}
 %
 The underlying motivation is that \emph{(i)} helps us understand whether the absence of effects can be guaranteed in general or at least in scenarios resembling multi-agent debates  and \emph{(ii)} investigates the role of attacks and supports, as well as of interactions that give rise to indirect attacks and supports.
 %
 The results are summarized in Table~\ref{table:effects-overview}.
+In this section, we provide positive results, as well as negative results for DFQuAD semantics, or for QE semantics whenever we have a setting in which effects do not occur for DFQuAD but for the other four studied semantics.
+All counter-examples are also provided in an executable Python notebook at \url{http://s.cs.umu.se/gwp785} {\color{blue} TODO update notebook link}; all formal results are also provided as a Lean implementation, created with the help of generative AI, available at \url{http://s.cs.umu.se/19qty7} {\color{blue} publish}.
 %
 \subsection{Analysis of Nonmonotonic Effects}
 \label{subsec:nonmonotonic-effects}
 Nonmonotonic effects do not occur in QBAGs in which each two paths between the same two arguments have the same polarity (given, e.g. DFQuAD semantics).
-This essentially follows from formal observations made in~\cite{DBLP:conf/ijcai/0007PT24} (Proposition 7) and similarly in~\cite{yin2025contestabilityquantitativeargumentation} (Proposition 4).
 Intuitively, changing the IS of a contributor in such QBAGs must always positively (or not at all) affect the FS of a topic if the polarity is positive, whereas the effect is always negative (or zero) if the polarity is negative.
-If a topic cannot reach each a contributor, the effect is zero.
+If the contributor cannot reach the topic, the effect is zero.
+An analogous result for attributions of edges is given in~\cite{yin2025contestabilityquantitativeargumentation}.
+
 Below, we observe the relationship between consistent-polarity graph topology and the absence of nonmonotonic effects more formally.
 %
 \begin{proposition}\label{prop:no-nmn-consistent-polarity}
-    Nonmonotonic effects do not occur in consistent-polarity QBAGs, given any semantics that satisfies monotonicity.
+    Nonmonotonic effects do not occur in consistent-polarity QBAGs, given any modular semantics that satisfies monotonicity and under which every argument without attackers and supporters retains its IS as its FS.
 \end{proposition}
 \begin{proof}
     {\color{blue}TODO}
+    \claude{Hint: fix $a \leq b$ and show by induction along a topological order that raising $\is(\argx)$ from $a$ to $b$ weakly raises (lowers) the FS of every argument reached from $\argx$ by even (odd) paths only, using (iii) and (iv) of Principle~\ref{principle:monotonicity} on auxiliary QBAGs. Careful: for $\argx = \argt$ the hypotheses do not suffice; also assume that every FS is non-decreasing in its own IS (true for the five semantics).}
+    % Claude: a full proof is in main_claude_augmented.tex (appendix: prop:principle-based and the proof of prop:no-nmn-consistent-polarity after it; the counterexample is prop:monotonicity-counterexamples(b))
 \end{proof}
 %
 Accordingly, nonmonotonic effects do not occur in multitree-like QBAGs (general, attack-only, as well as support-only), either, as every multitree-like QBAG is also a consistent-polarity QBAG.
 %
 \begin{lemma}\label{lemma:no-nmn-multitree}
-    Nonmonotonic effects do not occur in multitree-like (general, attack-only, and support-only) QBAGs, given any semantics that satisfies monotonicity.
+    Nonmonotonic effects do not occur in multitree-like (general, attack-only, and support-only) QBAGs, under the assumptions of Proposition~\ref{prop:no-nmn-consistent-polarity}.
 \end{lemma}
 %
 \begin{proof}
     In a multitree-like graph, there is at most one path between two nodes. Accordingly, any multitree-like QBAG (and thus also any attack-only or support-only multitree-like QBAG) is always also a consistent-polarity QBAGs. Thus, the lemma follows from Proposition~\ref{prop:no-nmn-consistent-polarity}.
 \end{proof}
 %
+The result then obviously applies to the five studied semantics.
+%
+\begin{corollary}\label{cor:no-nmn-multitree} % Claude: was lemma:no-nmn-multitree, the label of the lemma above too (so the proof below cited this corollary instead of the lemma)
+    Nonmonotonic effects do not occur in multitree-like (general, attack-only, and support-only) QBAGs, given QE, DFQuAD, SD-DFQuAD, EB, and EBT semantics.
+\end{corollary}
+\begin{proof}
+    The proof follows from Proposition~\ref{prop:five-monotonicity} and Lemma~\ref{lemma:no-nmn-multitree} (as under all of the semantics, arguments with neither attackers or supporters obviously retain their IS as their FS).
+\end{proof}
+
 Interestingly, nonmonotonic effects occur in both general acyclic and attack-only QBAGs, as evidenced by Figure~\ref{fig:attack-only-dfquad} for DFQuAD semantics.
 %
 \begin{restatable}{proposition}{propnonmonattackonly}\label{prop:nonmon-attackonly}
@@ -544,7 +592,7 @@ Interestingly, nonmonotonic effects occur in both general acyclic and attack-onl
 \end{restatable}
 %
 For the sake of conciseness, proofs that require several counter-examples are provided in the appendix.
-
+%
 \begin{figure}[ht]
 \centering
 \subfloat[QBAG $G$.]{
@@ -581,7 +629,7 @@ Our analysis of weak and strong pseudo-nonmonotonic effects can draw from the re
 For this, we utilize the key observations from Section~\ref{sec:effects}: QBAGs with strong pseudo-nonmonotonic effects can be constructed from QBAGs with nonmonotonic effect and the occurrence of strong pseudo-nonmonotonic effects implies the occurrence of weak pseudo-nonmonotonic effects.
 Accordingly, we can transfer negative results from nonmonotonic effects to (weak and strong) pseudo-nonmonotonic effects.
 %
-\begin{corollary}
+\begin{corollary}\label{cor:pnm-attackonly} % Claude: label added for the Lean formalisation (R3)
     Weak and strong pseudo-nonmonotonic effects occur in general acyclic and attack-only QBAGs, given QE, DFQuAD, SD-DFQuAD, EB, and EBT semantics.
 \end{corollary}
 \begin{proof}
@@ -592,12 +640,54 @@ Conversely, we cannot transfer positive results about (the absence of) nonmonoto
 Notably, weak pseudo-nonmonotonic effects also occur in QBAGs without any attacks.
 For DFQuAD semantics, we can observe this in Figure~\ref{fig:graph-support-only-dfquad}.
 We can observe strong pseudo-nonmonotonic effects in support-only graphs for QE, SD-DFQuAD, EB, and EBT semantics.
-As we could not find a corresponding example for DFQuAD semantics, we leave this property for future research.
-\tnote{ideally TODO: precisely for DFQuAD, a counter-example for \textbf{strong} pseudo-nonmonotonic effects is missing.}
+For QE semantics, the example is provided by Figure~\ref{fig:support-only-qe}.
+Examples for the other semantics are provided in the appendix.
 %
 \begin{restatable}{proposition}{propnonmonsupportonly}\label{prop:pnonmon-supportonly}
     Weak pseudo-nonmonotonic effects occur in support-only QBAGs, given QE, DFQuAD, SD-DFQuAD, EB, and EBT semantics; strong pseudo-nonmonotonic effects occur in support-only QBAGs, given QE, SD-DFQuAD, EB, and EBT semantics.
 \end{restatable}
+%
+\begin{figure}[ht]
+\centering
+\subfloat[QBAG $G$.]{
+\label{fig:graph-support-only-qe}
+\begin{tikzpicture}[scale=0.8]
+    \node[unanode]    (t)    at(1,-1)  {\argnode{\argt}{0.190}{0.748}};
+    \node[unanode]    (tt)    at(5,-1)  {\argnode{\argtt}{0.727}{0.746}};
+    \node[unanode]    (a)    at(0,2)  {\argnode{\arga}{0.805}{0.805}};
+    \node[unanode]    (b)    at(5,2)  {\argnode{\argb}{0.09}{0.272}};
+    \node[unanode]    (c)    at(2,2)  {\argnode{\argc}{0.602}{0.682}};
+    \node[unanode]    (x)    at(4,5)  {\argnode{\argx}{0.500}{0.500}};
+    
+    \path [->, line width=0.2mm]  (a) edge node[left] {+} (t);
+    \path [->, line width=0.2mm]  (b) edge node[left] {+} (tt);
+    \path [->, line width=0.2mm]  (c) edge node[left] {+} (t);
+    \path [->, line width=0.2mm]  (x) edge node[left] {+} (c);
+    \path [->, line width=0.2mm]  (x) edge node[left] {+} (b);
+\end{tikzpicture}
+}
+\subfloat[
+FS of $\argt$ and $\argtt$, given IS of $\argx$.
+]{
+\label{fig:support-only-qe-plot}
+\includegraphics[width=0.55\columnwidth]{support_only_qe.pdf}}
+\caption{Weak and strong pseudo-nonmonotonic effect in a support-only QBAG, given QE semantics.}
+\label{fig:support-only-qe}
+\end{figure}
+
+Among the studied semantics, DFQuAD is the only one given which no strong pseudo-nonmonotonic effects can occur in support-only QBAGs.
+%
+\begin{proposition}\label{prop:dfquad-support-no-strong}
+No strong pseudo-nonmonotonic effects occur in support-only QBAGs, given DFQuAD semantics.
+\end{proposition}
+%
+\begin{proof}
+ {\color{blue}TODO}
+ \claude{Hint: with $y := 1 - \is(\argx)$, show that $1 - \fs(\argz) = c_{\argz}\, y^{k_{\argz}}$, where $k_{\argz}$ is the number of paths from $\argx$ to $\argz$ and $c_{\argz}$ does not depend on $y$; then $\fs(\argt) - \fs(\argtt)$ changes sign at most once.}
+ % Claude: a full proof is in main_claude_augmented.tex (appendix: lemma:dfquad-onepolarity and the proof of prop:dfquad-support-no-strong)
+\end{proof}
+%
+{\color{blue}TODO: give human intuition for proof below.}
 %
 \begin{figure}[ht]
 \centering
@@ -624,10 +714,12 @@ FS of $\argt$ and $\argtt$, given IS of $\argx$.
 \label{fig:support-only-dfquad}
 \end{figure}
 %
-Recall that intuitively, \emph{nonmonotonic} effects cannot occur in such graphs given DFQuAD, as increasing support in absence of attack can never decrease an argument's FS (formally observed by Lemma~\ref{lemma:no-nmn-multitree}).
+%Recall that intuitively, \emph{nonmonotonic} effects cannot occur in such graphs given DFQuAD, as increasing support in absence of attack can never decrease an argument's FS (formally observed by \claude{Proposition~\ref{prop:no-nmn-consistent-polarity}}).
+% OLD (P22): (formally observed by Lemma~\ref{lemma:no-nmn-multitree})
 
-Another class of somewhat ``simple'' QBAGs in which both weak and strong pseudo-nonmonotonic effects can occur are multitree-like QBAGs, in which two arguments are connected via at most one path.
-For DFQuAD semantics, we see such a QBAG in Figure~\ref{fig:tree-like-dfquad}.
+Another class of somewhat ``simple'' QBAGs in which both weak and strong pseudo-nonmonotonic effects can occur are multitree-like QBAGs.
+In such QBAGs, any two arguments are connected via at most one path.
+We see such a QBAG in Figure~\ref{fig:tree-like-dfquad}, with FS computed using DFQuAD semantics.
 %
 \begin{restatable}{proposition}{proppnonmonmultitree}\label{prop:pnonmon-multitree}
     Weak and strong pseudo-nonmonotonic effects occur in multitree-like QBAGs, given QE, DFQuAD, SD-DFQuAD, EB, and EBT semantics.
@@ -658,11 +750,153 @@ FS of $\argt$ and $\argtt$, given IS of $\argx$.
 \caption{Weak and strong pseudo-nonmonotonic effect in a multitree-like QBAG, given DFQuAD.}
 \label{fig:tree-like-dfquad}
 \end{figure}
+%
+Given these negative results, we drill down into special cases, i.e., we search for strong and weak pseudo-nonmonotonic effects in attack-only and support-only multitree-like QBAGs.
+We find such effects for all of the five semantics except for DFQuAD.
+Indeed, an example of a support-only multitree-like QBAG that shows strong and weak pseudo-nonmonotonic effects given QE semantics is already provided in Figure~\ref{fig:support-only-qe}.
+%
+\begin{restatable}{proposition}{propnonmonmtsupportonly}\label{prop:pnonmon-mtsupportonly}
+    Strong and weak pseudo-nonmonotonic effects occur in multitree-like support-only QBAGs, given QE, SD-DFQuAD, EB, and EBT semantics.
+\end{restatable}
+%
+Figure~\ref{fig:attack-only-multitree-qe} shows an example of a attack-only multitree-like QBAG given QE semantics.
+%
+\begin{figure}[ht]
+\centering
+\subfloat[QBAG $G$.]{
+\label{fig:graph-attack-only-multitree-qe}
+\begin{tikzpicture}[scale=0.8]
+    \node[unanode]    (c)    at(0,6)  {\argnode{\argc}{0.60}{0.60}};
+    \node[unanode]    (x)    at(3,6)  {\argnode{\argx}{0.50}{0.50}};
+    \node[unanode]    (a)    at(0,3)  {\argnode{\arga}{1.00}{0.45}};
+    \node[unanode]    (b)    at(4,3)  {\argnode{\argb}{0.80}{0.64}};
+    \node[unanode]    (t)    at(0,0)  {\argnode{\argt}{0.80}{0.66}};
+    \node[unanode]    (tt)    at(4,0)  {\argnode{\argtt}{0.90}{0.64}};
+
+    \path [->, line width=0.2mm]  (x) edge node[above] {-} (a);
+    \path [->, line width=0.2mm]  (a) edge node[left] {-} (t);
+    \path [->, line width=0.2mm]  (x) edge node[right] {-} (b);
+    \path [->, line width=0.2mm]  (b) edge node[right] {-} (tt);
+    \path [->, line width=0.2mm]  (c) edge node[left] {-} (a);
+\end{tikzpicture}
+}
+\subfloat[
+FS of $\argt$ and $\argtt$, given IS of $\argx$.
+]{
+\label{fig:attack-only-multitree-qe-plot}
+\includegraphics[width=0.55\columnwidth]{T3B3_AOMT_QE.pdf}}
+\caption{Weak and strong pseudo-nonmonotonic effect in an attack-only multitree-like QBAG, given QE semantics.}
+\label{fig:attack-only-multitree-qe}
+\end{figure}
+%
+\begin{restatable}{proposition}{propnonmonmtattackonly}\label{prop:pnonmon-mtattackonly}
+    Strong and weak pseudo-nonmonotonic effects occur in multitree-like attack-only QBAGs, given QE, SD-DFQuAD, EB, and EBT semantics.
+\end{restatable}
+%
+However, given DFQuAD semantics neither strong nor weak pseudo-nonmonotonic effects occur in attack-only or support-only multitree-like QBAGs.
+%
+\begin{proposition}\label{prop:dfquad-onepolarity-multitree}
+Strong and weak pseudo-nonmonotonic effects do not occur in multitree-like QBAGs that are either attack-only or support-only, given DFQuAD semantics.
+\end{proposition}
+%
+\begin{proof}
+ {\color{blue}TODO}
+ \claude{Hint: show that the FS of every argument is affine in $\is(\argx)$ (at most one parent of each argument depends on $\argx$, and with one polarity Linear(1) stays on one side of $0$); an affine difference changes sign at most once and has a constant slope.}
+ % Claude: a full proof is in main_claude_augmented.tex (appendix: lemma:dfquad-onepolarity and the proof of prop:dfquad-onepolarity-multitree)
+\end{proof}
+%
+{\color{blue}TODO: give human intuition for proof below.}
 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Empirical Observations about Effect Sizes}
+\label{sec:empirical-observations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In the previous section, we have established that pseudo-nonmonotonic effects occur across semantics, typically even when applying graph topological restrictions to ensure somewhat ``simple'', rather small QBAGs.
+However, one could argue that nonmonotonic effects may practically be minute, amounting to minor challenges in a few edge-cases that are of limited practical relevance.
+% OLD (Claude): To investigate whether this is indeed the case, we run experiments on synthetically generated QBAGs of various sizes and check \emph{(i)} whether nonmonotonic or (weak or strong) nonmonotonic effects occur and, if so, \emph{(ii)} of what \emph{size} those effects are.
+To investigate whether this is indeed the case, we run experiments on synthetically generated QBAGs of various sizes and check \emph{(i)} whether nonmonotonic or (weak or strong) \textcolor{orange}{pseudo-}nonmonotonic effects occur and, if so, \emph{(ii)} of what \emph{size} those effects are.
+We measure effects sizes as follows, given a QBAG $G = \QBAF$, a contributor $\argx \in \Args$ and two topics $\argt, \argtt \in \Args \setminus \{\argx\}$\claude{, writing $\fs_s(\argy) := \fs_{G \leftarrow \is(\argx) = s}(\argy)$ for $\argy \in \Args$ and $s \in \interval$, and $\Delta(s) := \fs_s(\argt) - \fs_s(\argtt)$}:
+%
+\begin{description}[style=unboxed,leftmargin=.20cm]
+    \item[Nonmonotonic effect size.] The maximum value for which the FS of $\argt$ both increases and decreases in $G_{\leftarrow\tau(\argx) = s}$, when increasing $s$ from $0$ to $1$.
+    \claude{Formally:}
+    \begin{equation}\label{eq:size-nm}\color{orange}
+        \mathsf{size}_{\mathrm{NM}}(\argx,\argt) := \min\Big\{ \sup_{s < s'} \big(\fs_{s'}(\argt) - \fs_s(\argt)\big),\; \sup_{s < s'} \big(\fs_s(\argt) - \fs_{s'}(\argt)\big) \Big\}.
+    \end{equation}
+% OLD (Claude):     \item[Weak pseudo-nonmonotonic effect size.] The maximum value for which the absolute difference of the FS of $\argt$ and $\argtt$ both increases and decreases in $G_{\leftarrow\tau(\argx) = s}$, when increasing $s$ from $0$ to $1$.
+    \item[Weak pseudo-nonmonotonic effect size.] The maximum value for which the \textcolor{orange}{difference $\Delta(s)$} of the FS of $\argt$ and $\argtt$ both increases and decreases in $G_{\leftarrow\tau(\argx) = s}$, when increasing $s$ from $0$ to $1$.
+    \claude{Formally:}
+    \begin{equation}\label{eq:size-weak}\color{orange}
+        \mathsf{size}_{\mathrm{weak}}(\argx,\argt,\argtt) := \min\Big\{ \sup_{s < s'} \big(\Delta(s') - \Delta(s)\big),\; \sup_{s < s'} \big(\Delta(s) - \Delta(s')\big) \Big\}.
+    \end{equation}
+% OLD (Claude):     \item[Strong pseudo-nonmonotonic effect size.] The maximum value $\Delta = \fs_{G_{\leftarrow\tau(\argx) = s}}(\argt) - \fs_{G_{\leftarrow\tau(\argx) = s}}(\argtt)$ for which it first holds that $\Delta$ is positive, then negative, and then positive again, or conversely, negative, then positive, and then negative again, when increasing $s$ from $0$ to $1$.
+    \item[Strong pseudo-nonmonotonic effect size.] \claude{The smallest of the three gaps between the FS of $\argt$ and $\argtt$ in a double reversal of their ranking, maximized over all such reversals when increasing $s$ from $0$ to $1$. I.e., the maximum value $d$ for which $\Delta(s) \geq d$, $\Delta(s') \leq -d$, and $\Delta(s'') \geq d$, or conversely, $\Delta(s) \leq -d$, $\Delta(s') \geq d$, and $\Delta(s'') \leq -d$, for some $s < s' < s''$. Formally:}
+    \begin{equation}\label{eq:size-strong}\color{orange}
+        \mathsf{size}_{\mathrm{strong}}(\argx,\argt,\argtt) := \sup_{s < s' < s''} \max_{c = \pm 1} \min\big\{ c\,\Delta(s),\; -c\,\Delta(s'),\; c\,\Delta(s'') \big\}
+    \end{equation}
+    \claude{if this is positive, which is the case iff a strong pseudo-nonmonotonic effect occurs, and $0$ otherwise.}
+\end{description}
+%
+We generate $100$ QBAGs each for graphs of sizes $5$ to $100$ in terms of numbers of arguments, for two graph topological settings: acyclic graphs and multitree-like graphs.
+% OLD (Claude): Attack and support relationships are added such that the indegree of an argument is uniformly drawn from $\{0, 1, 2, 3\}$ and capped by the number of possible parents notice that in the case of multitree-like QBAGs, parents must have disjoint ancestors.
+Attack and support relationships are added such that the indegree of an argument is uniformly drawn from $\{0, 1, 2, 3\}$ and capped by the number of possible parents\textcolor{orange}{;} notice that in the case of multitree-like QBAGs, parents must have disjoint ancestors.
+\claude{Hence, multitree-like QBAGs are slightly sparser than general acyclic ones (mean indegree $1.30$ vs.\ $1.42$), so differences between the two settings may partly be due to density rather than topology.}
+Whether a relationship is an attack or support has a probability of $50\%$ either way.
+IS of arguments are uniformly drawn from $[0, 1]$.
+% OLD (Claude): We then determine for each generated QBAG $G = \QBAF$, each contributor $\argx \in \Args$ and each pair of topics $\argt, \argtt \in \Args \setminus \{\argx\}$, that $\argx$ can indeed reach both $\argt$ and $\argtt$ (in the case of nonmonotonic effects, the check for $\argtt$ is omitted).
+We then determine for each generated QBAG $G = \QBAF$, each contributor $\argx \in \Args$ and each pair of topics $\argt, \argtt \in \Args \setminus \{\argx\}$, that $\argx$ can indeed reach \textcolor{orange}{at least one of} $\argt$ and $\argtt$ (in the case of nonmonotonic effects, the check for $\argtt$ is omitted).
+% OLD (Claude): If so, we empirically check whether a (strong or weak) psuedo/-nonmonotonic effect exists by gradually increasing the IS of $\argx$ from $0$ to $1$ in increments of $0.01$ and keeping track of the corresponding FS of the topic(s).
+If so, we empirically check whether a \textcolor{orange}{nonmonotonic or} (strong or weak) \textcolor{orange}{pseudo-nonmonotonic} effect exists by gradually increasing the IS of $\argx$ from $0$ to $1$ in increments of $0.01$ and keeping track of the corresponding FS of the topic(s).
+If this is the case, we measure effect sizes as described above\claude{, with $s, s', s''$ in Equations~\eqref{eq:size-nm}--\eqref{eq:size-strong} ranging over these $101$ incremental values, so that the reported occurrences and effect sizes are lower bounds}.
+The experiment's code and all generated data and analyses are available at {\color{blue} TODO: add link.}
 
+Figure~\ref{fig:effect-occurences} shows the prevalence of effects for the five studied semantics, given QBAG size in terms of number of arguments.
+Weak pseudo-nonmonotonic effects occur in most QBAGs larger than $10$ arguments, and in essentially all QBAGs with more than $20$ arguments (for both general acyclic and multi-tree like QBAGs).
+For most semantics, nonmonotonic effects frequently occur in general acyclic QBAGs larger than $10$ arguments, and in almost all QBAGs larger than $\sim$$40$ arguments. An exception is EB semantics, for which the share of QBAGs with nonmonotonic effects grows more slowly with QBAG size.
+% OLD (Claude): In multitree-like QBAGs, no nonmonotonic effects exist, as shown in Lemma~\ref{lemma:no-nmn-multitree}.
+In multitree-like QBAGs, no nonmonotonic effects exist, as shown in \claude{Corollary~\ref{cor:no-nmn-multitree}}.
+Accordingly, we can assume that the share of multitree-like QBAGs in our set of general acyclic QBAGs is low.
 
-\newpage
+Notice that the results are consistent with the observations made in Figure~\ref{fig:effect-relation}.
+The Figure states that one can generally construct QBAGs with (strong and weak) pseudo-nonmonotonic effects from any QBAG with nonmonotonic effects (given reasonable assumptions about semantics behavior).
+However, this does not mean that a QBAG with nonmonotonic effects necessarily also has (weak or strong) pseudo-nonmonotonic effects, as the construction may require manipulating the graph (in the case of the proof of Proposition~\ref{prop:nonmon-psnonmon}, by adding another argument).
+\claude{In our experiments, an existing argument $\argtt$ that $\argx$ cannot reach can play the role of the added argument: the FS of $\argtt$ does not depend on the IS of $\argx$, so a nonmonotonic effect on $\argt$ also counts as a weak pseudo-nonmonotonic effect for $\argt$ and $\argtt$, and as a strong one if the FS of $\argtt$ lies in a suitable range (cf.\ Proposition~\ref{prop:nonmon-psnonmon}).
+Hence, the reported pseudo-nonmonotonic effects in general acyclic QBAGs partly re-count nonmonotonic effects; this does not apply to multitree-like QBAGs, in which no nonmonotonic effects occur.}
+%
+
+Figure~\ref{fig:effect-sizes} shows the maximal effect size depending on QBAG size, for each semantics, aggregated across both general acyclic and multitree-like QBAGs.
+The maximal sizes of weak pseudo-nonmonotonic effects are substantial for QE, DFQuAD, and SD-DFQuAD semantics.
+For DFQuAD, maximal effect sizes are largest, and also substantial for nonmonotonic and strong pseudo-nonmonotonic effects.
+However, maximal effect sizes for nonmonotonic and strong pseudo-nonmonotonic effects for QE and SD-DFQuAD semantics are relatively small, as are all maximal effect sizes for EB and EBT semantics.
+
+% OLD (Claude): Overall, the results empirically highlight that nonmonotonic, as well as strong and weak nonmonotonic effects frequently occur in QBAGs and that maximal effect sizes are substantial for some effects given QE, DFQuAD, and SD-DFQuAD semantics, but not for EB and EBT semantics.
+Overall, the results empirically highlight that nonmonotonic, as well as strong and weak \textcolor{orange}{pseudo-}nonmonotonic effects frequently occur in QBAGs and that maximal effect sizes are substantial for some effects given QE, DFQuAD, and SD-DFQuAD semantics, but not for EB and EBT semantics.
+However, the small effect size for EB and EBT semantics correlates with rather conservative inference behavior, i.e., FS that do not differ much from IS, compared to the other semantics' differences between FS and IS, as shown in Figure~\ref{fig:strength-differences}.
+These findings highlight that the effects studied in this paper are of empirical importance but that practical mitigation may be possible.
+How exactly this can be achieved remains to be studied in future work.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=1\columnwidth]{occurrence_graphs}
+\caption{Share of synthetically generated QBAGs with nonmonotonic as well as weak and strong pseudo-nonmonotonic effects, depending on the number of arguments in the QBAG and its topology, given semantics of interest in this work.}
+\label{fig:effect-occurences}
+\end{figure}
+%
+
+%
+\begin{figure}[ht]
+\includegraphics[width=1\columnwidth]{max_effect_size_per_semantics_linear}
+\caption{Maximal size of nonmonotonic as well as weak and strong pseudo-nonmonotonic (pseudo-NM) effects, depending on the number of arguments in the QBAG, given semantics of interest in this work. \claude{For each number $n$ of arguments, the plotted values are the maxima of $\mathsf{size}_{\mathrm{NM}}(\argx,\argt)$, $\mathsf{size}_{\mathrm{weak}}(\argx,\argt,\argtt)$, and $\mathsf{size}_{\mathrm{strong}}(\argx,\argt,\argtt)$ (Equations~\eqref{eq:size-nm}--\eqref{eq:size-strong}) over all generated QBAGs with $n$ arguments (general acyclic and multitree-like) and all tested contributors $\argx$ and topics $\argt, \argtt$.}}
+\label{fig:effect-sizes}
+\end{figure}
+
+\begin{figure}[ht]
+\includegraphics[width=1\columnwidth]{strength_differences}
+\caption{Mean absolute differences between IS and FS, depending on QBAG size, given several semantics. \claude{For a QBAG $G = \QBAF$, this is $\sum_{\argy \in \Args} |\fs_G(\argy) - \is(\argy)| \, / \, |\Args|$; each point is the average of this value over the $100$ generated QBAGs of the given size and topology.}}
+\label{fig:strength-differences}
+\end{figure}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discussion and Conclusion}
 \label{sec:conclusion}
@@ -675,10 +909,10 @@ The presence of pseudo-nonmonotonic effects make it more challenging to solve ra
 In QBAG-based multi-agent dialogues, this problem is even more pronounced, when different agents may act as adversaries and attempt to achieve mutually conflicting rankings by affecting arguments' final strength via QBAG manipulation according to protocol rules~\cite{10.1007/978-3-032-39395-1_25}.
 \emph{Counterfactual problems} are intuitively simpler than ranking problems, in that they focus on achieving a desired final strength of a single argument~\cite{10.24963/kr.2024/66,yin2025contestabilityquantitativeargumentation}.
 Indeed, an observation in~\cite{yin2025contestabilityquantitativeargumentation} has served as the starting point of our Proposition~\ref{prop:no-nmn-consistent-polarity}: nonmonotonic effects do not exist in consistent-polarity QBAGs.
-This simplifies searching for solutions of counterfactual problems in multitree-like graphs, which may be considered a reasonable restriction for multi-topic dialogues.
+This simplifies searching for solutions of counterfactual problems in consistent-polarity graphs, and hence in multitree-like graphs, which may be considered a reasonable restriction for multi-topic dialogues.
 
-Our results may also pose questions about challenges around the use of argumentation explainable AI in the realm of \emph{argumentative XAI}~\cite{DBLP:conf/ijcai/Cyras0ABT21,Vassiliades_Bassiliades_Patkos_2021}, which frequently utilizes QBAGs~\cite{10.5555/3304889.3304929,RAGO2021103506,10.1609/aaai.v39i14.33637,KR2023-57}.
-An intuitive rational for the use of argumentation for XAI are its potential capabilities to \emph{``translate the decision of an AI system in an argumentation procedure, which shows step by step how it concludes to a result''}~\cite{Vassiliades_Bassiliades_Patkos_2021}.
+Our results may also pose questions about challenges around the use of argumentation for explainable AI in the realm of \emph{argumentative XAI}~\cite{DBLP:conf/ijcai/Cyras0ABT21,Vassiliades_Bassiliades_Patkos_2021}, which frequently utilizes QBAGs~\cite{10.5555/3304889.3304929,RAGO2021103506,10.1609/aaai.v39i14.33637,KR2023-57}.
+An intuitive rationale for the use of argumentation for XAI are its potential capabilities to \emph{``translate the decision of an AI system in an argumentation procedure, which shows step by step how it concludes to a result''}~\cite{Vassiliades_Bassiliades_Patkos_2021}.
 This \emph{step-by-step argumentation procedure} may, apparently, be more involved than the intuition suggests, at least for the case of QBAGs.
 Still, we do not think our results allow concluding that using QBAGs for XAI is problematic in general: our analysis is driven by counter-examples that may not reflect empirical application reality, and at least some explanation challenges (such as the ones tied to counterfactual problems) can avoid nonmonotonic effects for reasonably broad classes of graphs.
 Nevertheless, our findings indicate that the naïve application of QBAGs is not a \emph{silver bullet} for argumentative XAI.
@@ -688,17 +922,50 @@ To conclude, we have observed that nonmonotonic effects can occur in attack-only
 Our findings indicate that dialectical reasoning with QBAGs can be challenging, even in simple scenarios.
 Future work may study nonmonotonic and pseudo-nonmonotonic effects for cyclic QBAGs, identify further special cases for which the absence of these effects can be guaranteed, and design dialectical reasoning procedures that account for them.
 
+\subsection{Generative AI Usage Disclaimer}
+The paper contains no substantial AI-generated text or notation, except for some counterexamples.
+Generative AI was used to fix typos and notation glitches, find counterexamples, and aid with the generation of code for plots and figures.
+Counterexamples were computed with \emph{QBAF-Py}, a library implemented by the authors.
+All proofs, including counterexamples, were in addition AI-generated as Lean code.
+Finally, the empirical search for nonmonotonic and pseudo-nonmonotonic effect sizes was carried out with AI-generated code.
+    
+
 \subsubsection*{Acknowledgments}
 This work was partially supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) funded by the Knut and Alice Wallenberg Foundation.
 \bibliographystyle{LNGAI}
 \bibliography{refs}
 %
 \section*{Appendix}
-The appendix contains all proofs of negative results, i.e., the corresponding counterexamples.
+The appendix contains the proof that all of the studied semantics satisfy monotonicity, as well as proofs of negative results, i.e., the corresponding counterexample.
+%
 
+\subsection*{Monotonicity Result}
+%
+\begin{proposition}\label{prop:five-monotonicity}
+QE, DFQuAD, SD-DFQuAD, EB and EBT satisfy monotonicity (Principle~\ref{principle:monotonicity}) given acyclic QBAGs.
+\end{proposition}
+\begin{proof}
+{\color{blue} TODO}
+\claude{Hint: check that each aggregation function is non-decreasing in the supporters' and non-increasing in the attackers' strengths, and that each influence function is non-decreasing in the aggregate and in $w$; acyclicity does the rest.}
+% Claude: a full proof is in main_claude_augmented.tex (appendix: lem:five-semantics and prop:five-monotonicity)
+\end{proof}
+%
+
+\subsection*{Additional Counterexamples}
+%
+Notice that in the proofs below, whenever we write that we ``set $G_{\leftarrow \is(\argx) = s}$, then $G_{\leftarrow \is(\argx) = s'}$'', this means that the contribution of $\argx$ to $\argt$ (for a weak pseudo-nonmonotonic effect, the difference of its contributions to $\argt$ and to $\argtt$) has opposite signs at $s$ and at $s'$.
+When we write ``set $G_{\leftarrow \is(\argx) = s}$, then $G_{\leftarrow \is(\argx) = s'}$ then $G_{\leftarrow \is(\argx) = s''}$'', this means it holds that:
+%
+\begin{itemize}
+    \item either $\fs_{G \leftarrow \is(\argx)=s}(\argt) > \fs_{G \leftarrow \is(\argx)=s}(\argtt)$, $\fs_{G \leftarrow \is(\argx)=s'}(\argt) < \fs_{G \leftarrow \is(\argx)=s'}(\argtt)$, and $\fs_{G \leftarrow \is(\argx)=s''}(\argt) > \fs_{G \leftarrow \is(\argx)=s''}(\argtt)$;
+    \item or $\fs_{G \leftarrow \is(\argx)=s}(\argt) < \fs_{G \leftarrow \is(\argx)=s}(\argtt)$, $\fs_{G \leftarrow \is(\argx)=s'}(\argt) > \fs_{G \leftarrow \is(\argx)=s'}(\argtt)$, and $\fs_{G \leftarrow \is(\argx)=s''}(\argt) < \fs_{G \leftarrow \is(\argx)=s''}(\argtt)$.
+\end{itemize}
+%
+We may refer to weak and strong pseudo-nonmonotonic effects as \emph{weak} and \emph{strong effects}, respectively.
+%
 \propnonmonattackonly*
 \begin{proof}
-    \begin{description}
+    \begin{description}[style=unboxed,leftmargin=.20cm]
         \item[QE.] Consider Figure~\ref{fig:attack-only-qe}; e.g., set $G_{\leftarrow \is(\argx) = 0.1}$, then $G_{\leftarrow \is(\argx) = 0.6}$.
         \item[DFQuAD.] Consider Figure~\ref{fig:attack-only-dfquad}; e.g., set $G_{\leftarrow \is(\argx) = 0.2}$, then $G_{\leftarrow \is(\argx) = 0.6}$.
         \item[SD-DFQuAD.] Consider Figure~\ref{fig:attack-only-sd-dfquad}; e.g., set $G_{\leftarrow \is(\argx) = 0.6}$, then $G_{\leftarrow \is(\argx) = 0.1}$.
@@ -735,8 +1002,6 @@ FS of $\argt$, given IS of $\argx$.
 \label{fig:attack-only-qe}
 \end{figure}
 %
-
-%
 \begin{figure}[ht]
 \centering
 \subfloat[QBAG $G$.]{
@@ -766,7 +1031,6 @@ FS of $\argt$, given IS of $\argx$.
 \caption{Nonmonotonic effect in an attack-only QBAG, given SD-DFQuAD semantics.}
 \label{fig:attack-only-sd-dfquad}
 \end{figure}
-
 %
 \begin{figure}[ht]
 \centering
@@ -798,8 +1062,6 @@ FS of $\argt$, given IS of $\argx$.
 \label{fig:attack-only-eb}
 \end{figure}
 %
-
-%
 \begin{figure}[ht]
 \centering
 \subfloat[QBAG $G$.]{
@@ -827,57 +1089,62 @@ FS of $\argt$, given IS of $\argx$.
 \caption{Nonmonotonic effect in an attack-only QBAG, given EBT semantics.}
 \label{fig:attack-only-ebt}
 \end{figure}
-
 \propnonmonsupportonly*
-\begin{proof}
-    \begin{description}
-        \item[QE.] TODO
-        \item[DFQuAD.] Consider Figure~\ref{fig:support-only-dfquad}; e.g., set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.9}$.
-        \item[SD-DFQuAD.] TODO
-        \item[EB.] TODO
-        \item[EBT.] TODO 
+\begin{proof}\label{proof:pnonmon-supportonly}
+    \begin{description}[style=unboxed,leftmargin=.20cm]
+        \item[QE.]Consider Figure~\ref{fig:support-only-qe}.
+        For a weak effect, set $G_{\leftarrow \is(\argx) = 0.9}$, then $G_{\leftarrow \is(\argx) = 0.2}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.5}$, then $G_{\leftarrow \is(\argx) = 1}$.
+        \item[DFQuAD] (weak effect only). Consider Figure~\ref{fig:support-only-dfquad}; e.g., set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.9}$.
+        \item[SD-DFQuAD.] Consider Figure~\ref{fig:support-only-sddfquad}. For a weak effect, set $G_{\leftarrow \is(\argx) = 0.1}$, then $G_{\leftarrow \is(\argx) = 0.9}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.7}$, then $G_{\leftarrow \is(\argx) = 1}$.
+        \item[EB.] Consider Figure~\ref{fig:support-only-eb}.
+        For a weak effect, set $G_{\leftarrow \is(\argx) = 0.01}$, then $G_{\leftarrow \is(\argx) = 0.99}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.6}$, then $G_{\leftarrow \is(\argx) = 1}$.
+        \item[EBT.] Consider Figure~\ref{fig:support-only-ebt}. For a weak effect, set $G_{\leftarrow \is(\argx) = 0.7}$, then $G_{\leftarrow \is(\argx) = 0.8}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.7}$, then $G_{\leftarrow \is(\argx) = 1}$.
     \end{description}
 \end{proof}
 
+% OLD (P28): \proppnonmonmultitree*
+% OLD (P28): \begin{proof}
+% OLD (P28): \begin{description}
+% OLD (P28): 
+% OLD (P28):     \item[QE.] TODO
+% OLD (P28):     \item[DFQuAD.]  Consider Figure~\ref{fig:tree-like-dfquad}; e.g., set $G_{\leftarrow \is(\argx) = 0.1}$, then $G_{\leftarrow \is(\argx) = 0.9}$.
+% OLD (P28):     \item[SD-DFQuAD.] TODO
+% OLD (P28):     \item[EB.]
+% OLD (P28):     \item[EBT.]
+% OLD (P28): \end{description}
+% OLD (P28): \end{proof}
 \proppnonmonmultitree*
 \begin{proof}
-\begin{description}
-
-    \item[QE.] TODO
-    \item[DFQuAD.]  Consider Figure~\ref{fig:tree-like-dfquad}; e.g., set $G_{\leftarrow \is(\argx) = 0.1}$, then $G_{\leftarrow \is(\argx) = 0.9}$.
-    \item[SD-DFQuAD.] TODO
-    \item[EB.]
-    \item[EBT.]
+\begin{description}[style=unboxed,leftmargin=.20cm]
+    \item[QE.] Consider Figure~\ref{fig:support-only-qe}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
+    \item[DFQuAD.]  Consider Figure~\ref{fig:tree-like-dfquad}.
+    For a weak effect, set $G_{\leftarrow \is(\argx) = 0.1}$, then $G_{\leftarrow \is(\argx) = 0.9}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.8}$, then $G_{\leftarrow \is(\argx) = 1}$.
+    \item[SD-DFQuAD.] Consider Figure~\ref{fig:support-only-sddfquad}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
+    \item[EB.] Consider Figure~\ref{fig:support-only-eb}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
+    \item[EBT.] Consider Figure~\ref{fig:support-only-ebt}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
 \end{description}
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\subfloat[QBAG $G$.]{
-\label{fig:graph-support-only-qe}
-\begin{tikzpicture}[scale=0.8]
-    \node[unanode]    (t)    at(1,-1)  {\argnode{\argt}{0.190}{0.748}};
-    \node[unanode]    (tt)    at(5,-1)  {\argnode{\argtt}{0.727}{0.746}};
-    \node[unanode]    (a)    at(0,2)  {\argnode{\arga}{0.805}{0.805}};
-    \node[unanode]    (b)    at(5,2)  {\argnode{\argb}{0.09}{0.272}};
-    \node[unanode]    (c)    at(2,2)  {\argnode{\argc}{0.602}{0.682}};
-    \node[unanode]    (x)    at(4,5)  {\argnode{\argx}{0.500}{0.500}};
-    
-    \path [->, line width=0.2mm]  (a) edge node[left] {+} (t);
-    \path [->, line width=0.2mm]  (b) edge node[left] {+} (tt);
-    \path [->, line width=0.2mm]  (c) edge node[left] {+} (t);
-    \path [->, line width=0.2mm]  (x) edge node[left] {+} (c);
-    \path [->, line width=0.2mm]  (x) edge node[left] {+} (b);
-\end{tikzpicture}
-}
-\subfloat[
-FS of $\argt$ and $\argtt$, given IS of $\argx$.
-]{
-\label{fig:support-only-qe-plot}
-\includegraphics[width=0.55\columnwidth]{support_only_qe.pdf}}
-\caption{Weak and strong pseudo-nonmonotonic effect in a support-only QBAG, given QE semantics.}
-\label{fig:support-only-qe}
-\end{figure}
+\propnonmonmtsupportonly*
+\begin{proof}
+    The same examples as in the previous proofs apply.
+    \begin{description}[style=unboxed,leftmargin=.20cm]
+    \item[QE.] Consider Figure~\ref{fig:support-only-qe}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
+    \item[SD-DFQuAD.] Consider Figure~\ref{fig:support-only-sddfquad}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
+    \item[EB.] Consider Figure~\ref{fig:support-only-eb}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
+    \item[EBT.] Consider Figure~\ref{fig:support-only-ebt}; set values as in the proof of Proposition~\ref{prop:pnonmon-supportonly}.
+\end{description}
+\end{proof}
+
+\propnonmonmtattackonly*
+\begin{proof}
+    \begin{description}[style=unboxed,leftmargin=.20cm]
+    \item[QE.] Consider Figure~\ref{fig:attack-only-multitree-qe}. For a weak effect, set $G_{\leftarrow \is(\argx) = 0.8}$, then $G_{\leftarrow \is(\argx) = 0.1}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.4}$, then $G_{\leftarrow \is(\argx) = 1}$.
+    \item[SD-DFQuAD.] Consider Figure~\ref{fig:attack-only-multitree-sddfquad}. For a weak effect, set $G_{\leftarrow \is(\argx) = 0.1}$, then $G_{\leftarrow \is(\argx) = 0.9}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.4}$, then $G_{\leftarrow \is(\argx) = 1}$.
+    \item[EB.] Consider Figure~\ref{fig:attack-only-multitree-eb}. For a weak effect, set $G_{\leftarrow \is(\argx) = 0.9}$, then $G_{\leftarrow \is(\argx) = 0.1}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.4}$, then $G_{\leftarrow \is(\argx) = 1}$.
+    \item[EBT.] Consider Figure~\ref{fig:attack-only-multitree-ebt}. For a weak effect, set $G_{\leftarrow \is(\argx) = 0.1}$, then $G_{\leftarrow \is(\argx) = 0.5}$. For a strong effect, set $G_{\leftarrow \is(\argx) = 0}$, then $G_{\leftarrow \is(\argx) = 0.5}$, then $G_{\leftarrow \is(\argx) = 1}$.
+\end{description}
+\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -885,7 +1152,8 @@ FS of $\argt$ and $\argtt$, given IS of $\argx$.
 \label{fig:graph-support-only-sddfquad}
 \begin{tikzpicture}[scale=0.8]
     \node[unanode]    (t)    at(0,0)  {\argnode{\argt}{0.420}{0.678}};
-    \node[unanode]    (tt)    at(4,0)  {\argnode{\argtt}{0.524}{683}};
+    \node[unanode]    (tt)    at(4,0)  {\argnode{\argtt}{0.524}{\textcolor{orange}{0.683}}};
+% OLD (P30): {\argnode{\argtt}{0.524}{683}}
     \node[unanode]    (a)    at(4,2)  {\argnode{\arga}{0.25}{0.5}};
     \node[unanode]    (b)    at(0,2)  {\argnode{\argb}{0.6}{0.6}};
     \node[unanode]    (x)    at(4,4)  {\argnode{\argx}{0.50}{0.50}};
@@ -901,32 +1169,53 @@ FS of $\argt$ and $\argtt$, given IS of $\argx$.
 ]{
 \label{fig:support-only-sddfquad-plot}
 \includegraphics[width=0.55\columnwidth]{support_only_sddfquad.pdf}}
-\caption{Weak and strong pseudo-nonmonotonic effect in a support-only QBAG, given SD-DFQuAD semantics.}
+\caption{Weak and strong pseudo-nonmonotonic effect in a multitree-like support-only QBAG, given SD-DFQuAD semantics.}
 \label{fig:support-only-sddfquad}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
 \subfloat[QBAG $G$.]{
+% OLD (P31): \label{fig:graph-support-only-eb}
+% OLD (P31): \begin{tikzpicture}[scale=0.8]
+% OLD (P31):     \node[unanode]    (t)    at(0,1)  {\argnode{\argt}{0.5}{0.75}};
+% OLD (P31):     \node[unanode]    (tt)    at(4,1)  {\argnode{\argtt}{0.10}{0.83}};
+% OLD (P31):     \node[unanode]    (a)    at(4,4)  {\argnode{\arga}{0.25}{0.63}};
+% OLD (P31):     \node[unanode]    (x)    at(0,4)  {\argnode{\argx}{0.50}{0.50}};
+% OLD (P31):     
+% OLD (P31):     \path [->, line width=0.2mm]  (a) edge node[left] {+} (tt);
+% OLD (P31):     \path [->, line width=0.2mm]  (x) edge node[left] {+} (t);
+% OLD (P31):     \path [->, line width=0.2mm]  (x) edge node[left] {+} (tt);
+% OLD (P31):     \path [->, line width=0.2mm]  (x) edge node[above] {+} (a);
+% OLD (P31): \end{tikzpicture}
+% OLD (P31): }
+% OLD (P31): \subfloat[
+% OLD (P31): FS of $\argt$ and $\argtt$, given IS of $\argx$.
+% OLD (P31): ]{
+% OLD (P31): \label{fig:support-only-eb-plot}
+% OLD (P31): \includegraphics[width=0.55\columnwidth]{support_only_eb.pdf}}
+% OLD (P31): \caption{Weak and strong pseudo-nonmonotonic effect in a support-only QBAG, given EB semantics \tnote{TODO: Update the graph}.}
+% OLD (P31): \label{fig:support-only-eb}
 \label{fig:graph-support-only-eb}
 \begin{tikzpicture}[scale=0.8]
-    \node[unanode]    (t)    at(0,1)  {\argnode{\argt}{0.5}{0.75}};
-    \node[unanode]    (tt)    at(4,1)  {\argnode{\argtt}{0.10}{0.83}};
-    \node[unanode]    (a)    at(4,4)  {\argnode{\arga}{0.25}{0.63}};
-    \node[unanode]    (x)    at(0,4)  {\argnode{\argx}{0.50}{0.50}};
-    
-    \path [->, line width=0.2mm]  (a) edge node[left] {+} (tt);
-    \path [->, line width=0.2mm]  (x) edge node[left] {+} (t);
-    \path [->, line width=0.2mm]  (x) edge node[left] {+} (tt);
-    \path [->, line width=0.2mm]  (x) edge node[above] {+} (a);
+    \node[unanode]    (x)    at(2,6)  {\argnode{\argx}{0.50}{0.500}};
+    \node[unanode]    (a)    at(0,3)  {\argnode{\arga}{0.14}{0.203}};
+    \node[unanode]    (b)    at(4,3)  {\argnode{\argb}{0.69}{0.755}};
+    \node[unanode]    (t)    at(0,0)  {\argnode{\argt}{0.46}{0.496}};
+    \node[unanode]    (tt)    at(4,0)  {\argnode{\argtt}{0.35}{0.497}};
+
+    \path [->, line width=0.2mm]  (x) edge node[left] {+} (a);
+    \path [->, line width=0.2mm]  (a) edge node[left] {+} (t);
+    \path [->, line width=0.2mm]  (x) edge node[right] {+} (b);
+    \path [->, line width=0.2mm]  (b) edge node[right] {+} (tt);
 \end{tikzpicture}
 }
 \subfloat[
 FS of $\argt$ and $\argtt$, given IS of $\argx$.
 ]{
 \label{fig:support-only-eb-plot}
-\includegraphics[width=0.55\columnwidth]{support_only_eb.pdf}}
-\caption{Weak and strong pseudo-nonmonotonic effect in a support-only QBAG, given EB semantics \tnote{TODO: Update the graph}.}
+\includegraphics[width=0.55\columnwidth]{T3B3_SOMT_EB.pdf}}
+\caption{Weak and strong pseudo-nonmonotonic effect in a multitree-like support-only QBAG, given EB semantics.}
 \label{fig:support-only-eb}
 \end{figure}
 
@@ -952,15 +1241,95 @@ FS of $\argt$ and $\argtt$, given IS of $\argx$.
 ]{
 \label{fig:support-only-ebt-plot}
 \includegraphics[width=0.55\columnwidth]{support_only_ebt.pdf}}
-\caption{Weak and strong pseudo-nonmonotonic effect in a support-only QBAG, given EBT semantics.}
+\caption{Weak and strong pseudo-nonmonotonic effect in a multitree-like support-only QBAG, given EBT semantics.}
 \label{fig:support-only-ebt}
 \end{figure}
 
 
 %%%% Attack-only multitree-like: QE, SD-DFQuAD, EB, EBT
+%
+\begin{figure}[ht]
+\centering
+\subfloat[QBAG $G$.]{
+\label{fig:graph-attack-only-multitree-sddfquad}
+\begin{tikzpicture}[scale=0.8]
+    \node[unanode]    (c)    at(0,6)  {\argnode{\argc}{0.30}{0.300}};
+    \node[unanode]    (x)    at(3,6)  {\argnode{\argx}{0.50}{0.500}};
+    \node[unanode]    (a)    at(0,3)  {\argnode{\arga}{0.89}{0.539}};
+    \node[unanode]    (b)    at(4,3)  {\argnode{\argb}{0.40}{0.267}};
+    \node[unanode]    (t)    at(0,0)  {\argnode{\argt}{0.98}{0.637}};
+    \node[unanode]    (tt)    at(4,0)  {\argnode{\argtt}{0.81}{0.639}};
 
-%%%% Support-only multitree-like: QE, SD-DFQuAD, EB, EBT
+    \path [->, line width=0.2mm]  (x) edge node[above] {-} (a);
+    \path [->, line width=0.2mm]  (x) edge node[right] {-} (b);
+    \path [->, line width=0.2mm]  (a) edge node[left] {-} (t);
+    \path [->, line width=0.2mm]  (b) edge node[right] {-} (tt);
+    \path [->, line width=0.2mm]  (c) edge node[left] {-} (a);
+\end{tikzpicture}
+}
+\subfloat[
+FS of $\argt$ and $\argtt$, given IS of $\argx$.
+]{
+\label{fig:attack-only-multitree-sddfquad-plot}
+\includegraphics[width=0.55\columnwidth]{T3B3_AOMT_SD-DFQuAD.pdf}}
+\caption{Weak and strong pseudo-nonmonotonic effect in a multitree-like attack-only QBAG, given SD-DFQuAD semantics.}
+\label{fig:attack-only-multitree-sddfquad}
+\end{figure}
+%
+\begin{figure}[ht]
+\centering
+\subfloat[QBAG $G$.]{
+\label{fig:graph-attack-only-multitree-eb}
+\begin{tikzpicture}[scale=0.8]
+    \node[unanode]    (x)    at(2,6)  {\argnode{\argx}{0.50}{0.500}};
+    \node[unanode]    (a)    at(0,3)  {\argnode{\arga}{0.15}{0.104}};
+    \node[unanode]    (b)    at(4,3)  {\argnode{\argb}{0.72}{0.665}};
+    \node[unanode]    (t)    at(0,0)  {\argnode{\argt}{0.37}{0.353}};
+    \node[unanode]    (tt)    at(4,0)  {\argnode{\argtt}{0.45}{0.352}};
 
+    \path [->, line width=0.2mm]  (x) edge node[left] {-} (a);
+    \path [->, line width=0.2mm]  (a) edge node[left] {-} (t);
+    \path [->, line width=0.2mm]  (x) edge node[right] {-} (b);
+    \path [->, line width=0.2mm]  (b) edge node[right] {-} (tt);
+\end{tikzpicture}
+}
+\subfloat[
+FS of $\argt$ and $\argtt$, given IS of $\argx$.
+]{
+\label{fig:attack-only-multitree-eb-plot}
+\includegraphics[width=0.55\columnwidth]{T3B3_AOMT_EB.pdf}}
+\caption{Weak and strong pseudo-nonmonotonic effect in a multitree-like attack-only QBAG, given EB semantics.}
+%No argument has more than one attacker, so EBT gives the same final strengths.
+\label{fig:attack-only-multitree-eb}
+\end{figure}
+%
+\begin{figure}[ht]
+\centering
+\subfloat[QBAG $G$.]{
+\label{fig:graph-attack-only-multitree-ebt}
+\begin{tikzpicture}[scale=0.8]
+    \node[unanode]    (x)    at(2,6)  {\argnode{\argx}{0.50}{0.500}};
+    \node[unanode]    (a)    at(0,3)  {\argnode{\arga}{0.47}{0.394}};
+    \node[unanode]    (b)    at(4,3)  {\argnode{\argb}{0.51}{0.435}};
+    \node[unanode]    (c)    at(2,1.5)  {\argnode{\argc}{0.44}{0.440}};
+    \node[unanode]    (t)    at(0,0)  {\argnode{\argt}{0.49}{0.429}};
+    \node[unanode]    (tt)    at(4,0)  {\argnode{\argtt}{0.50}{0.433}};
 
-
+    \path [->, line width=0.2mm]  (x) edge node[left] {-} (a);
+    \path [->, line width=0.2mm]  (x) edge node[right] {-} (b);
+    \path [->, line width=0.2mm]  (a) edge node[left] {-} (t);
+    \path [->, line width=0.2mm]  (b) edge node[above] {-} (tt);
+    \path [->, line width=0.2mm]  (c) edge node[above] {-} (a);
+    \path [->, line width=0.2mm]  (c) edge node[above] {-} (tt);
+\end{tikzpicture}
+}
+\subfloat[
+FS of $\argt$ and $\argtt$, given IS of $\argx$.
+]{
+\label{fig:attack-only-multitree-ebt-plot}
+\includegraphics[width=0.55\columnwidth]{T3B3_AOMT_EBT.pdf}}
+\caption{Weak and strong pseudo-nonmonotonic effect in a multitree-like attack-only QBAG, given EBT semantics.}
+\label{fig:attack-only-multitree-ebt}
+\end{figure}
+%
 \end{document}
