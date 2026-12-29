@@ -1,4 +1,0 @@
-n=6: 3067 unsigned reduced shapes, 1816 with x->t, 3s
-{'unsigned': 3067, 'unsigned_dir': 1816, 'signed_dir': 3038688, 'mixed': 2931584, 'survive_lemmaS_L025': 9248, 'survive_refined': 2068, 'survivors_up_to_iso': 1798, 'seconds': 1540.9}
-ebdir_n6.json 1798 shapes; 292 positive; best 0.020040245092995845
-ebdir_n7.json 4 shapes; 2 positive; best 0.009210100504103425

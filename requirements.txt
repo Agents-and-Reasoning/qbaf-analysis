@@ -1,0 +1,8 @@
+# Notebooks and experiments (requires Python >= 3.11 and Graphviz)
+QBAF-Py[Visualizer] @ git+https://github.com/TimKam/Quantitative-Bipolar-Argumentation
+matplotlib
+notebook
+numpy
+
+# Documentation
+-r docs/requirements.txt
