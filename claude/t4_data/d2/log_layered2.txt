@@ -1,3 +1,0 @@
-near-boundary 1500 760 705 55 55s
-unequal 3000 583 578 5 95s
-L-fail 2000 1992 0.0 138s

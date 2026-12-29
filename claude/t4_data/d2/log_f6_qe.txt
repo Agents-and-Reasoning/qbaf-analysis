@@ -1,2 +1,0 @@
-QuadraticEnergy grid 14641 13414 13414 188 188 0 402s
-QuadraticEnergy random 3000 3000 3000 99 99 0 480s
